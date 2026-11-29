@@ -226,6 +226,29 @@ window.alert = function(msg) {
 };
 </script>
 
+<!-- ADMIN MOBILE BOTTOM NAVIGATION (Sesuai Gambar 3) -->
+<nav class="admin-bottom-nav">
+    <button type="button" class="admin-bottom-tab" onclick="toggleAdminSidebar(event)">
+        <i class="bi bi-list"></i>
+        <span>Menu</span>
+    </button>
+    <a href="/admin/index.php" class="admin-bottom-tab <?= ($currentScript ?? '') === 'index.php' ? 'active' : '' ?>">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+    </a>
+    <a href="/" target="_blank" class="admin-bottom-tab">
+        <i class="bi bi-globe"></i>
+        <span>Web Publik</span>
+    </a>
+    <a href="/admin/logout.php" class="admin-bottom-tab" data-confirm="Apakah Anda yakin ingin keluar dari sistem aplikasi?" data-confirm-title="Konfirmasi Keluar (Logout)">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Keluar</span>
+    </a>
+</nav>
+
+<!-- Backdrop overlay for mobile admin drawer -->
+<div class="mobile-drawer-backdrop" id="adminDrawerBackdrop" onclick="toggleAdminSidebar(event)"></div>
+
 <?= render_web_version_modal() ?>
 <script src="/assets/js/app.js?v=<?= file_exists(__DIR__ . '/../assets/js/app.js') ? filemtime(__DIR__ . '/../assets/js/app.js') : time() ?>"></script>
 </body>

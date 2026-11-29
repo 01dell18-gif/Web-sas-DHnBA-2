@@ -513,6 +513,7 @@ function togglePreviewFit() {
 }
 </script>
 
+<?= render_public_mobile_nav('berita-acara') ?>
 <?= render_web_version_modal() ?>
 </body>
 </html>

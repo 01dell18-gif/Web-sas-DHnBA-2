@@ -167,6 +167,17 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
 <div class="admin-sidebar-layout">
     <aside class="admin-sidebar">
+        <!-- Mobile Drawer Header (Sesuai Gambar 4) -->
+        <div class="mobile-drawer-header">
+            <div style="display: flex; align-items: center; gap: 0.55rem;">
+                <i class="bi bi-grid-fill" style="color: #4f46e5; font-size: 1.15rem;"></i>
+                <span style="font-weight: 700; font-size: 1rem; color: #0f172a;">Menu Navigasi</span>
+            </div>
+            <button type="button" class="btn-close-drawer" onclick="toggleAdminSidebar(event)" aria-label="Tutup Menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
         <!-- Dashboard Standalone -->
         <a href="/admin/index.php" class="admin-menu-item <?= $currentScript === 'index.php' ? 'active' : '' ?>" style="margin-bottom: 0.5rem;">
             <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
@@ -310,6 +321,15 @@ $userAvatarUrl = get_user_avatar($currentUser);
                 <i class="bi bi-person-badge-fill"></i> <span>Profil</span>
             </a>
         <?php endif; ?>
+
+        <!-- Mobile Drawer Footer (Sesuai Gambar 4) -->
+        <div class="mobile-drawer-footer" onclick="openWebVersionModal()">
+            <div style="display: flex; align-items: center; gap: 0.45rem; color: #475569; font-size: 0.82rem;">
+                <i class="bi bi-info-circle"></i>
+                <span>Versi Web</span>
+            </div>
+            <span class="version-pill-tag">v<?= APP_VERSION ?></span>
+        </div>
     </aside>
 
     <main class="admin-main">

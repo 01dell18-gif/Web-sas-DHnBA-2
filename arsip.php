@@ -941,6 +941,7 @@ foreach ($sessions as $key => $sess) {
 </footer>
 
 <script src="/assets/js/app.js"></script>
+<?= render_public_mobile_nav('arsip') ?>
 <?= render_web_version_modal() ?>
 </body>
 </html>

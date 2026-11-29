@@ -234,6 +234,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
 </footer>
 
 <script src="/assets/js/app.js"></script>
+<?= render_public_mobile_nav('home') ?>
 <?= render_web_version_modal() ?>
 </body>
 </html>

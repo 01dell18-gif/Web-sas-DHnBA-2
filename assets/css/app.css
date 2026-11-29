@@ -1905,18 +1905,6 @@ body.sidebar-collapsed .admin-main {
     .admin-sidebar-layout {
         flex-direction: column;
     }
-    .admin-sidebar {
-        display: none;
-        width: 100% !important;
-        min-width: 100% !important;
-        max-width: 100% !important;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-    }
-    body.mobile-sidebar-open .admin-sidebar {
-        display: flex;
-        animation: slideDownNav 0.2s ease-out;
-    }
 }
 
 /* =========================================================
@@ -2683,6 +2671,422 @@ body.sidebar-collapsed .admin-main {
     background: #f8fafc;
     border-top: 1px solid #e2e8f0;
 }
+
+/* ==========================================================================
+   MOBILE APP-STYLE BOTTOM NAVIGATION & OFF-CANVAS DRAWERS
+   (Sesuai Panduan Gambar 1, 2, 3, 4)
+   ========================================================================== */
+
+/* Desktop defaults: Bottom navigation is hidden */
+.public-bottom-nav,
+.admin-bottom-nav,
+.public-mobile-drawer,
+.public-drawer-backdrop,
+.mobile-drawer-header,
+.mobile-drawer-footer,
+.mobile-drawer-backdrop {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    /* Safe padding at the bottom of the page so buttons and content are never obstructed */
+    body {
+        padding-bottom: 68px !important;
+    }
+
+    /* Unclutter top navbar on mobile: hide horizontal menu links and desktop actions */
+    .public-navbar .nav-menu-list,
+    .navbar .nav-links,
+    .mobile-nav-toggle {
+        display: none !important;
+    }
+
+    .public-navbar,
+    .navbar {
+        padding: 0.65rem 1rem !important;
+    }
+
+    /* In Admin top navbar on mobile, hide 'Web Publik' and 'Keluar' (already on bottom bar) */
+    .admin-navbar-right a[href="/"],
+    .admin-navbar-right a[href="/admin/logout.php"] {
+        display: none !important;
+    }
+
+    .admin-navbar-right {
+        gap: 0.4rem !important;
+    }
+
+    /* Fixed Bottom Navigation Bar (Public & Admin) */
+    .public-bottom-nav,
+    .admin-bottom-nav {
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 58px !important;
+        background: #ffffff !important;
+        border-top: 1px solid #e2e8f0 !important;
+        box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06) !important;
+        z-index: 9999 !important;
+        align-items: stretch !important;
+        justify-content: space-around !important;
+    }
+
+    .public-bottom-tab,
+    .admin-bottom-tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #64748b;
+        text-decoration: none;
+        background: none;
+        border: none;
+        padding: 0.35rem 0.2rem;
+        cursor: pointer;
+        font-size: 0.72rem;
+        font-weight: 500;
+        transition: all 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .public-bottom-tab i,
+    .admin-bottom-tab i {
+        font-size: 1.25rem;
+        line-height: 1;
+        display: block;
+    }
+
+    .public-bottom-tab.active,
+    .admin-bottom-tab.active {
+        color: #4f46e5 !important;
+        font-weight: 700 !important;
+    }
+
+    .public-bottom-tab:active,
+    .admin-bottom-tab:active {
+        background-color: #f8fafc;
+    }
+
+    /* Backdrops for Drawers */
+    .public-drawer-backdrop,
+    .mobile-drawer-backdrop {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        backdrop-filter: blur(3px) !important;
+        z-index: 10400 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: opacity 0.25s ease, visibility 0.25s ease !important;
+    }
+
+    .public-drawer-backdrop.is-open,
+    body.mobile-sidebar-open .mobile-drawer-backdrop {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    /* Public Mobile Drawer (Menu Layanan - Sesuai Gambar 2) */
+    .public-mobile-drawer {
+        display: flex !important;
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 285px !important;
+        max-width: 82% !important;
+        background: #ffffff !important;
+        z-index: 10500 !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.18) !important;
+        flex-direction: column !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        overflow-y: auto !important;
+    }
+
+    .public-mobile-drawer.is-open {
+        transform: translateX(0) !important;
+    }
+
+    /* Admin Sidebar as Drawer on Mobile (Sesuai Gambar 4) */
+    .admin-sidebar {
+        display: flex !important;
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 285px !important;
+        max-width: 82% !important;
+        background: #ffffff !important;
+        z-index: 10500 !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.18) !important;
+        flex-direction: column !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        overflow-y: auto !important;
+        border-right: 1px solid #e2e8f0 !important;
+        padding-top: 0 !important;
+    }
+
+    body.mobile-sidebar-open .admin-sidebar {
+        transform: translateX(0) !important;
+    }
+
+    /* Drawer Headers */
+    .mobile-drawer-header,
+    .public-drawer-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 1rem 1.15rem !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+        background: #ffffff !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10 !important;
+    }
+
+    .btn-close-drawer {
+        background: none !important;
+        border: none !important;
+        color: #64748b !important;
+        font-size: 1.1rem !important;
+        cursor: pointer !important;
+        padding: 4px 8px !important;
+        border-radius: 6px !important;
+        line-height: 1 !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .btn-close-drawer:hover {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+    }
+
+    /* Public Drawer Body & Items */
+    .public-drawer-body {
+        padding: 0.85rem 0.75rem !important;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.45rem !important;
+    }
+
+    .public-drawer-item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.85rem !important;
+        padding: 0.65rem 0.85rem !important;
+        border-radius: 8px !important;
+        color: #334155 !important;
+        text-decoration: none !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .public-drawer-item:hover,
+    .public-drawer-item.active {
+        background: #f1f5f9 !important;
+        color: #4f46e5 !important;
+    }
+
+    .drawer-item-icon {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.1rem !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #475569 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .public-drawer-item.active .drawer-item-icon {
+        background: #eef2ff !important;
+        border-color: #c7d2fe !important;
+        color: #4f46e5 !important;
+    }
+
+    /* Drawer Footers */
+    .mobile-drawer-footer,
+    .public-drawer-footer {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.85rem 1.15rem !important;
+        border-top: 1px solid #f1f5f9 !important;
+        background: #ffffff !important;
+        font-size: 0.82rem !important;
+        color: #64748b !important;
+        cursor: pointer !important;
+        margin-top: auto !important;
+    }
+
+    .mobile-drawer-footer:hover,
+    .public-drawer-footer:hover {
+        background: #f8fafc !important;
+    }
+
+    .version-pill-tag {
+        background: #eef2ff !important;
+        color: #4f46e5 !important;
+        font-weight: 700 !important;
+        font-size: 0.74rem !important;
+        padding: 2px 8px !important;
+        border-radius: 9999px !important;
+        border: 1px solid #c7d2fe !important;
+    }
+
+    /* Penyesuaian Ruang & Tata Letak Agar Tidak Terlalu Penuh di Mode Mobile */
+    .admin-main {
+        padding: 0.85rem 0.75rem !important;
+    }
+
+    .page-header-card {
+        padding: 0.85rem 1rem !important;
+        margin-bottom: 0.75rem !important;
+        border-radius: 12px !important;
+        gap: 0.65rem !important;
+    }
+
+    .page-header-title {
+        font-size: 1.15rem !important;
+    }
+
+    .page-header-subtitle {
+        font-size: 0.8rem !important;
+    }
+
+    .page-header-actions {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 0.45rem !important;
+    }
+
+    .page-header-actions .btn {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+        font-size: 0.82rem !important;
+        padding: 0.45rem 0.75rem !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .stat-card-modern, .stat-card {
+        padding: 0.75rem 0.85rem !important;
+        border-radius: 10px !important;
+    }
+
+    .stat-value {
+        font-size: 1.25rem !important;
+    }
+
+    .stat-label {
+        font-size: 0.75rem !important;
+    }
+
+    .card, .data-card {
+        padding: 0.85rem !important;
+        border-radius: 10px !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .table-responsive {
+        margin-bottom: 0.65rem !important;
+        border-radius: 8px !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table td, .table th {
+        padding: 0.5rem 0.65rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .filter-grid, .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+    }
+
+    .form-group {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .form-label {
+        font-size: 0.82rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .form-control, .form-select {
+        font-size: 0.875rem !important;
+        padding: 0.5rem 0.75rem !important;
+        border-radius: 8px !important;
+    }
+
+    .modal-content, .custom-modal > div {
+        width: 95% !important;
+        max-width: 95% !important;
+        margin: 1rem auto !important;
+        padding: 1.15rem !important;
+        border-radius: 12px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .admin-brand-box .brand-subtitle {
+        display: none !important;
+    }
+
+    .admin-brand-box .brand-title {
+        font-size: 0.88rem !important;
+        max-width: 140px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-info-text .user-name {
+        max-width: 75px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: 0.78rem !important;
+    }
+
+    .user-info-text .badge-role-admin,
+    .user-info-text .badge-role-operator {
+        display: none !important;
+    }
+
+    .btn-version-pill {
+        padding: 2px 6px !important;
+    }
+
+    .btn-version-pill .version-badge-main {
+        font-size: 0.7rem !important;
+    }
+}
+
 
 
 

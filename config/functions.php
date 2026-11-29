@@ -1232,6 +1232,108 @@ document.addEventListener('keydown', function(e) {
 HTML;
 }
 
+/**
+ * Render Public Mobile Bottom Navigation & Off-canvas Drawer (Sesuai Gambar 1 & 2)
+ */
+function render_public_mobile_nav(string $activePage = ''): string {
+    $ver = APP_VERSION;
+    $homeActive = ($activePage === 'home') ? 'active' : '';
+    $adminActive = ($activePage === 'admin') ? 'active' : '';
+    $absensiActive = ($activePage === 'absensi') ? 'active' : '';
+    $baActive = ($activePage === 'berita-acara') ? 'active' : '';
+    $paktaActive = ($activePage === 'pakta') ? 'active' : '';
+    $arsipActive = ($activePage === 'arsip') ? 'active' : '';
+
+    return <<<HTML
+<!-- PUBLIC BOTTOM NAVIGATION BAR (Sesuai Contoh Gambar 1) -->
+<nav class="public-bottom-nav" id="publicBottomNav">
+    <button type="button" class="public-bottom-tab" onclick="togglePublicDrawer()">
+        <i class="bi bi-list"></i>
+        <span>Menu</span>
+    </button>
+    <a href="/" class="public-bottom-tab {$homeActive}">
+        <i class="bi bi-house"></i>
+        <span>Beranda</span>
+    </a>
+    <a href="/admin/login.php" class="public-bottom-tab {$adminActive}">
+        <i class="bi bi-shield-lock"></i>
+        <span>Admin</span>
+    </a>
+</nav>
+
+<!-- BACKDROP OVERLAY & DRAWER MENU LAYANAN (Sesuai Contoh Gambar 2) -->
+<div class="public-drawer-backdrop" id="publicDrawerBackdrop" onclick="togglePublicDrawer()"></div>
+<div class="public-mobile-drawer" id="publicMobileDrawer">
+    <div class="public-drawer-header">
+        <div style="display: flex; align-items: center; gap: 0.55rem;">
+            <i class="bi bi-grid-fill" style="color: #4f46e5; font-size: 1.15rem;"></i>
+            <span style="font-weight: 700; font-size: 1rem; color: #0f172a;">Menu Layanan</span>
+        </div>
+        <button type="button" class="btn-close-drawer" onclick="togglePublicDrawer()" aria-label="Tutup Menu">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <div class="public-drawer-body">
+        <a href="/absensi.php" class="public-drawer-item {$absensiActive}">
+            <div class="drawer-item-icon">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="drawer-item-text">Daftar Hadir</div>
+        </a>
+
+        <a href="/berita-acara.php" class="public-drawer-item {$baActive}">
+            <div class="drawer-item-icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div class="drawer-item-text">Berita Acara</div>
+        </a>
+
+        <a href="/pakta-integritas.php" class="public-drawer-item {$paktaActive}">
+            <div class="drawer-item-icon">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <div class="drawer-item-text">Pakta Integritas</div>
+        </a>
+
+        <a href="/arsip.php" class="public-drawer-item {$arsipActive}">
+            <div class="drawer-item-icon">
+                <i class="bi bi-archive"></i>
+            </div>
+            <div class="drawer-item-text">Arsip Dokumen</div>
+        </a>
+    </div>
+
+    <div class="public-drawer-footer" onclick="openWebVersionModal()">
+        <div style="display: flex; align-items: center; gap: 0.45rem; color: #475569; font-size: 0.82rem;">
+            <i class="bi bi-info-circle"></i>
+            <span>Versi Web</span>
+        </div>
+        <span class="version-pill-tag">v{$ver}</span>
+    </div>
+</div>
+
+<script>
+window.togglePublicDrawer = function() {
+    var drawer = document.getElementById('publicMobileDrawer');
+    var backdrop = document.getElementById('publicDrawerBackdrop');
+    if (!drawer) return;
+    var isOpen = drawer.classList.contains('is-open');
+    if (isOpen) {
+        drawer.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
+        document.body.style.overflow = '';
+    } else {
+        drawer.classList.add('is-open');
+        if (backdrop) backdrop.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
+};
+</script>
+HTML;
+}
+
+
 
 
 

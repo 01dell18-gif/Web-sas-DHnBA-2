@@ -314,6 +314,18 @@ if (!$tplPanitia) {
 
 <?= render_web_version_bar() ?>
 
+<div class="container" style="max-width: 1440px; margin: 0 auto;">
+    <!-- Mobile Tabs Switcher (Khusus Mobile agar tidak terlalu penuh) -->
+    <div class="mobile-tabs" id="paktaMobileTabs" style="margin: 0.75rem 1rem 0.25rem 1rem;">
+        <button type="button" class="mobile-tab-btn active" id="tabBtnForm" onclick="switchPaktaMobileTab('form')">
+            <i class="bi bi-pencil-square"></i> Formulir Input
+        </button>
+        <button type="button" class="mobile-tab-btn" id="tabBtnPreview" onclick="switchPaktaMobileTab('preview')">
+            <i class="bi bi-file-earmark-pdf"></i> Pratinjau Kertas A4
+        </button>
+    </div>
+</div>
+
 <div class="layout-split">
     <!-- Kolom Kiri: Formulir Pengisian -->
     <div class="col-form">
@@ -828,6 +840,39 @@ document.addEventListener('keydown', function(e) {
         closeArsipModal();
     }
 });
+
+// Mobile Tabs Switcher for Pakta Integritas (Form vs A4 Preview)
+function switchPaktaMobileTab(tab) {
+    const colForm = document.querySelector('.col-form');
+    const colPreview = document.querySelector('.col-preview');
+    const btnForm = document.getElementById('tabBtnForm');
+    const btnPreview = document.getElementById('tabBtnPreview');
+
+    if (tab === 'form') {
+        if (colForm) colForm.style.display = 'block';
+        if (colPreview) colPreview.style.display = 'none';
+        if (btnForm) btnForm.classList.add('active');
+        if (btnPreview) btnPreview.classList.remove('active');
+    } else {
+        if (colForm) colForm.style.display = 'none';
+        if (colPreview) colPreview.style.display = 'block';
+        if (btnForm) btnForm.classList.remove('active');
+        if (btnPreview) btnPreview.classList.add('active');
+    }
+}
+
+function handlePaktaMobileLayout() {
+    if (window.innerWidth <= 900) {
+        switchPaktaMobileTab('form');
+    } else {
+        const colForm = document.querySelector('.col-form');
+        const colPreview = document.querySelector('.col-preview');
+        if (colForm) colForm.style.display = '';
+        if (colPreview) colPreview.style.display = '';
+    }
+}
+window.addEventListener('resize', handlePaktaMobileLayout);
+window.addEventListener('load', handlePaktaMobileLayout);
 </script>
 
 <!-- MODAL ARSIP PAKTA INTEGRITAS POPUP (WEB PUBLIK) -->
@@ -959,6 +1004,7 @@ document.addEventListener('keydown', function(e) {
     </div>
 </div>
 
+<?= render_public_mobile_nav('pakta') ?>
 <?= render_web_version_modal() ?>
 
 </body>

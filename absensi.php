@@ -515,6 +515,7 @@ function togglePreviewFit() {
 }
 </script>
 
+<?= render_public_mobile_nav('absensi') ?>
 <?= render_web_version_modal() ?>
 </body>
 </html>
