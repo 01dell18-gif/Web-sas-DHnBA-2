@@ -511,13 +511,6 @@ foreach ($sessions as $key => $sess) {
             </div>
         </a>
     </div>
-    <button type="button" class="mobile-nav-toggle btn-sidebar-toggle" id="btnToggleNav" onclick="toggleMobileNav(event)" aria-label="Toggle Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-    </button>
     <ul class="nav-links" id="navLinks">
         <li><a href="/" class="nav-link"><i class="bi bi-house"></i> Beranda</a></li>
         <li><a href="/absensi.php" class="nav-link"><i class="bi bi-clipboard-check"></i> Daftar Hadir</a></li>
@@ -527,8 +520,6 @@ foreach ($sessions as $key => $sess) {
         <li><a href="/admin/login.php" class="btn btn-secondary btn-sm"><i class="bi bi-shield-lock"></i> Admin</a></li>
     </ul>
 </header>
-
-<?= render_web_version_bar() ?>
 
 <!-- Hero Section -->
 <section class="arsip-header-banner">

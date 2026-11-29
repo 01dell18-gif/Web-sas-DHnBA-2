@@ -70,7 +70,7 @@ require_once __DIR__ . '/layout_header.php';
         </div>
     </div>
     <div class="page-header-actions" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-        <a href="/pakta-integritas.php" target="_blank" class="btn btn-primary btn-sm" title="Buka Formulir Pengisian Pakta Integritas Baru">
+        <a href="/admin/pakta-integritas.php" class="btn btn-primary btn-sm" title="Buka Formulir Pengisian Pakta Integritas Baru">
             <i class="bi bi-plus-lg"></i> <span>Isi Pakta Baru</span>
         </a>
         <a href="/admin/template-pakta.php" class="btn btn-outline-secondary btn-sm" title="Edit Template Dokumen">

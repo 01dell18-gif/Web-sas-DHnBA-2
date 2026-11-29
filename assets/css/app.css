@@ -346,10 +346,7 @@ a:hover {
     }
 
     .mobile-nav-toggle {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        border-radius: var(--radius-sm);
+        display: none !important;
     }
 
     .nav-links {
@@ -2678,14 +2675,46 @@ body.sidebar-collapsed .admin-main {
    ========================================================================== */
 
 /* Desktop defaults: Bottom navigation is hidden */
+.mobile-nav-toggle,
 .public-bottom-nav,
 .admin-bottom-nav,
 .public-mobile-drawer,
 .public-drawer-backdrop,
 .mobile-drawer-header,
-.mobile-drawer-footer,
 .mobile-drawer-backdrop {
     display: none;
+}
+
+/* Versi Web di Menu Samping Sidebar Admin (Desktop & Mobile) */
+.sidebar-version-footer,
+.mobile-drawer-footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.85rem;
+    border-top: 1px solid var(--border-light);
+    background: #FFFFFF;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-top: auto;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-version-footer:hover,
+.mobile-drawer-footer:hover {
+    background: #F8FAFC;
+}
+
+.version-pill-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    border: 1px solid #C7D2FE;
 }
 
 @media (max-width: 900px) {

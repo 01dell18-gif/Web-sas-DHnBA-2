@@ -149,10 +149,6 @@ $userAvatarUrl = get_user_avatar($currentUser);
                 </span>
             </div>
         </a>
-        <button type="button" class="btn-version-pill" onclick="openWebVersionModal()" title="Klik untuk rincian versi & log pembaruan aplikasi" style="margin-right: 0.25rem;">
-            <span class="version-dot-pulse"></span>
-            <span class="version-badge-main">v<?= APP_VERSION ?></span>
-        </button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnHapusCacheWeb" onclick="hapusCacheWeb(event)" title="Hapus Cache Web & Segarkan Halaman" aria-label="Hapus Cache Web" style="padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
             <i class="bi bi-trash3"></i>
         </button>
@@ -267,7 +263,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
             </button>
             <div class="sidebar-group-sub">
                 <div class="sidebar-tree-line"></div>
-                <a href="/pakta-integritas.php" target="_blank" class="sidebar-sub-item <?= $currentScript === 'pakta-integritas.php' ? 'active' : '' ?>">
+                <a href="/admin/pakta-integritas.php" class="sidebar-sub-item <?= $currentScript === 'pakta-integritas.php' ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Formulir Pakta Integritas</span>
                 </a>
@@ -322,9 +318,9 @@ $userAvatarUrl = get_user_avatar($currentUser);
             </a>
         <?php endif; ?>
 
-        <!-- Mobile Drawer Footer (Sesuai Gambar 4) -->
-        <div class="mobile-drawer-footer" onclick="openWebVersionModal()">
-            <div style="display: flex; align-items: center; gap: 0.45rem; color: #475569; font-size: 0.82rem;">
+        <!-- Sidebar Footer (Versi Web di Menu Samping Desktop & Mobile) -->
+        <div class="mobile-drawer-footer sidebar-version-footer" onclick="openWebVersionModal()" title="Klik untuk melihat detail versi & pembaruan aplikasi">
+            <div style="display: flex; align-items: center; gap: 0.45rem; color: #475569; font-size: 0.82rem; font-weight: 600;">
                 <i class="bi bi-info-circle"></i>
                 <span>Versi Web</span>
             </div>

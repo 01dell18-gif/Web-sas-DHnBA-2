@@ -301,9 +301,12 @@ file_put_contents($pdfFullPath, $pdfOutput);
 // Update database with file path
 dbUpdate('pakta_integritas', ['file_pdf' => $pdfRelativePath], 'id = :id', ['id' => $paktaId]);
 
-// Stream download
+// Stream download or inline view
+$postAction = $_POST['action'] ?? 'download';
+$disposition = ($postAction === 'view') ? 'inline' : 'attachment';
+
 header('Content-Type: application/pdf');
-header('Content-Disposition: attachment; filename="' . $pdfFilename . '"');
+header('Content-Disposition: ' . $disposition . '; filename="' . $pdfFilename . '"');
 header('Content-Length: ' . strlen($pdfOutput));
 header('Cache-Control: private, max-age=0, must-revalidate');
 header('Pragma: public');
