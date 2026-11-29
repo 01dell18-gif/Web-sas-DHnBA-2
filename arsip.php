@@ -522,10 +522,13 @@ foreach ($sessions as $key => $sess) {
         <li><a href="/" class="nav-link"><i class="bi bi-house"></i> Beranda</a></li>
         <li><a href="/absensi.php" class="nav-link"><i class="bi bi-clipboard-check"></i> Daftar Hadir</a></li>
         <li><a href="/berita-acara.php" class="nav-link"><i class="bi bi-file-earmark-text"></i> Berita Acara</a></li>
+        <li><a href="/pakta-integritas.php" class="nav-link"><i class="bi bi-shield-check"></i> Pakta Integritas</a></li>
         <li><a href="/arsip.php" class="nav-link active"><i class="bi bi-archive"></i> Arsip Dokumen</a></li>
         <li><a href="/admin/login.php" class="btn btn-secondary btn-sm"><i class="bi bi-shield-lock"></i> Admin</a></li>
     </ul>
 </header>
+
+<?= render_web_version_bar() ?>
 
 <!-- Hero Section -->
 <section class="arsip-header-banner">
@@ -548,6 +551,9 @@ foreach ($sessions as $key => $sess) {
                 </a>
                 <a href="/berita-acara.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
                     <i class="bi bi-plus-lg"></i> Isi Berita Acara
+                </a>
+                <a href="/pakta-integritas.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
+                    <i class="bi bi-shield-check"></i> Isi Pakta Integritas
                 </a>
             </div>
         </div>
@@ -935,5 +941,6 @@ foreach ($sessions as $key => $sess) {
 </footer>
 
 <script src="/assets/js/app.js"></script>
+<?= render_web_version_modal() ?>
 </body>
 </html>

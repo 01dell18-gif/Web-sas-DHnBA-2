@@ -14,13 +14,12 @@ CREATE TABLE IF NOT EXISTS `users` (
     `password_plain` VARCHAR(255) DEFAULT '',
     `nama_lengkap` VARCHAR(100) DEFAULT '',
     `role` VARCHAR(20) DEFAULT 'admin',
-    `foto` VARCHAR(255) DEFAULT NULL,
     `created_at` DATETIME NULL,
     `updated_at` DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `role`, `foto`, `created_at`, `updated_at`, `password_plain`) VALUES
-(1, 'admin', '$2y$10$UwtkB29BdlulMDYB6NHtbefs3cObJfxneq8QEmIJlt7BMGRVfd2vW', 'Administrator SAS SMK', 'admin', NULL, '2026-10-22 03:03:04', '2026-10-22 06:10:42', 'admin123'),
-(2, 'operator', '$2y$10$frHJGKF5ZNQ9PgEga0gGQeCN9QJJeTxwfvmcGSKUx14CpTmKFjB9m', 'Operator SAS SMK', 'operator', NULL, '2026-10-22 03:47:12', '2026-10-22 04:44:07', 'operator123');
+INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `role`, `created_at`, `updated_at`, `password_plain`, `foto`) VALUES
+(1, 'admin', '$2y$10$pmGF3Gm.Ahe.PLoxtDLnl.FIyGs3xEXt7bOujHME8gFDoG5Ex8JqC', 'Administrator SAS SMK', 'admin', '2026-10-22 03:03:04', '2026-10-25 04:24:47', 'admin123', NULL),
+(2, 'operator', '$2y$10$frHJGKF5ZNQ9PgEga0gGQeCN9QJJeTxwfvmcGSKUx14CpTmKFjB9m', 'Operator SAS SMK', 'operator', '2026-10-22 03:47:12', '2026-10-22 04:44:07', 'operator123', NULL);
 
 
 DROP TABLE IF EXISTS `pengaturan`;
@@ -62,7 +61,7 @@ INSERT INTO `template_ujian` (`id`, `nama_ujian`, `tahun_ajaran`, `judul_berita_
 (1, 'Sumatif Akhir Semester (SAS) Ganjil', '2026/2027', 'BERITA ACARA 
 PENYELENGGARAAN SUMATIF AKHIR SEMESTER (SAS) GANJIL
 TAHUN AJARAN [tahun_ajaran]', '<p>Pada hari ini&nbsp;<strong>[hari]</strong>, tanggal&nbsp;<strong>[tanggal]</strong>&nbsp;(<strong><i>[tanggal_teks]</i></strong>) bulan&nbsp;<strong>[bulan]</strong>&nbsp;tahun&nbsp;<strong>[tahun]</strong>&nbsp;(<strong><i>[tahun_teks]</i></strong>):</p><ol style="margin-top: 6px; margin-bottom: 12px;"><li style="margin-bottom: 8px;">Telah diselenggarakan&nbsp;<strong>[nama_ujian]</strong>&nbsp;Tahun Ajaran&nbsp;<strong>[tahun_ajaran]</strong>&nbsp;dari pukul&nbsp;<strong>[jam_mulai]</strong>&nbsp;sampai dengan pukul&nbsp;<strong>[jam_selesai]</strong>&nbsp;WITA.<ul style="margin-bottom: 6px; margin-left: 20px; list-style-type: disc;"><li>Pada Sekolah:&nbsp;<strong>[sekolah]</strong></li><li>Kelas:&nbsp;<strong>[kelas]</strong></li><li>Mata Pelajaran:&nbsp;<strong>[mata_pelajaran]</strong></li><li>Ruang:&nbsp;<strong>[ruang]</strong></li><li>Jumlah Peserta Seharusnya:&nbsp;<strong>[peserta_seharusnya]</strong>&nbsp;orang</li><li>Jumlah Peserta yang Tidak Hadir:&nbsp;<strong>[peserta_tidak_hadir]</strong>&nbsp;orang</li><li>Jumlah Peserta yang Hadir:&nbsp;<strong>[peserta_hadir]</strong>&nbsp;orang</li></ul></li><li style="margin-bottom: 8px;">Telah mengisi&nbsp;lembar blangko berita acara sebanyak&nbsp;<strong>[blangko_berita_acara]</strong>&nbsp;eksemplar dan blangko daftar hadir sebanyak&nbsp;<strong>[blangko_daftar_hadir]</strong>&nbsp;eksemplar, untuk Mata Pelajaran&nbsp;<strong>[mata_pelajaran]</strong>&nbsp;di ruang&nbsp;<strong>[ruang]</strong>&nbsp;dan kelas&nbsp;<strong>[kelas]</strong>&nbsp;dengan disaksikan oleh para peserta.</li><li style="margin-bottom: 8px;">Catatan selama pelaksanaan ujian (kendala teknis, kejadian khusus, atau keterangan lain):<br><em>[catatan_pelaksanaan]</em></li></ol><p style="margin-top: 15px;">Demikian Berita Acara ini dibuat dengan sesungguhnya.</p><p style="margin-top: 15px;"><span style="font-size: 14.6667px;"><br></span></p><p style="text-align: center; margin-top: 15px;"><span style="font-size: 14.6667px;">Yang membuat berita acara :</span></p>', 'Pada hari ini [hari], tanggal [tanggal] bulan [bulan] tahun [tahun].', 'Telah diselenggarakan [nama_ujian] Tahun Ajaran [tahun_ajaran] dari pukul [jam_mulai] sampai dengan pukul [jam_selesai].
-- Pada Sekolah: SMK NEGERI 1 KLUNGKUNG
+- Pada Sekolah: [sekolah]
 - Mata Pelajaran: [mata_pelajaran]
 - Kelas: [kelas]
 - Ruang: [ruang]
@@ -81,6 +80,18 @@ CREATE TABLE IF NOT EXISTS `kelas` (
     `created_at` DATETIME NULL,
     `updated_at` DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO `kelas` (`id`, `nama_kelas`, `tingkat`, `program_keahlian`, `aktif`, `created_at`, `updated_at`) VALUES
+(5, 'XII TSM', 'XII', 'Teknik Sepeda Motor', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:07'),
+(6, 'XII TKJ', 'XII', 'Teknik Komputer dan Jaringan', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:03'),
+(7, 'XII DKV', 'XII', 'Desain Komunikasi Visual', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:59'),
+(8, 'XII LPKKK 1', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:00'),
+(9, 'XII LPKKK 2', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:01'),
+(10, 'XII BD 1', 'XII', 'Bisnis Digital', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:58'),
+(11, 'XII BD 2', 'XII', 'Bisnis Digital', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:59'),
+(12, 'XII MP 1', 'XII', 'Manajemen Perkantoran', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:01'),
+(13, 'XII MP 2', 'XII', 'Manajemen Perkantoran', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:02'),
+(14, 'XII LPB', 'XII', 'Akuntansi dan Keuangan Lembaga', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:00'),
+(15, 'XII AK', 'XII', 'Akuntansi dan Keuangan Lembaga', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:58');
 
 
 DROP TABLE IF EXISTS `siswa`;
@@ -198,6 +209,59 @@ CREATE TABLE IF NOT EXISTS `berita_acara` (
     `updated_at` DATETIME NULL,
     KEY `idx_class_id` (`class_id`),
     KEY `idx_tanggal` (`tanggal_ujian`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+DROP TABLE IF EXISTS `template_pakta`;
+CREATE TABLE IF NOT EXISTS `template_pakta` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `jenis_pakta` VARCHAR(50) NOT NULL UNIQUE,
+    `judul_dokumen` VARCHAR(255) NOT NULL,
+    `subjudul_dokumen` VARCHAR(255) NOT NULL,
+    `kalimat_pembuka` TEXT NOT NULL,
+    `butir_ikrar` TEXT NOT NULL,
+    `kalimat_penutup` TEXT NOT NULL,
+    `tempat_dokumen` VARCHAR(100) DEFAULT 'Klungkung',
+    `tanggal_dokumen` VARCHAR(100) DEFAULT '{tanggal}',
+    `label_pembuat` VARCHAR(100) DEFAULT 'Yang membuat pernyataan,',
+    `created_at` DATETIME NULL,
+    `updated_at` DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO `template_pakta` (`id`, `jenis_pakta`, `judul_dokumen`, `subjudul_dokumen`, `kalimat_pembuka`, `butir_ikrar`, `kalimat_penutup`, `tempat_dokumen`, `tanggal_dokumen`, `label_pembuat`, `created_at`, `updated_at`) VALUES
+(1, 'pengawas', 'PAKTA INTEGRITAS PENGAWAS RUANG', 'KEGIATAN SUMATIF AKHIR SEMESTER (SAS) {semester} TAHUN AJARAN {tahun_ajaran}', 'Dalam rangka pelaksanaan kegiatan Sumatif Akhir Semester (SAS) {semester} Tahun Ajaran {tahun_ajaran}, dengan ini menyatakan secara sadar dan sungguh-sungguh bahwa saya berkomitmen untuk:', '1. Melaksanakan tugas pengawasan dengan penuh tanggung jawab, disiplin, jujur, dan adil sesuai dengan Prosedur Operasi Standar (POS) Penyelenggaraan SAS yang berlaku.
+2. Menjaga kerahasiaan dokumen SAS, termasuk naskah soal, lembar jawaban, dan kunci jawaban, serta tidak membocorkan atau menyebarluaskannya dalam bentuk apapun.
+3. Tidak membantu atau memfasilitasi peserta didik dalam melakukan kecurangan (seperti memberikan petunjuk jawaban, memberi kesempatan menyontek, atau mengizinkan kerja sama).
+4. Menegakkan tata tertib ujian secara konsisten dan tidak diskriminatif kepada seluruh peserta ujian di ruang yang saya awasi.
+5. Memastikan seluruh peserta didik yang berada di ruang pengawasan saya telah menandatangani daftar hadir dan mengikuti ujian dengan tertib.
+6. Melaporkan setiap dugaan atau temuan pelanggaran dan kecurangan yang terjadi selama pelaksanaan ujian kepada Ketua Panitia/Kepala Sekolah.
+7. Menjaga integritas dan kredibilitas hasil Sumatif Akhir Tahun demi peningkatan mutu pendidikan.', 'Apabila saya melanggar hal-hal yang telah saya nyatakan dalam Pakta Integritas ini, saya bersedia dikenakan sanksi moral, sanksi administratif, hingga sanksi hukum sesuai dengan peraturan dan ketentuan perundang-undangan yang berlaku.', 'Klungkung', '{tanggal}', 'Yang membuat pernyataan,', '2026-11-29 06:23:54', '2026-11-29 06:23:54'),
+(2, 'panitia', 'PAKTA INTEGRITAS PANITIA PELAKSANA', 'KEGIATAN SUMATIF AKHIR SEMESTER (SAS) {semester} TAHUN AJARAN {tahun_ajaran}', 'Dengan ini menyatakan telah menyadari, memahami, dan berjanji untuk memegang teguh serta melaksanakan Pakta Integritas Panitia Sumatif Akhir Semester (SAS) {semester} sebagai berikut:', '1. Akan melaksanakan seluruh tugas dan tanggung jawab kepanitiaan dengan jujur, profesional, dan berintegritas tinggi.
+2. Akan menjaga kerahasiaan dan keamanan semua dokumen yang terkait dengan pelaksanaan SAS, terutama naskah soal, kunci jawaban, dan data nilai peserta didik.
+3. Tidak akan membocorkan, menyebarluaskan, atau memfasilitasi kebocoran naskah soal/jawaban kepada siapapun, baik sebelum, selama, maupun sesudah pelaksanaan SAS.
+4. Akan melaksanakan tugas sesuai dengan pedoman dan prosedur pelaksanaan SAS yang telah ditetapkan oleh sekolah/madrasah.
+5. Akan bekerja sama dan berkoordinasi dengan seluruh anggota panitia dan pihak terkait demi kelancaran dan kesuksesan pelaksanaan SAS.', 'Pernyataan ini dibuat dengan kesadaran penuh dan tanpa paksaan dari pihak manapun, serta akan saya laksanakan dengan sebaik-baiknya.', 'Klungkung', '{tanggal}', 'Yang membuat pernyataan,', '2026-11-29 06:23:54', '2026-11-29 06:23:54');
+
+
+DROP TABLE IF EXISTS `pakta_integritas`;
+CREATE TABLE IF NOT EXISTS `pakta_integritas` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `peran` VARCHAR(50) NOT NULL,
+    `nama` VARCHAR(150) NOT NULL,
+    `nip` VARCHAR(50) DEFAULT '-',
+    `jabatan` VARCHAR(100) NOT NULL,
+    `tempat_dokumen` VARCHAR(100) DEFAULT 'Klungkung',
+    `tanggal_surat` VARCHAR(50) NOT NULL,
+    `tanda_tangan` LONGTEXT NULL,
+    `file_pdf` VARCHAR(255) DEFAULT '',
+    `judul_dokumen` VARCHAR(255) NULL,
+    `subjudul_dokumen` VARCHAR(255) NULL,
+    `kalimat_pembuka` TEXT NULL,
+    `butir_ikrar` TEXT NULL,
+    `kalimat_penutup` TEXT NULL,
+    `created_at` DATETIME NULL,
+    `updated_at` DATETIME NULL,
+    KEY `idx_peran` (`peran`),
+    KEY `idx_tanggal_surat` (`tanggal_surat`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -607,7 +671,58 @@ INSERT INTO `activity_logs` (`id`, `waktu`, `aktivitas`, `keterangan`, `ip_addre
 (388, '2026-10-23 06:37:58', 'UPDATE_KELAS', 'Memperbarui kelas XII AK menjadi XII AK (ID #4). Seluruh 28 siswa otomatis diperbarui ke kelas baru.', '127.0.0.1'),
 (389, '2026-10-23 06:39:19', 'CLEAR_ALL_SISWA', 'Menghapus seluruh data siswa (258 data) untuk reset.', '127.0.0.1'),
 (390, '2026-10-23 06:39:24', 'SYNC_KELAS_SISWA', 'Menyinkronkan daftar kelas langsung dari data siswa peserta ujian. 0 kelas baru ditambahkan.', '127.0.0.1'),
-(391, '2026-10-23 06:39:27', 'CLEAR_ALL_KELAS', 'Menghapus seluruh kelas (11) dan siswa (0) untuk reset.', '127.0.0.1');
+(391, '2026-10-23 06:39:27', 'CLEAR_ALL_KELAS', 'Menghapus seluruh kelas (11) dan siswa (0) untuk reset.', '127.0.0.1'),
+(392, '2026-10-23 06:43:58', 'SYNC_KELAS_SISWA', 'Menyinkronkan daftar kelas langsung dari data siswa peserta ujian. 0 kelas baru ditambahkan.', '127.0.0.1'),
+(393, '2026-10-23 06:50:20', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(394, '2026-10-23 06:50:48', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(395, '2026-10-25 03:35:23', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(396, '2026-10-25 03:37:28', 'UPDATE_SETTINGS', 'Memperbarui pengaturan identitas sekolah, kop surat, dan Google Drive.', '127.0.0.1'),
+(397, '2026-10-25 04:06:13', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(398, '2026-10-25 04:24:02', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(399, '2026-10-25 04:24:14', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(400, '2026-10-25 04:24:30', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1');
+INSERT INTO `activity_logs` (`id`, `waktu`, `aktivitas`, `keterangan`, `ip_address`) VALUES
+(401, '2026-10-25 04:24:47', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(402, '2026-10-25 04:24:47', 'UPDATE_PROFILE', 'Pengguna \'admin\' (ID #1) berhasil memperbarui informasi profil dan foto akun.', '127.0.0.1'),
+(403, '2026-10-25 04:24:47', 'CHANGE_PASSWORD', 'Pengguna \'admin\' (ID #1) berhasil memperbarui kata sandi.', '127.0.0.1'),
+(404, '2026-10-25 04:26:00', 'SYNC_KELAS_SISWA', 'Menyinkronkan daftar kelas langsung dari data siswa peserta ujian. 0 kelas baru ditambahkan.', '127.0.0.1'),
+(405, '2026-10-25 04:26:36', 'LOGIN_SUCCESS', 'User operator (operator) berhasil login.', '127.0.0.1'),
+(406, '2026-10-25 04:26:47', 'LOGOUT', 'Pengguna admin keluar.', '127.0.0.1'),
+(407, '2026-10-25 04:26:53', 'LOGIN_SUCCESS', 'User operator (operator) berhasil login.', '127.0.0.1'),
+(408, '2026-10-25 04:27:18', 'LOGIN_SUCCESS', 'User operator (operator) berhasil login.', '127.0.0.1'),
+(409, '2026-10-25 04:34:07', 'LOGOUT', 'Pengguna operator keluar.', '127.0.0.1'),
+(410, '2026-10-25 04:34:14', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(411, '2026-10-26 07:30:21', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(412, '2026-10-26 07:31:20', 'CLEAR_ALL_ABSENSI', 'Menghapus seluruh arsip daftar hadir (100 dokumen) dan file fisik PDF untuk reset.', '127.0.0.1'),
+(413, '2026-10-26 07:31:24', 'CLEAR_ALL_BA', 'Menghapus seluruh arsip berita acara (94 dokumen), file PDF, dan foto kegiatan untuk reset.', '127.0.0.1'),
+(414, '2026-10-26 07:31:48', 'EXPORT_EXCEL', 'Mengekspor data siswa ke format Excel (.xls) [Semua_Kelas]', '127.0.0.1'),
+(415, '2026-10-26 07:33:22', 'CLEAR_ALL_SISWA', 'Menghapus seluruh data siswa (258 data) untuk reset.', '127.0.0.1'),
+(416, '2026-10-26 07:33:58', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #15 menjadi 0', '127.0.0.1'),
+(417, '2026-10-26 07:33:58', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #10 menjadi 0', '127.0.0.1'),
+(418, '2026-10-26 07:33:59', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #11 menjadi 0', '127.0.0.1'),
+(419, '2026-10-26 07:33:59', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #7 menjadi 0', '127.0.0.1'),
+(420, '2026-10-26 07:34:00', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #14 menjadi 0', '127.0.0.1'),
+(421, '2026-10-26 07:34:00', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #8 menjadi 0', '127.0.0.1'),
+(422, '2026-10-26 07:34:01', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #9 menjadi 0', '127.0.0.1'),
+(423, '2026-10-26 07:34:01', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #12 menjadi 0', '127.0.0.1'),
+(424, '2026-10-26 07:34:02', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #13 menjadi 0', '127.0.0.1'),
+(425, '2026-10-26 07:34:03', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #6 menjadi 0', '127.0.0.1'),
+(426, '2026-10-26 07:34:07', 'TOGGLE_KELAS', 'Mengubah status aktif kelas ID #5 menjadi 0', '127.0.0.1'),
+(427, '2026-10-26 07:39:47', 'LOGOUT', 'Pengguna admin keluar.', '127.0.0.1'),
+(428, '2026-11-01 10:19:29', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(429, '2026-11-01 10:20:51', 'LOGOUT', 'Pengguna admin keluar.', '127.0.0.1'),
+(430, '2026-11-03 05:00:20', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(431, '2026-11-06 04:28:27', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(432, '2026-11-29 07:33:12', 'CREATE_PAKTA_INTEGRITAS', 'Membuat Pakta Integritas (pengawas) untuk Drs. I Wayan Sujana, M.Pd. (ID #1)', '127.0.0.1'),
+(433, '2026-11-29 07:33:15', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(434, '2026-11-29 07:52:48', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(435, '2026-11-29 07:53:49', 'CREATE_PAKTA_INTEGRITAS', 'Membuat Pakta Integritas (pengawas) untuk Drs. I Wayan Sujana, M.Pd. (ID #2)', '127.0.0.1'),
+(436, '2026-11-29 07:53:50', 'LOGIN_SUCCESS', 'User admin (admin) berhasil login.', '127.0.0.1'),
+(437, '2026-11-29 07:54:37', 'DELETE_PAKTA_INTEGRITAS', 'Menghapus pakta integritas ID #2 (Drs. I Wayan Sujana, M.Pd. - pengawas)', '127.0.0.1'),
+(438, '2026-11-29 07:57:41', 'IMPORT_GURU', 'Mengimpor 1 guru baru dan memperbarui 0 guru dari berkas Data_Guru_SMKN1_Klungkung_20261022_084244 (1).xls.', '127.0.0.1'),
+(439, '2026-11-29 07:57:55', 'DELETE_GURU', 'Menghapus data guru  "+ "«', '127.0.0.1'),
+(440, '2026-11-29 07:59:16', 'IMPORT_GURU', 'Mengimpor 15 guru baru dan memperbarui 0 guru dari berkas guru.xlsx.', '127.0.0.1'),
+(441, '2026-11-29 07:59:41', 'CLEAR_ALL_GURU', 'Menghapus seluruh data guru (15 data) untuk reset.', '127.0.0.1');
 
 
 SET FOREIGN_KEY_CHECKS = 1;

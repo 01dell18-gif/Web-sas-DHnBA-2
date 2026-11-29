@@ -2283,5 +2283,407 @@ body.sidebar-collapsed .admin-main {
     transform: scale(1.25);
 }
 
+/* ==========================================================================
+   MINIMALIST WEB VERSION STRIP & MODAL POPUP
+   ========================================================================== */
+.web-version-bar {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.3rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 90;
+    font-size: 0.78rem;
+}
+
+.web-version-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.btn-version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+    padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+    font-size: 0.76rem;
+    color: #334155;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.15s ease-in-out;
+}
+
+.btn-version-pill:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.version-dot-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+    70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.version-badge-main {
+    color: #1e293b;
+}
+
+.version-badge-sep {
+    color: #94a3b8;
+    font-size: 0.65rem;
+}
+
+.version-badge-sub {
+    color: #64748b;
+    font-size: 0.72rem;
+}
+
+.version-badge-btn-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #4f46e5;
+    background: #eef2ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 3px;
+}
+
+/* Version Modal Box */
+.version-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.version-modal-box {
+    background: #ffffff;
+    border-radius: 12px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.version-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.version-modal-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.version-modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.version-modal-sub {
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+.version-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 1.1rem;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.version-modal-close:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+.version-modal-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid #d1fae5;
+}
+
+.version-tag-number {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #065f46;
+    line-height: 1;
+}
+
+.version-tag-status {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #047857;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.version-hero-right {
+    font-size: 0.78rem;
+    color: #334155;
+    text-align: right;
+    line-height: 1.4;
+}
+
+.version-hero-right code {
+    background: #ffffff;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.74rem;
+}
+
+.version-modal-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.version-section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.version-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.version-feature-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    transition: all 0.15s ease;
+}
+
+.version-feature-item:hover {
+    border-color: #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.version-feature-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.version-feature-badge {
+    color: #ffffff;
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+}
+
+.version-feature-desc {
+    font-size: 0.78rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.version-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.version-history-item {
+    padding: 0.45rem 0.65rem;
+    border-left: 2px solid #cbd5e1;
+    background: #fafafa;
+    border-radius: 0 6px 6px 0;
+}
+
+.version-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.version-history-ver {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.version-history-date {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.version-history-text {
+    font-size: 0.75rem;
+    color: #475569;
+    line-height: 1.35;
+}
+
+.version-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ==========================================================================
+   POPUP MODAL ARSIP PAKTA INTEGRITAS
+   ========================================================================== */
+.arsip-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+.arsip-modal-box {
+    background: #ffffff;
+    border-radius: 12px;
+    max-width: 980px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.arsip-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.arsip-modal-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.arsip-modal-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.arsip-modal-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.arsip-modal-controls {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.arsip-modal-search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.arsip-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+
 
 

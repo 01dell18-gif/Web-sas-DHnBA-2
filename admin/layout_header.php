@@ -149,6 +149,10 @@ $userAvatarUrl = get_user_avatar($currentUser);
                 </span>
             </div>
         </a>
+        <button type="button" class="btn-version-pill" onclick="openWebVersionModal()" title="Klik untuk rincian versi & log pembaruan aplikasi" style="margin-right: 0.25rem;">
+            <span class="version-dot-pulse"></span>
+            <span class="version-badge-main">v<?= APP_VERSION ?></span>
+        </button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnHapusCacheWeb" onclick="hapusCacheWeb(event)" title="Hapus Cache Web & Segarkan Halaman" aria-label="Hapus Cache Web" style="padding: 0.45rem 0.65rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
             <i class="bi bi-trash3"></i>
         </button>
@@ -238,7 +242,36 @@ $userAvatarUrl = get_user_avatar($currentUser);
             </div>
         </div>
 
-        <!-- GRUP 3: PENGATURAN SISTEM (ADMIN) -->
+        <!-- GRUP 3: PAKTA INTEGRITAS -->
+        <?php 
+        $isPaktaActive = in_array($currentScript, ['pakta-integritas.php', 'arsip-pakta.php', 'template-pakta.php']); 
+        ?>
+        <div class="sidebar-nav-group <?= $isPaktaActive ? 'is-open' : '' ?>">
+            <button type="button" class="sidebar-group-header <?= $isPaktaActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
+                <span class="group-header-left">
+                    <i class="group-icon bi bi-shield-check"></i>
+                    <span class="group-title">Pakta Integritas</span>
+                </span>
+                <i class="group-arrow bi bi-caret-down-fill"></i>
+            </button>
+            <div class="sidebar-group-sub">
+                <div class="sidebar-tree-line"></div>
+                <a href="/pakta-integritas.php" target="_blank" class="sidebar-sub-item <?= $currentScript === 'pakta-integritas.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Formulir Pakta Integritas</span>
+                </a>
+                <a href="/admin/arsip-pakta.php" class="sidebar-sub-item <?= $currentScript === 'arsip-pakta.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Arsip Pakta Integritas</span>
+                </a>
+                <a href="/admin/template-pakta.php" class="sidebar-sub-item <?= $currentScript === 'template-pakta.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Template Pakta Integritas</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- GRUP 4: PENGATURAN SISTEM (ADMIN) -->
         <?php if (is_admin()): ?>
             <?php 
             $isPengaturanActive = in_array($currentScript, ['template-ujian.php', 'pengaturan.php', 'users.php', 'profil.php', 'password.php']); 

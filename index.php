@@ -135,10 +135,13 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
         <li><a href="/" class="nav-link active"><i class="bi bi-house"></i> Beranda</a></li>
         <li><a href="/absensi.php" class="nav-link"><i class="bi bi-clipboard-check"></i> Daftar Hadir</a></li>
         <li><a href="/berita-acara.php" class="nav-link"><i class="bi bi-file-earmark-text"></i> Berita Acara</a></li>
+        <li><a href="/pakta-integritas.php" class="nav-link"><i class="bi bi-shield-check"></i> Pakta Integritas</a></li>
         <li><a href="/arsip.php" class="nav-link"><i class="bi bi-archive"></i> Arsip Dokumen</a></li>
         <li><a href="/admin/login.php" class="btn btn-secondary btn-sm"><i class="bi bi-shield-lock"></i> Admin</a></li>
     </ul>
 </header>
+
+<?= render_web_version_bar() ?>
 
 <section class="home-hero">
     <div class="container" style="max-width: 700px;">
@@ -186,7 +189,25 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
             </div>
         </div>
 
-        <!-- Pilihan 3: Arsip Dokumen (Pelihat Pengawas) -->
+        <!-- Pilihan 3: Pakta Integritas -->
+        <div class="choice-card">
+            <div>
+                <div class="choice-icon" style="background: #eef2ff; color: #4f46e5;">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h2 class="choice-title">Pakta Integritas Ujian</h2>
+                <p class="choice-desc">
+                    Isi dan tandatangani Pakta Integritas resmi bagi Pengawas Ruang dan Panitia Pelaksana SAS berformat A4 PDF.
+                </p>
+            </div>
+            <div>
+                <a href="/pakta-integritas.php" class="btn btn-primary btn-block" style="padding: 0.85rem; font-size: 1rem;">
+                    Buka Pakta Integritas <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Pilihan 4: Arsip Dokumen (Pelihat Pengawas) -->
         <div class="choice-card">
             <div>
                 <div class="choice-icon" style="background: #e0f2fe; color: #0284c7;">
@@ -213,5 +234,6 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
 </footer>
 
 <script src="/assets/js/app.js"></script>
+<?= render_web_version_modal() ?>
 </body>
 </html>

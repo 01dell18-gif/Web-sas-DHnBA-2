@@ -1041,5 +1041,197 @@ function generate_berita_acara_pdf_file(int $id): ?string {
     return $fullPath;
 }
 
+// --- INFORMASI VERSI WEB & CHANGELOG ---
+if (!defined('APP_VERSION')) {
+    define('APP_VERSION', '2.4.0');
+}
+
+function get_app_version_info(): array {
+    return [
+        'version' => APP_VERSION,
+        'release_date' => '29 November 2026',
+        'build_code' => 'DHnBA-2.4.0-PROD',
+        'app_name' => 'SAS - Sistem Administrasi Ujian',
+        'repo_url' => 'https://github.com/01dell18-gif/Web-sas-DHnBA-2.git',
+        'current_features' => [
+            [
+                'badge' => 'BARU',
+                'badge_color' => '#10b981',
+                'title' => 'Grup Pakta Integritas (Pengawas Ruang & Panitia Pelaksana)',
+                'desc' => 'Dukungan resmi untuk Pakta Integritas Pengawas Ruang dan Panitia Pelaksana. Dilengkapi input khusus "Jabatan dalam Panitia", pencarian otomatis nama guru & NIP dari database, serta tanda tangan digital kanvas.'
+            ],
+            [
+                'badge' => 'BARU',
+                'badge_color' => '#6366f1',
+                'title' => 'Pratinjau Kertas A4 (Live Simulation) & Dompdf Generator',
+                'desc' => 'Tampilan cetak kertas A4 interaktif secara real-time di layar. Dokumen PDF A4 resmi dapat diunduh langsung dan tersimpan permanen di storage server.'
+            ],
+            [
+                'badge' => 'UPDATE',
+                'badge_color' => '#0284c7',
+                'title' => 'Sinkronisasi Otomatis Logo Sekolah & Kop Surat',
+                'desc' => 'Logo web dan kop surat instansi pada seluruh formulir pakta integritas dan cetak terhubung 100% secara dinamis dengan menu Pengaturan Sistem.'
+            ],
+            [
+                'badge' => 'BARU',
+                'badge_color' => '#f59e0b',
+                'title' => 'Popup Arsip Dokumen Cepat di Web Publik',
+                'desc' => 'Akses modal popup instan di antarmuka publik untuk melihat dan mengunduh seluruh arsip dokumen Pakta Integritas tanpa hambatan otentikasi.'
+            ],
+            [
+                'badge' => 'BARU',
+                'badge_color' => '#8b5cf6',
+                'title' => 'Editor Template Visual WYSIWYG Admin',
+                'desc' => 'Menu Template Pakta Integritas di admin panel untuk mengubah judul, butir-butir ikrar integritas, variabel dinamis, serta tombol pulihkan ke standar resmi.'
+            ]
+        ],
+        'version_history' => [
+            [
+                'version' => 'v2.3.0',
+                'date' => '28 November 2026',
+                'summary' => 'Menu publik Arsip Dokumen (Pelihat Pengawas) dengan filter pencarian dan pratinjau PDF.'
+            ],
+            [
+                'version' => 'v2.2.0',
+                'date' => '27 November 2026',
+                'summary' => 'Menu Profil Admin, foto profil akun, tombol pembersih cache web di navbar, dan 4 kartu statistik master data.'
+            ],
+            [
+                'version' => 'v2.1.0',
+                'date' => '26 November 2026',
+                'summary' => 'Manajemen Data Master (Kelas, Siswa, Guru, Mapel, Rekonsiliasi Dokumen, dan Impor Excel).'
+            ],
+            [
+                'version' => 'v2.0.0',
+                'date' => '25 November 2026',
+                'summary' => 'Rilis perdana Web-sas-DHnBA (Generator Daftar Hadir & Berita Acara Ujian A4 PDF).'
+            ]
+        ]
+    ];
+}
+
+function render_web_version_bar(): string {
+    $ver = APP_VERSION;
+    return <<<HTML
+<div class="web-version-bar" id="webVersionBar">
+    <div class="web-version-container">
+        <button type="button" class="btn-version-pill" onclick="openWebVersionModal()" title="Klik untuk rincian versi & log pembaruan aplikasi">
+            <span class="version-dot-pulse"></span>
+            <span class="version-badge-main">Versi Web: <strong>v{$ver}</strong></span>
+            <span class="version-badge-sep">&bull;</span>
+            <span class="version-badge-sub">DHnBA-2 Update</span>
+            <span class="version-badge-btn-view"><i class="bi bi-info-circle-fill"></i> Info Pembaruan</span>
+        </button>
+    </div>
+</div>
+HTML;
+}
+
+function render_web_version_modal(): string {
+    $info = get_app_version_info();
+    $featuresHtml = '';
+    foreach ($info['current_features'] as $f) {
+        $featuresHtml .= '<div class="version-feature-item">'
+            . '<div class="version-feature-head">'
+            . '<span class="version-feature-badge" style="background: ' . $f['badge_color'] . ';">' . htmlspecialchars($f['badge']) . '</span>'
+            . '<strong>' . htmlspecialchars($f['title']) . '</strong>'
+            . '</div>'
+            . '<p class="version-feature-desc">' . htmlspecialchars($f['desc']) . '</p>'
+            . '</div>';
+    }
+
+    $historyHtml = '';
+    foreach ($info['version_history'] as $h) {
+        $historyHtml .= '<div class="version-history-item">'
+            . '<div class="version-history-header">'
+            . '<span class="version-history-ver">' . htmlspecialchars($h['version']) . '</span>'
+            . '<span class="version-history-date">' . htmlspecialchars($h['date']) . '</span>'
+            . '</div>'
+            . '<div class="version-history-text">' . htmlspecialchars($h['summary']) . '</div>'
+            . '</div>';
+    }
+
+    $namaSekolah = get_setting('nama_sekolah', 'SMK NEGERI FYJ Channel');
+    $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
+
+    return <<<HTML
+<div class="version-modal-backdrop" id="webVersionModal" style="display: none;" onclick="if(event.target === this) closeWebVersionModal()">
+    <div class="version-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalVersionTitle">
+        <div class="version-modal-header">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="/{$logoPath}" alt="Logo" class="version-modal-logo">
+                <div>
+                    <h3 id="modalVersionTitle" class="version-modal-title">Informasi Versi Sistem Web</h3>
+                    <div class="version-modal-sub">{$namaSekolah} &bull; SAS SAS-DHnBA</div>
+                </div>
+            </div>
+            <button type="button" class="version-modal-close" onclick="closeWebVersionModal()" aria-label="Tutup Dialog">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="version-modal-hero">
+            <div class="version-hero-left">
+                <div class="version-tag-number">v{$info['version']}</div>
+                <div class="version-tag-status"><i class="bi bi-check-circle-fill"></i> Rilis Stabil & Aktif</div>
+            </div>
+            <div class="version-hero-right">
+                <div>Tanggal Rilis: <strong>{$info['release_date']}</strong></div>
+                <div>Build: <code>{$info['build_code']}</code></div>
+            </div>
+        </div>
+
+        <div class="version-modal-body">
+            <div class="version-section-title">
+                <i class="bi bi-stars" style="color: #6366f1;"></i> Pembaruan di Versi {$info['version']} (DHnBA-2):
+            </div>
+            <div class="version-features-list">
+                {$featuresHtml}
+            </div>
+
+            <div class="version-section-title" style="margin-top: 1.25rem;">
+                <i class="bi bi-clock-history" style="color: #64748b;"></i> Riwayat Versi Sebelumnya:
+            </div>
+            <div class="version-history-list">
+                {$historyHtml}
+            </div>
+        </div>
+
+        <div class="version-modal-footer">
+            <a href="{$info['repo_url']}" target="_blank" class="btn btn-outline-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem;">
+                <i class="bi bi-github"></i> Repository GitHub
+            </a>
+            <button type="button" class="btn btn-primary btn-sm" onclick="closeWebVersionModal()" style="padding: 0.45rem 1.25rem; font-weight: 600;">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+window.openWebVersionModal = function() {
+    var m = document.getElementById('webVersionModal');
+    if (m) {
+        m.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+};
+window.closeWebVersionModal = function() {
+    var m = document.getElementById('webVersionModal');
+    if (m) {
+        m.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+};
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        window.closeWebVersionModal();
+    }
+});
+</script>
+HTML;
+}
+
+
 
 

@@ -171,6 +171,42 @@ $db->exec("CREATE TABLE IF NOT EXISTS mapel (
     updated_at DATETIME
 );");
 
+// 11. Table template_pakta
+$db->exec("CREATE TABLE IF NOT EXISTS template_pakta (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    jenis_pakta VARCHAR(50) NOT NULL UNIQUE,
+    judul_dokumen VARCHAR(255) NOT NULL,
+    subjudul_dokumen VARCHAR(255) NOT NULL,
+    kalimat_pembuka TEXT NOT NULL,
+    butir_ikrar TEXT NOT NULL,
+    kalimat_penutup TEXT NOT NULL,
+    tempat_dokumen VARCHAR(100) DEFAULT 'Klungkung',
+    tanggal_dokumen VARCHAR(100) DEFAULT '{tanggal}',
+    label_pembuat VARCHAR(100) DEFAULT 'Yang membuat pernyataan,',
+    created_at DATETIME,
+    updated_at DATETIME
+);");
+
+// 12. Table pakta_integritas
+$db->exec("CREATE TABLE IF NOT EXISTS pakta_integritas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    peran VARCHAR(50) NOT NULL,
+    nama VARCHAR(150) NOT NULL,
+    nip VARCHAR(50) DEFAULT '-',
+    jabatan VARCHAR(100) NOT NULL,
+    tempat_dokumen VARCHAR(100) DEFAULT 'Klungkung',
+    tanggal_surat VARCHAR(50) NOT NULL,
+    tanda_tangan TEXT,
+    file_pdf VARCHAR(255) DEFAULT '',
+    judul_dokumen VARCHAR(255),
+    subjudul_dokumen VARCHAR(255),
+    kalimat_pembuka TEXT,
+    butir_ikrar TEXT,
+    kalimat_penutup TEXT,
+    created_at DATETIME,
+    updated_at DATETIME
+);");
+
 echo "Tables created successfully!\n\n";
 
 // --- SEED ADMIN USER ---
@@ -242,6 +278,46 @@ if (!$tplCount) {
     ]);
     echo "Exam template seeded.\n";
 }
+
+// --- SEED TEMPLATE PAKTA INTEGRITAS ---
+$tplPaktaCount = dbValue("SELECT COUNT(*) FROM template_pakta WHERE jenis_pakta = 'pengawas'");
+if (!$tplPaktaCount) {
+    $butirPengawas = "1. Melaksanakan tugas pengawasan dengan penuh tanggung jawab, disiplin, jujur, dan adil sesuai dengan Prosedur Operasi Standar (POS) Penyelenggaraan SAS yang berlaku.\n2. Menjaga kerahasiaan dokumen SAS, termasuk naskah soal, lembar jawaban, dan kunci jawaban, serta tidak membocorkan atau menyebarluaskannya dalam bentuk apapun.\n3. Tidak membantu atau memfasilitasi peserta didik dalam melakukan kecurangan (seperti memberikan petunjuk jawaban, memberi kesempatan menyontek, atau mengizinkan kerja sama).\n4. Menegakkan tata tertib ujian secara konsisten dan tidak diskriminatif kepada seluruh peserta ujian di ruang yang saya awasi.\n5. Memastikan seluruh peserta didik yang berada di ruang pengawasan saya telah menandatangani daftar hadir dan mengikuti ujian dengan tertib.\n6. Melaporkan setiap dugaan atau temuan pelanggaran dan kecurangan yang terjadi selama pelaksanaan ujian kepada Ketua Panitia/Kepala Sekolah.\n7. Menjaga integritas dan kredibilitas hasil Sumatif Akhir Tahun demi peningkatan mutu pendidikan.";
+    
+    dbInsert('template_pakta', [
+        'jenis_pakta' => 'pengawas',
+        'judul_dokumen' => 'PAKTA INTEGRITAS PENGAWAS RUANG',
+        'subjudul_dokumen' => 'KEGIATAN SUMATIF AKHIR SEMESTER (SAS) {semester} TAHUN AJARAN {tahun_ajaran}',
+        'kalimat_pembuka' => 'Dalam rangka pelaksanaan kegiatan Sumatif Akhir Semester (SAS) {semester} Tahun Ajaran {tahun_ajaran}, dengan ini menyatakan secara sadar dan sungguh-sungguh bahwa saya berkomitmen untuk:',
+        'butir_ikrar' => $butirPengawas,
+        'kalimat_penutup' => 'Apabila saya melanggar hal-hal yang telah saya nyatakan dalam Pakta Integritas ini, saya bersedia dikenakan sanksi moral, sanksi administratif, hingga sanksi hukum sesuai dengan peraturan dan ketentuan perundang-undangan yang berlaku.',
+        'tempat_dokumen' => 'Klungkung',
+        'tanggal_dokumen' => '{tanggal}',
+        'label_pembuat' => 'Yang membuat pernyataan,',
+        'created_at' => date('Y-m-d H:i:s'),
+        'updated_at' => date('Y-m-d H:i:s')
+    ]);
+}
+
+$tplPanitiaCount = dbValue("SELECT COUNT(*) FROM template_pakta WHERE jenis_pakta = 'panitia'");
+if (!$tplPanitiaCount) {
+    $butirPanitia = "1. Akan melaksanakan seluruh tugas dan tanggung jawab kepanitiaan dengan jujur, profesional, dan berintegritas tinggi.\n2. Akan menjaga kerahasiaan dan keamanan semua dokumen yang terkait dengan pelaksanaan SAS, terutama naskah soal, kunci jawaban, dan data nilai peserta didik.\n3. Tidak akan membocorkan, menyebarluaskan, atau memfasilitasi kebocoran naskah soal/jawaban kepada siapapun, baik sebelum, selama, maupun sesudah pelaksanaan SAS.\n4. Akan melaksanakan tugas sesuai dengan pedoman dan prosedur pelaksanaan SAS yang telah ditetapkan oleh sekolah/madrasah.\n5. Akan bekerja sama dan berkoordinasi dengan seluruh anggota panitia dan pihak terkait demi kelancaran dan kesuksesan pelaksanaan SAS.";
+
+    dbInsert('template_pakta', [
+        'jenis_pakta' => 'panitia',
+        'judul_dokumen' => 'PAKTA INTEGRITAS PANITIA PELAKSANA',
+        'subjudul_dokumen' => 'KEGIATAN SUMATIF AKHIR SEMESTER (SAS) {semester} TAHUN AJARAN {tahun_ajaran}',
+        'kalimat_pembuka' => 'Dengan ini menyatakan telah menyadari, memahami, dan berjanji untuk memegang teguh serta melaksanakan Pakta Integritas Panitia Sumatif Akhir Semester (SAS) {semester} sebagai berikut:',
+        'butir_ikrar' => $butirPanitia,
+        'kalimat_penutup' => 'Pernyataan ini dibuat dengan kesadaran penuh dan tanpa paksaan dari pihak manapun, serta akan saya laksanakan dengan sebaik-baiknya.',
+        'tempat_dokumen' => 'Klungkung',
+        'tanggal_dokumen' => '{tanggal}',
+        'label_pembuat' => 'Yang membuat pernyataan,',
+        'created_at' => date('Y-m-d H:i:s'),
+        'updated_at' => date('Y-m-d H:i:s')
+    ]);
+}
+echo "Pakta Integritas template seeded.\n";
 
 // --- SEED KELAS & SISWA ---
 if (file_exists(__DIR__ . '/../seed_data.json')) {

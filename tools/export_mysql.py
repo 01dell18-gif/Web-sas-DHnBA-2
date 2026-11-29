@@ -5,7 +5,7 @@ conn = sqlite3.connect('database/sas.sqlite')
 conn.row_factory = sqlite3.Row
 cursor = conn.cursor()
 
-tables = ['users', 'pengaturan', 'template_ujian', 'kelas', 'siswa', 'guru', 'mapel', 'absensi', 'berita_acara', 'activity_logs']
+tables = ['users', 'pengaturan', 'template_ujian', 'kelas', 'siswa', 'guru', 'mapel', 'absensi', 'berita_acara', 'template_pakta', 'pakta_integritas', 'activity_logs']
 
 sql_lines = [
     "-- ========================================================",
@@ -174,6 +174,44 @@ CREATE TABLE IF NOT EXISTS `pengaturan` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `setting_key` VARCHAR(50) UNIQUE NOT NULL,
     `setting_value` TEXT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+""",
+    'template_pakta': """
+CREATE TABLE IF NOT EXISTS `template_pakta` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `jenis_pakta` VARCHAR(50) NOT NULL UNIQUE,
+    `judul_dokumen` VARCHAR(255) NOT NULL,
+    `subjudul_dokumen` VARCHAR(255) NOT NULL,
+    `kalimat_pembuka` TEXT NOT NULL,
+    `butir_ikrar` TEXT NOT NULL,
+    `kalimat_penutup` TEXT NOT NULL,
+    `tempat_dokumen` VARCHAR(100) DEFAULT 'Klungkung',
+    `tanggal_dokumen` VARCHAR(100) DEFAULT '{tanggal}',
+    `label_pembuat` VARCHAR(100) DEFAULT 'Yang membuat pernyataan,',
+    `created_at` DATETIME NULL,
+    `updated_at` DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+""",
+    'pakta_integritas': """
+CREATE TABLE IF NOT EXISTS `pakta_integritas` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `peran` VARCHAR(50) NOT NULL,
+    `nama` VARCHAR(150) NOT NULL,
+    `nip` VARCHAR(50) DEFAULT '-',
+    `jabatan` VARCHAR(100) NOT NULL,
+    `tempat_dokumen` VARCHAR(100) DEFAULT 'Klungkung',
+    `tanggal_surat` VARCHAR(50) NOT NULL,
+    `tanda_tangan` LONGTEXT NULL,
+    `file_pdf` VARCHAR(255) DEFAULT '',
+    `judul_dokumen` VARCHAR(255) NULL,
+    `subjudul_dokumen` VARCHAR(255) NULL,
+    `kalimat_pembuka` TEXT NULL,
+    `butir_ikrar` TEXT NULL,
+    `kalimat_penutup` TEXT NULL,
+    `created_at` DATETIME NULL,
+    `updated_at` DATETIME NULL,
+    KEY `idx_peran` (`peran`),
+    KEY `idx_tanggal_surat` (`tanggal_surat`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 """,
     'activity_logs': """

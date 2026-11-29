@@ -226,6 +226,7 @@ window.alert = function(msg) {
 };
 </script>
 
+<?= render_web_version_modal() ?>
 <script src="/assets/js/app.js?v=<?= file_exists(__DIR__ . '/../assets/js/app.js') ? filemtime(__DIR__ . '/../assets/js/app.js') : time() ?>"></script>
 </body>
 </html>
