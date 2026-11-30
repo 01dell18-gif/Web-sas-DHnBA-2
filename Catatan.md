@@ -106,6 +106,21 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.8 (30 November 2026)
+1. **Penyelarasan Dinamis Kop Surat Antara Menu Pengaturan, Pratinjau A4, dan Berkas PDF:**
+   * Memastikan bahwa mode kop surat yang dipilih di menu **Pengaturan** (`/admin/pengaturan.php`) berlaku secara sinkron 100% pada seluruh dokumen:
+     - Formulir & Pratinjau DHBA (`/dhba.php` & `/admin/dhba.php`)
+     - Hasil Unduh/Simpan PDF DHBA (Daftar Hadir & Berita Acara Halaman 1 & 2)
+     - Formulir & Pratinjau Pakta Integritas (`/pakta-integritas.php` & `/admin/pakta-integritas.php`)
+     - Hasil Unduh/Simpan PDF Pakta Integritas
+     - Ekspor PDF Rekap Kehadiran Siswa (`/admin/export-rekap-pdf.php`)
+   * Menambahkan mekanisme *cache invalidation* pada fungsi `save_setting()` dan `get_setting()` agar setiap perubahan mode kop (`image` vs `text`) atau unggahan gambar baru langsung aktif seketika tanpa tertahan cache statis PHP.
+   * Menambahkan parameter *cache buster* `?v=` pada tampilan gambar kop di pratinjau browser agar peramban selalu memuat gambar terbaru.
+   * Menyertakan garis pembatas horizontal pemisah resmi (`border-bottom: 2px solid #000;`) di bawah kop banner gambar pada pratinjau A4 dan seluruh dokumen PDF sesuai format baku naskah ujian.
+2. **Standardisasi Font Resmi Times New Roman di Seluruh Pratinjau & PDF:**
+   * Menetapkan font baku **'Times New Roman', Times, serif** secara seragam di seluruh pratinjau naskah A4 (`preview-a4.css` dan `app.css`).
+   * Mengonfigurasi seluruh mesin Dompdf (`generate-dhba.php`, `generate-pakta-integritas.php`, `admin/export-rekap-pdf.php`, dan helper di `config/functions.php`) dengan `$options->set('defaultFont', 'Times-Roman');` dan stylesheet `body, table, th, td, p, div, span, li, ol, ul { font-family: 'Times New Roman', Times, serif; }` sehingga font Arial/Helvetica sepenuhnya digantikan oleh Times New Roman resmi.
+
 ### Pembaruan v2.5.7 (30 November 2026)
 1. **Pemicu Dropdown Waktu 24 Jam Langsung pada Klik Input (`jam_mulai` & `jam_selesai`):**
    * Menambahkan event listener `click` dan `focus` langsung pada kotak input teks waktu (`.time-input-24h`), sehingga pengguna cukup mengklik kotak waktu untuk langsung memunculkan menu dropdown slot waktu 24 jam (`07:00` - `16:00`).

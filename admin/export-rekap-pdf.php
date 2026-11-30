@@ -112,8 +112,11 @@ ob_start();
             size: A4 landscape;
             margin: 12mm 12mm 12mm 12mm;
         }
+        body, table, th, td, p, div, span {
+            font-family: 'Times New Roman', Times, serif;
+        }
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Times New Roman', Times, serif;
             font-size: 8pt;
             color: #0f172a;
             line-height: 1.25;
@@ -393,7 +396,7 @@ $html = ob_get_clean();
 $options = new Options();
 $options->set('isRemoteEnabled', true);
 $options->set('isHtml5ParserEnabled', true);
-$options->set('defaultFont', 'Arial');
+$options->set('defaultFont', 'Times-Roman');
 
 $dompdf = new Dompdf($options);
 $dompdf->loadHtml($html);

@@ -218,7 +218,7 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                            style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px; cursor: pointer;"
                                            title="Klik untuk memilih jam atau ketik manual (format 24 jam)">
                                     <button type="button" class="btn-toggle-time" data-target="jam_mulai" tabindex="-1" aria-label="Pilih Jam Mulai"
-                                            style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
+                                        style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
                                         <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
                                     </button>
                                     <div id="popup_jam_mulai" class="time-24h-dropdown" style="display: none;">
@@ -242,7 +242,7 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                            style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px; cursor: pointer;"
                                            title="Klik untuk memilih jam atau ketik manual (format 24 jam)">
                                     <button type="button" class="btn-toggle-time" data-target="jam_selesai" tabindex="-1" aria-label="Pilih Jam Selesai"
-                                            style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
+                                        style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
                                         <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
                                     </button>
                                     <div id="popup_jam_selesai" class="time-24h-dropdown" style="display: none;">

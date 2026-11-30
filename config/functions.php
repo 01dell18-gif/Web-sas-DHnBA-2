@@ -215,9 +215,9 @@ function get_user_avatar(?array $user = null): string {
 /**
  * Settings helpers
  */
-function get_setting(string $key, $default = '') {
+function get_setting(string $key, $default = '', bool $forceRefresh = false) {
     static $cached = null;
-    if ($cached === null) {
+    if ($cached === null || $forceRefresh) {
         $cached = [];
         try {
             $rows = dbFetchAll("SELECT setting_key, setting_value FROM pengaturan");
@@ -227,6 +227,9 @@ function get_setting(string $key, $default = '') {
         } catch (\Exception $e) {
             // DB might not be initialized yet
         }
+    }
+    if ($forceRefresh && empty($key)) {
+        return '';
     }
     return $cached[$key] ?? $default;
 }
@@ -238,6 +241,7 @@ function save_setting(string $key, string $value): void {
     } else {
         dbInsert("pengaturan", ['setting_key' => $key, 'setting_value' => $value]);
     }
+    get_setting('', '', true); // Invalidate cache agar pengaturan langsung aktif seketika
 }
 
 /**
@@ -250,18 +254,24 @@ function render_kop_surat_html(bool $forPdf = false): string {
 
     if ($kopMode === 'image' && file_exists($fullKopPath)) {
         if ($forPdf) {
-            $type = pathinfo($fullKopPath, PATHINFO_EXTENSION);
+            $imgInfo = @getimagesize($fullKopPath);
+            $mime = $imgInfo['mime'] ?? ('image/' . pathinfo($fullKopPath, PATHINFO_EXTENSION));
             $data = @file_get_contents($fullKopPath);
-            $src = 'data:image/' . $type . ';base64,' . base64_encode($data ?: '');
+            $src = 'data:' . $mime . ';base64,' . base64_encode($data ?: '');
+            return '<div class="kop" style="text-align: center; margin-bottom: 6px;">'
+                 . '<img src="' . $src . '" alt="Kop Surat Resmi" style="width: 100%; max-height: 95px; display: block; margin: 0 auto;">'
+                 . '<div style="border-bottom: 2px solid #000000; margin-top: 4px; margin-bottom: 8px;"></div>'
+                 . '</div>';
         } else {
-            $src = '/' . htmlspecialchars($kopPath);
+            $src = '/' . htmlspecialchars($kopPath) . '?v=' . filemtime($fullKopPath);
+            return '<div class="kop" style="text-align: center; margin-bottom: 6px;">'
+                 . '<img src="' . $src . '" alt="Kop Surat Resmi" style="width: 100%; max-height: 95px; object-fit: contain; display: block; margin: 0 auto;">'
+                 . '<div style="border-bottom: 2px solid #000000; margin-top: 4px; margin-bottom: 8px;"></div>'
+                 . '</div>';
         }
-        return '<div class="kop" style="text-align: center; margin-bottom: 8px;">'
-             . '<img src="' . $src . '" alt="Kop Surat Resmi" style="width: 100%; max-height: 95px; object-fit: contain; display: block; margin: 0 auto;">'
-             . '</div>';
     }
 
-    // Susunan Teks Resmi Cadangan (Mode Teks)
+    // Susunan Teks Resmi Cadangan (Mode Teks - Standar Times New Roman)
     $baris1 = get_setting('kop_baris_1', 'PEMERINTAH PROVINSI FYJ');
     $baris2 = get_setting('kop_baris_2', 'DINAS PENDIDIKAN KEPEMUDAAN DAN OLAHRAGA');
     $baris3 = get_setting('kop_baris_3', 'SMK NEGERI FYJ Channel');
@@ -274,14 +284,15 @@ function render_kop_surat_html(bool $forPdf = false): string {
     $logoHtml = '';
     if (file_exists($fullLogoPath)) {
         if ($forPdf) {
-            $lType = pathinfo($fullLogoPath, PATHINFO_EXTENSION);
+            $lInfo = @getimagesize($fullLogoPath);
+            $lMime = $lInfo['mime'] ?? ('image/' . pathinfo($fullLogoPath, PATHINFO_EXTENSION));
             $lData = @file_get_contents($fullLogoPath);
-            $lSrc = 'data:image/' . $lType . ';base64,' . base64_encode($lData ?: '');
+            $lSrc = 'data:' . $lMime . ';base64,' . base64_encode($lData ?: '');
         } else {
-            $lSrc = '/' . htmlspecialchars($logoPath);
+            $lSrc = '/' . htmlspecialchars($logoPath) . '?v=' . filemtime($fullLogoPath);
         }
         $logoHtml = '<td style="width: 80px; text-align: center; vertical-align: middle; padding-right: 12px;">'
-                  . '<img src="' . $lSrc . '" alt="Logo Instansi" style="max-height: 75px; max-width: 80px; object-fit: contain;">'
+                  . '<img src="' . $lSrc . '" alt="Logo Instansi" style="max-height: 75px; max-width: 80px; object-fit: contain; display: block; margin: 0 auto;">'
                   . '</td>';
     }
 
@@ -290,20 +301,20 @@ function render_kop_surat_html(bool $forPdf = false): string {
     if (!empty($website)) $contactParts[] = htmlspecialchars($website);
     $contactStr = implode(' | ', $contactParts);
 
-    return '<div class="kop" style="margin-bottom: 8px;">'
+    return '<div class="kop" style="margin-bottom: 8px; font-family: \'Times New Roman\', Times, serif;">'
          . '<table style="width: 100%; border-collapse: collapse; margin-bottom: 2px;">'
          . '<tr>'
          . $logoHtml
-         . '<td style="text-align: center; vertical-align: middle;">'
-         . ($baris1 ? '<div style="font-size: 11pt; font-weight: bold; text-transform: uppercase; line-height: 1.25;">' . htmlspecialchars($baris1) . '</div>' : '')
-         . ($baris2 ? '<div style="font-size: 11.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.25;">' . htmlspecialchars($baris2) . '</div>' : '')
-         . ($baris3 ? '<div style="font-size: 13.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; letter-spacing: 0.5px;">' . htmlspecialchars($baris3) . '</div>' : '')
-         . ($alamat ? '<div style="font-size: 8.5pt; line-height: 1.35; margin-top: 2px;">' . htmlspecialchars($alamat) . '</div>' : '')
-         . ($contactStr ? '<div style="font-size: 8.5pt; line-height: 1.35;">' . $contactStr . '</div>' : '')
+         . '<td style="text-align: center; vertical-align: middle; font-family: \'Times New Roman\', Times, serif;">'
+         . ($baris1 ? '<div style="font-size: 11pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; font-family: \'Times New Roman\', Times, serif;">' . htmlspecialchars($baris1) . '</div>' : '')
+         . ($baris2 ? '<div style="font-size: 11.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; font-family: \'Times New Roman\', Times, serif;">' . htmlspecialchars($baris2) . '</div>' : '')
+         . ($baris3 ? '<div style="font-size: 13.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.25; letter-spacing: 0.5px; font-family: \'Times New Roman\', Times, serif;">' . htmlspecialchars($baris3) . '</div>' : '')
+         . ($alamat ? '<div style="font-size: 8.5pt; line-height: 1.35; margin-top: 2px; font-family: \'Times New Roman\', Times, serif;">' . htmlspecialchars($alamat) . '</div>' : '')
+         . ($contactStr ? '<div style="font-size: 8.5pt; line-height: 1.35; font-family: \'Times New Roman\', Times, serif;">' . $contactStr . '</div>' : '')
          . '</td>'
          . '</tr>'
          . '</table>'
-         . '<div style="border-bottom: 3px double #000; margin-top: 4px; margin-bottom: 8px;"></div>'
+         . '<div style="border-bottom: 3px double #000000; margin-top: 4px; margin-bottom: 8px;"></div>'
          . '</div>';
 }
 
@@ -683,7 +694,8 @@ function generate_absensi_pdf_file(int $id): ?string {
     <title>Daftar Hadir - <?= htmlspecialchars($namaKelas) ?> - <?= htmlspecialchars($mataPelajaran) ?></title>
     <style>
         @page { size: A4 portrait; margin: 12mm 15mm 12mm 15mm; }
-        body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #000; margin: 0; padding: 0; line-height: 1.3; }
+        body, table, th, td, p, div, span, li, ol, ul { font-family: 'Times New Roman', Times, serif; }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 9pt; color: #000; margin: 0; padding: 0; line-height: 1.3; }
         .kop { text-align: center; margin-bottom: 8px; }
         .kop img { width: 100%; max-height: 95px; }
         .doc-title { text-align: center; font-weight: bold; font-size: 11.5pt; line-height: 1.25; margin-bottom: 12px; text-transform: uppercase; }
@@ -799,6 +811,7 @@ function generate_absensi_pdf_file(int $id): ?string {
     $options = new Options();
     $options->set('isRemoteEnabled', true);
     $options->set('isHtml5ParserEnabled', true);
+    $options->set('defaultFont', 'Times-Roman');
     $options->set('chroot', BASE_PATH);
 
     $dompdf = new Dompdf($options);
@@ -948,7 +961,8 @@ function generate_berita_acara_pdf_file(int $id): ?string {
     <title>Berita Acara - <?= htmlspecialchars($namaKelas) ?> - <?= htmlspecialchars($mataPelajaran) ?></title>
     <style>
         @page { size: A4 portrait; margin: 12mm 15mm 12mm 15mm; }
-        body { font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; color: #000; margin: 0; padding: 0; line-height: 1.4; }
+        body, table, th, td, p, div, span, li, ol, ul { font-family: 'Times New Roman', Times, serif; }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 9.5pt; color: #000; margin: 0; padding: 0; line-height: 1.4; }
         .kop { text-align: center; margin-bottom: 8px; }
         .kop img { width: 100%; max-height: 95px; }
         .doc-title { text-align: center; font-weight: bold; font-size: 11.5pt; line-height: 1.3; margin-bottom: 14px; text-transform: uppercase; }
@@ -1015,6 +1029,7 @@ function generate_berita_acara_pdf_file(int $id): ?string {
     $options = new Options();
     $options->set('isRemoteEnabled', true);
     $options->set('isHtml5ParserEnabled', true);
+    $options->set('defaultFont', 'Times-Roman');
     $options->set('chroot', BASE_PATH);
 
     $dompdf = new Dompdf($options);

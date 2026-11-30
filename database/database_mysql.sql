@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `pengaturan` (
 INSERT INTO `pengaturan` (`id`, `setting_key`, `setting_value`) VALUES
 (1, 'nama_sekolah', 'SMK NEGERI FYJ Channel'),
 (2, 'alamat_sekolah', 'Jl. Merpati No. 1'),
-(3, 'kop_mode', 'text'),
+(3, 'kop_mode', 'image'),
 (4, 'kop_image_path', 'assets/img/kop-header.png'),
 (5, 'kop_baris_1', 'PEMERINTAH PROVINSI FYJ'),
 (6, 'kop_baris_2', 'DINAS PENDIDIKAN KEPEMUDAAN DAN OLAHRAGA'),

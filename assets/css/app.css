@@ -501,7 +501,7 @@ a:hover {
     border: 1px solid #D6DAE8;
     border-radius: 4px;
     color: #000000;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: 'Times New Roman', Times, serif !important;
     font-size: 11pt;
     line-height: 1.35;
     position: relative;
@@ -509,6 +509,11 @@ a:hover {
     margin: 0 auto;
     flex-shrink: 0;
     transition: transform 0.2s ease;
+}
+
+.a4-page,
+.a4-page * {
+    font-family: 'Times New Roman', Times, serif !important;
 }
 
 @media (max-width: 1023px) {

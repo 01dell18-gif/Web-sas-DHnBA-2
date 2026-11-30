@@ -180,6 +180,9 @@ $pdfHtml = <<<HTML
             size: A4 portrait;
             margin: 12mm 18mm 12mm 18mm;
         }
+        body, table, th, td, p, div, span, h2, h4, ol, li {
+            font-family: 'Times New Roman', Times, serif;
+        }
         body {
             font-family: 'Times New Roman', Times, serif;
             font-size: 11pt;

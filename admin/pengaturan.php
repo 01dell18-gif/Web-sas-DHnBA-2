@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             @mkdir(dirname($dest), 0777, true);
             move_uploaded_file($tmp, $dest);
             save_setting('kop_image_path', 'assets/img/kop-header.png');
+            save_setting('kop_mode', 'image');
         }
     }
 

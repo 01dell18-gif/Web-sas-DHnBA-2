@@ -288,8 +288,11 @@ ob_start();
         size: A4 portrait;
         margin: 12mm 15mm 12mm 15mm;
     }
+    body, table, th, td, p, div, span, li, ol, ul {
+        font-family: 'Times New Roman', Times, serif;
+    }
     body {
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: 'Times New Roman', Times, serif;
         font-size: 9pt;
         color: #000;
         margin: 0;
@@ -496,6 +499,7 @@ $htmlDH = ob_get_clean();
 $options = new Options();
 $options->set('isRemoteEnabled', true);
 $options->set('isHtml5ParserEnabled', true);
+$options->set('defaultFont', 'Times-Roman');
 $dompdfDH = new Dompdf($options);
 $dompdfDH->loadHtml($htmlDH);
 $dompdfDH->setPaper('A4', 'portrait');
@@ -646,8 +650,11 @@ ob_start();
         size: A4 portrait;
         margin: 12mm 15mm 12mm 15mm;
     }
+    body, table, th, td, p, div, span, li, ol, ul {
+        font-family: 'Times New Roman', Times, serif;
+    }
     body {
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: 'Times New Roman', Times, serif;
         font-size: 9.5pt;
         color: #000;
         margin: 0;
