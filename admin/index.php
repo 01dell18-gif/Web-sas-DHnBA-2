@@ -144,6 +144,9 @@ $logs = dbFetchAll("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 10");
             <a href="/admin/arsip-dhba.php" class="btn btn-secondary" style="border-color: #4657d9; color: #4657d9; background: #eef0fd; font-weight: 600;">
                 📁 Kelola & Unduh Arsip DHBA (.ZIP / .PDF)
             </a>
+            <a href="/admin/rekap-harian.php" class="btn btn-secondary">
+                📅 Rekap Kehadiran Harian per Tingkat
+            </a>
             <a href="/admin/rekap-kehadiran.php" class="btn btn-secondary">
                 📊 Matriks Rekap Kehadiran Siswa
             </a>

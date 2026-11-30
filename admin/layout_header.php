@@ -223,7 +223,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
         <!-- GRUP 2: REKAP DAN LAPORAN -->
         <?php 
-        $isRekapActive = in_array($currentScript, ['rekap-kehadiran.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
+        $isRekapActive = in_array($currentScript, ['rekap-kehadiran.php', 'rekap-harian.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
         ?>
         <div class="sidebar-nav-group <?= $isRekapActive ? 'is-open' : '' ?>">
             <button type="button" class="sidebar-group-header <?= $isRekapActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -238,6 +238,10 @@ $userAvatarUrl = get_user_avatar($currentUser);
                 <a href="/admin/rekap-kehadiran.php" class="sidebar-sub-item <?= $currentScript === 'rekap-kehadiran.php' ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Rekap Kehadiran</span>
+                </a>
+                <a href="/admin/rekap-harian.php" class="sidebar-sub-item <?= $currentScript === 'rekap-harian.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Rekap Kehadiran Harian</span>
                 </a>
                 <a href="/admin/arsip-dhba.php" class="sidebar-sub-item <?= in_array($currentScript, ['arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']) ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>

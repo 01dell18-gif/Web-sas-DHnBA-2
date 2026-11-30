@@ -1,8 +1,56 @@
 # Sistem Administrasi Ujian (SAS) - SMK NEGERI FYJ Channel
+## Platform Digital Administrasi Ujian: Daftar Hadir & Berita Acara (DHnBA), Pakta Integritas, Rekap Harian, dan Pengarsipan Resmi
 
-## Generator Absensi & Berita Acara Ujian Resmi Berformat A4 PDF & Spreadsheet Excel (.xls)
+Aplikasi **Sistem Administrasi Ujian (SAS) SMK NEGERI FYJ Channel** adalah platform komprehensif, cepat, dan presisi yang dibangun untuk menyederhanakan seluruh tata kelola administrasi ujian sekolah (Sumatif Akhir Semester, Penilaian Sumatif, Ujian Sekolah, dsb.). Sistem ini menggabungkan alur kerja pengawas ruang ujian, panitia pelaksana, dan tim operator administrasi sekolah ke dalam satu platform digital terpadu yang menghasilkan dokumen fisik berstandar resmi A4 PDF dan spreadsheet Excel (`.xls`).
 
-Aplikasi ini merupakan sistem administrasi ujian presisi dan fungsional untuk **SMK NEGERI FYJ Channel**. Aplikasi ini dirancang untuk memfasilitasi administrasi ujian sekolah, pencatatan kehadiran siswa live, pembuatan berita acara, dokumentasi foto pengawasan, tanda tangan digital/manual, audit rekonsiliasi dokumen, menu publik Arsip Dokumen untuk pengawas, rekap matriks kehadiran seluruh mata pelajaran, serta ekspor dokumen ke PDF resmi berformat A4 dan lembar kerja Excel berformat `.xls`.
+---
+
+## 🌟 Fitur-Fitur Unggulan Sistem
+
+### 1. Formulir Terpadu "Daftar Hadir & Berita Acara" (DHBA)
+* **Sekali Input untuk Dua Dokumen Sekaligus:** Pengawas ujian cukup mengisi satu formulir (tanggal, tingkat, kelas, mapel, sesi, ruang, daftar kehadiran siswa, catatan kejadian penting, dan foto pengawasan). Sistem langsung memproses dan menerbitkan **Daftar Hadir Ujian** dan **Berita Acara Ujian** sekaligus tanpa entri ulang.
+* **Pratinjau Kertas A4 Instan & Interaktif:** Dilengkapi tombol toggle cepat untuk melihat pratinjau lembar Daftar Hadir dan Berita Acara (2 Halaman resmi + lampiran foto pelaksanaan) secara realtime sebelum disimpan atau dicetak.
+* **Canvas Tanda Tangan Digital & Mode Manual:** Pengawas dapat langsung membubuhkan tanda tangan digital di layar sentuh HP/mouse atau memilih mode tanda tangan manual basah setelah dokumen dicetak.
+* **Otomasi Redaksi Berita Acara:** Redaksi hari, tanggal terbilang, jam sesi, dan kalkulasi hadir/tidak hadir disusun otomatis sesuai standar resmi tata naskah dinas pendidikan.
+
+### 2. Modul Pakta Integritas Panitia Pelaksana
+* **Formulir Resmi Pakta Integritas:** Panitia pelaksana ujian menandatangani komitmen integritas secara digital lengkap dengan data NIP dan jabatan kepanitiaan.
+* **Sinkronisasi Kop Surat & Logo Terpusat:** Menggunakan logo dan kepala naskah resmi dari menu Pengaturan tanpa perbedaan format.
+* **Penyimpanan Digital & Pratinjau PDF:** Tersimpan otomatis dalam basis data dan dapat dicetak/diunduh sebagai dokumen A4 resmi.
+* **Popup Pelihat Arsip Publik:** Pada portal publik, pengawas atau panitia dapat mengklik tombol *"Buka Arsip Pakta Integritas"* untuk melihat data dan mengunduh berkas langsung melalui jendela popup modern.
+
+### 3. Rekap Kehadiran Harian per Tingkat (Statistik 7 Indikator)
+* **Dashboard Metrik Kehadiran Harian:**
+  - 🟦 `TOTAL PESERTA`: Jumlah kumulatif siswa pada sesi terdaftar
+  - 🟩 `HADIR`: Jumlah siswa hadir dan persentase kehadiran
+  - 🟧 `SAKIT (S)`: Jumlah siswa izin sakit
+  - 🟨 `IZIN (I)`: Jumlah siswa berhalangan izin
+  - 🟦 `DISPENSASI (D)`: Jumlah siswa bertugas dinas/sekolah
+  - 🟥 `ALPHA / TANPA KET`: Siswa tidak hadir tanpa keterangan
+  - 🟪 `TOTAL TIDAK HADIR`: Akumulasi siswa yang absen
+* **Penyaringan Presisi:** Filter tanggal pelaksanaan ujian, tingkat kelas (X, XI, XII), kelas spesifik, status tampil (default: hanya siswa tidak hadir untuk monitoring cepat), dan mata pelajaran.
+* **Cetak Dokumen (A4) & Ekspor Excel:** Format cetak siap pakai untuk pelaporan cepat harian ke Kepala Sekolah atau Pengawas Pembina.
+
+### 4. Laporan Rekap Kehadiran Siswa (Matriks Resmi per Kelas)
+* **Tabel Matriks Berputar (*Rotated Headers*):** Format tabel presensi dengan judul mata pelajaran vertikal untuk efisiensi ruang pandang.
+* **Kalkulasi Otomatis Persentase Kehadiran:** Dihitung otomatis dengan rumus:
+  $$\text{Persentase Kehadiran} = \frac{\text{Hadir} + \text{Dispensasi}}{\text{Total Mapel}} \times 100\%$$
+* **Ekspor Spreadsheet (.xls) & Cetak A4 Landscape:** Format file Excel murni dan cetak PDF A4 lengkap dengan kolom pengesahan wali kelas / panitia.
+
+### 5. Arsip Terpadu & Unduh Sekaligus Berupa ZIP
+* **Pencarian & Filter Terintegrasi:** Menyatukan arsip Daftar Hadir, Berita Acara, dan audit status kelengkapan dalam satu tabel terpusat.
+* **Universal ZIP Generator:** Unduh arsip dokumen A4 PDF massal per tingkat kelas atau per tanggal ujian dalam 1 file `.zip` (didukung oleh native PHP `ZipArchive` dan Pure-PHP fallback).
+* **Audit & Rekonsiliasi Sesi:** Mendeteksi secara otomatis sesi ujian yang belum memiliki daftar hadir atau berita acara sehingga panitia dapat mencegah dokumen tercecer.
+
+### 6. Master Data & Impor/Ekspor Excel Terpadu
+* Kelola Data Kelas, Data Siswa (lengkap dengan NIS dan NISN), Data Guru/Pengawas, dan Data Mata Pelajaran.
+* Dilengkapi fitur **Impor Excel 3-in-1** untuk memuat ratusan data siswa, guru, dan mata pelajaran dalam hitungan detik beserta template unduhannya.
+* Tombol proteksi hapus data massal dilengkapi modal konfirmasi *"Lanjut / Tidak"*.
+
+### 7. Pengalaman Mobile Native (Mobile-First UI)
+* **Bilah Navigasi Bawah Modern (`.mobile-bottom-nav`):** Memberikan kenyamanan navigasi satu tangan layaknya aplikasi Android/iOS pada smartphone pengawas.
+* **Fitur Pas Lebar Pratinjau A4:** Lembar A4 otomatis menyesuaikan skala layar ponsel agar tidak terpotong saat pengawas melakukan pengecekan di dalam ruangan kelas.
+* **Drawer Menu Samping Responsif:** Akses menu layanan yang bersih, cepat, dan ringan diakses dari jaringan internet maupun hotspot lokal.
 
 ---
 
@@ -21,140 +69,146 @@ Aplikasi ini merupakan sistem administrasi ujian presisi dan fungsional untuk **
 | **Folder Google Drive** | [Tautan Google Drive](https://drive.google.com/drive/folders/1sHpxyW6DbHSp1D7KNN-_xTu8fG9rY35h?usp=sharing) |
 | **Format Template Ujian** | Sumatif Akhir Semester (SAS) Ganjil - Tahun Ajaran 2026/2027 |
 
+> *Semua identitas di atas dapat disesuaikan sewaktu-waktu melalui menu **Pengaturan** di panel Admin.*
+
 ---
 
 ## 🚀 Panduan Menjalankan Aplikasi
 
-### Cara 1: Menggunakan File Batch (Satu Kali Klik)
+### Metode 1: Menggunakan Script `start-server.bat` (Sangat Disarankan di Windows)
 
-Cukup jalankan / double-click file:
-
+Cukup **klik dua kali (double-click)** pada berkas:
 ```cmd
 start-server.bat
 ```
 
-Script ini akan:
+**Kelebihan script ini:**
+1. **Deteksi Otomatis:** Menelusuri instalasi PHP di `C:\xampp`, `D:\xampp`, `E:\xampp`, `C:\laragon`, `D:\laragon`, `C:\php`, `D:\php`, dan System PATH.
+2. **Bebas Error Lintas Drive:** Otomatis mengatur direktori ekstensi absolut (`-d extension_dir="...ext"`), sehingga aman jika project berada di drive D: sementara XAMPP di drive C:.
+3. **Multi-Device Ready:** Server otomatis diikat ke `0.0.0.0:8081` agar dapat diakses dari smartphone atau perangkat lain.
+4. **Tampilan IP Otomatis:** Mendeteksi dan menampilkan alamat IP lokal Wi-Fi komputer Anda secara otomatis.
+5. **Aman & Tidak Force-Close:** Jika ada kendala sistem, jendela tidak akan langsung keluar sendiri melainkan menampilkan petunjuk error dan menanti tombol ditekan (`pause`).
 
-1. Memeriksa ketersediaan PHP di `C:\xampp\php\php.exe`.
-2. Mengaktifkan ekstensi yang diperlukan (`gd`, `mbstring`, `pdo_sqlite`, `zip`).
-3. Menjalankan web server lokal di `http://localhost:8081`.
-4. Otomatis membuka browser default Anda ke halaman beranda.
+---
 
-### Cara 2: Menjalankan via Terminal / CMD / PowerShell
+### Metode 2: Mengakses Aplikasi dari HP / Tablet / Laptop Lain (Satu Jaringan Wi-Fi / LAN)
+
+Aplikasi ini dapat digunakan langsung oleh pengawas ujian dari ruang kelas menggunakan smartphone atau tablet masing-masing tanpa perlu instalasi aplikasi tambahan:
+
+1. **Hubungkan Komputer Server & Smartphone ke Wi-Fi / Hotspot yang Sama.**
+2. Jalankan `start-server.bat` pada komputer utama (server sekolah).
+3. Perhatikan alamat IP lokal yang muncul di jendela hitam terminal, contoh:
+   ```text
+   =====================================================================
+    Tautan Akses Aplikasi:
+    1. Dari Laptop / Komputer Ini (Lokal):
+       URL : http://localhost:8081/
+
+    2. Dari HP / Tablet / Laptop Lain (Satu Jaringan Wi-Fi / LAN):
+       URL : http://10.10.10.159:8081/
+   =====================================================================
+   ```
+4. Buka browser (Google Chrome / Safari) pada HP atau tablet Anda, lalu ketikkan URL tersebut:
+   ```text
+   http://10.10.10.159:8081/
+   ```
+   *(Ganti `10.10.10.159` dengan nomor IP yang tertera pada layar komputer server Anda)*.
+5. Pengawas ruang ujian dapat langsung mengisi kehadiran siswa, mengambil foto ruangan dengan kamera HP, membubuhkan tanda tangan digital di layar sentuh, dan mengunduh berkas PDF.
+
+---
+
+### Metode 3: Menjalankan Menggunakan Docker
+
+Bagi pengguna Linux, Mac, atau Windows yang menggunakan Docker:
 
 ```bash
-"C:\xampp\php\php.exe" -d extension_dir="C:\xampp\php\ext" -d browscap="" -d extension=gd -S 127.0.0.1:8081
+docker compose up -d
 ```
 
-Lalu buka peramban ke: `http://localhost:8081/`
+Aplikasi akan aktif pada port `8080`:
+* Buka browser ke: `http://localhost:8080/`
+* Untuk menghentikan kontainer: `docker compose down`
 
 ---
 
-## 🔑 Kredensial Akses Pengguna Sistem
+### Metode 4: Menjalankan Manual via Terminal / Command Prompt
 
-Sistem mendukung 2 tingkatan hak akses berbasis peran (RBAC):
+Jika ingin menjalankan PHP built-in server secara manual:
 
-* **1. Administrator (Hak Akses Penuh Seluruh Sistem):**
-  * **Nama Akun:** `Administrator SAS SMK`
-  * **Username:** `admin`
-  * **Password:** `admin123`
-  * *Hak Akses:* Dashboard, Data Kelas, Data Siswa, Data Guru, Impor Excel (Siswa & Guru), Rekap Kehadiran Siswa (Matriks), Arsip Daftar Hadir, Arsip Berita Acara, Rekonsiliasi Dokumen, Editor Template Ujian WYSIWYG, Pengaturan Kop & Drive, Manajemen User, dan Profil Akun.
-* **2. Operator (Hak Akses Operasional Ujian):**
-  * **Nama Akun:** `Operator SAS SMK`
-  * **Username:** `operator`
-  * **Password:** `operator123`
-  * *Hak Akses:* Dashboard, Data Kelas, Data Siswa, Data Guru, Impor Excel (Siswa & Guru), Rekap Kehadiran Siswa, Cetak/Unduh Arsip, Rekonsiliasi Dokumen, dan Profil Akun.
+```bash
+"C:\xampp\php\php.exe" -d extension_dir="C:\xampp\php\ext" -d browscap="" -d extension=pdo_sqlite -d extension=gd -d extension=zip -d extension=mbstring -S 0.0.0.0:8081
+```
+
+Lalu buka browser Anda ke: `http://localhost:8081/`
 
 ---
 
-## 📁 Struktur Navigasi & Modul Aplikasi
+## 🔑 Kredensial Hak Akses Pengguna
 
-### 1. Halaman Publik (Dapat Diakses Guru & Pengawas)
+Sistem menyediakan 2 tingkatan hak akses berbasis peran (Role-Based Access Control):
 
-| URL / Berkas | Fungsi & Fitur Utama |
-| --- | --- |
-| `/index.php` | **Beranda Portal Publik:** Dilengkapi 3 kartu pilihan utama: **Daftar Hadir Ujian**, **Berita Acara Ujian**, dan **Arsip Dokumen Ujian**. |
-| `/absensi.php` | **Generator Formulir Daftar Hadir Ujian:** Live synchronised A4 Preview, pemilihan kelas, daftar siswa interaktif per kelas, status kehadiran (Hadir, Dispensasi, Izin, Sakit, Tidak Hadir), input nama pengawas dengan fitur ketik langsung (searchable datalist dari Data Guru), canvas tanda tangan digital pengawas, mode tanda tangan manual, dan tombol cetak/unduh PDF. Data tersimpan langsung di database. |
-| `/berita-acara.php` | **Generator Formulir Berita Acara Ujian:** Format redaksi dinamis dari template, validasi jumlah peserta (Hadir + Tidak Hadir = Seharusnya), input nama pengawas terintegrasi Data Guru, unggah & kompresi foto kamera ruangan ujian (maks 4 foto), tanda tangan digital pengawas, pratinjau 2 halaman A4 (Berita Acara + Lampiran Bukti Pelaksanaan), dan unduh PDF. Data tersimpan langsung di database. |
-| `/arsip.php` | **Arsip Dokumen Ujian (Pelihat Pengawas):** Halaman viewer publik untuk pengawas melihat dan memastikan lembar presensi dan berita acara yang telah diisi sudah tersimpan aman di database server. Dilengkapi filter pencarian kata kunci, tanggal ujian, tingkat, kelas, status kelengkapan dokumen, dan tombol lihat/pratinjau PDF langsung di tab baru. |
-| `/generate-absensi.php` | Backend generator PDF Daftar Hadir berstandar Dompdf A4 dengan Kop Surat resmi sekolah dan kalkulasi rekapitulasi kehadiran. |
-| `/generate-berita-acara.php` | Backend generator PDF 2 halaman Berita Acara + Lampiran Bukti Foto Pelaksanaan. |
-| `/api/get-students.php` | Endpoint JSON API untuk mengambil daftar siswa terdaftar berdasarkan `class_id`. |
-| `/api/clear-cache.php` | Endpoint API untuk menghapus cache sesi dan file sementara server. |
-
-### 2. Panel Administrator & Operator (`/admin/`)
-
-| Menu / Berkas | Hak Akses | Fungsi & Fitur Utama |
-| --- | :---: | --- |
-| `/admin/index.php` | Admin & Operator | **Dashboard:** Statistik total kelas, siswa, guru, arsip absensi, berita acara, Google Drive, alert selisih dokumen, pintasan cepat, dan log aktivitas. |
-| `/admin/kelas.php` | Admin & Operator | **Kelola Data Kelas:** Tambah, edit, hapus kelas (ikon aksi terstandarisasi), toggle status aktif/nonaktif, ringkasan siswa per kelas, dan tombol Reset Hapus Semua Data Kelas. |
-| `/admin/siswa.php` | Admin & Operator | **Kelola Data Siswa:** Tambah, edit, hapus (ikon aksi), toggle aktif siswa, filter siswa per kelas, **Ekspor Excel (.xls)** per kelas/semua kelas, dan tombol Reset Hapus Semua Data Siswa. |
-| `/admin/guru.php` | Admin & Operator | **Kelola Data Guru & Pengawas:** Manajemen pendidik (Nama, NIP/NIPPPK), toggle akses cepat (ceklis), **Ekspor Excel (.xls)**, **Impor Excel (.xls)**, dan tombol Reset Hapus Semua Data Guru. |
-| `/admin/mapel.php` | Admin & Operator | **Kelola Data Mapel:** Master data mata pelajaran (Kode, Nama, Kelompok: Umum/Kejuruan/Muatan Lokal), toggle akses cepat (ceklis), **Ekspor Excel (.xls)**, **Impor Excel (.xls)**, template unduhan, dan tombol Reset Hapus Semua Data Mapel. Terhubung dinamis sebagai pilihan otomatis di formulir Daftar Hadir dan Berita Acara. |
-| `/admin/import-siswa.php` | Admin & Operator | **Impor Data Excel:** Tab navigasi terpadu 3-in-1 untuk Unggah Berkas Siswa, Unggah Berkas Guru, dan Unggah Berkas Mapel berformat `.xls` lengkap dengan template unduhan masing-masing modul. |
-| `/admin/rekap-kehadiran.php` | Admin & Operator | **Laporan Rekap Kehadiran Siswa (Matriks Resmi):** Tampilan tabel matriks kehadiran dengan judul mapel vertikal (*rotated headers*), baris tanggal sesi, kalkulasi otomatis persentase kehadiran `(Hadir + Dispensasi) / Total Mapel × 100%`, legenda kode status warna-warni, kelola daftar mapel terdaftar (*chips* dengan tombol hapus ❌), modal input/perbarui absensi mapel dengan tombol *Set Semua Hadir*, dan tombol Hapus Presensi Kelas Ini. |
-| `/admin/export-rekap-excel.php` | Admin & Operator | **Ekspor Excel (.xls):** Menghasilkan spreadsheet resmi rekap kehadiran siswa per kelas berformat `.xls` dengan format matriks sel, pewarnaan status, dan persentase kehadiran. |
-| `/admin/export-rekap-pdf.php` | Admin & Operator | **Pratinjau & Cetak PDF Matriks:** Menghasilkan dokumen rekap kehadiran resmi per kelas format A4 Landscape lengkap dengan kop surat dan kolom pengesahan tanda tangan. |
-| `/admin/absensi.php` | Admin & Operator | **Arsip Daftar Hadir:** Bilah unduh cepat ZIP dengan dropdown *Per Tingkat* tanpa terpotong, modal unduh ZIP *Per Kelas* & *Per Tanggal* tampil di atas (*top-aligned*), aksi ikon terstandarisasi (Unduh, Pratinjau Tab Baru 👁️, Detail 🔍, Hapus 🗑️), dan tombol Hapus Semua Arsip Daftar Hadir. |
-| `/admin/berita-acara.php` | Admin & Operator | **Arsip Berita Acara:** Bilah unduh cepat ZIP *Per Tingkat*, modal unduh ZIP *Per Kelas* & *Per Tanggal*, pratinjau tab baru 👁️, galeri dokumentasi foto interaktif, dan tombol Hapus Semua Arsip Berita Acara. |
-| `/admin/preview.php` | Admin & Operator | **Pratinjau Dokumen Tab Baru:** Viewer dokumen A4 mandiri dengan toolbar cetak, unduh PDF, info metadata sesi, dan panel drawer foto lampiran. |
-| `/admin/rekonsiliasi.php` | Admin & Operator | **Audit & Rekonsiliasi Dokumen:** Pencocokan silang otomatis antara Arsip Daftar Hadir dan Berita Acara untuk melacak sesi yang belum dibuat atau terinput ganda, serta tombol Hapus Seluruh Dokumen Audit. |
-| `/admin/template-ujian.php` | **Khusus Admin** | **Template Ujian & Editor WYSIWYG:** Konfigurasi template ujian, nama ujian, tahun ajaran, dan editor WYSIWYG berita acara dengan palet tag placeholder interaktif serta live simulasi pratinjau teks. |
-| `/admin/pengaturan.php` | **Khusus Admin** | **Pengaturan Identitas & Kop Surat:** Unggah kop surat resmi, ganti logo, nama sekolah (**SMK NEGERI FYJ Channel**), alamat, kontak, dan URL Google Drive. |
-| `/admin/users.php` | **Khusus Admin** | **Manajemen Pengguna & Hak Akses:** Tambah, edit, dan hapus pengguna dengan pembagian peran Admin vs Operator. Dilengkapi kolom **Password** dengan ikon mata (`👁️`) untuk toggle melihat password secara interaktif, tombol **Ekspor Excel (.xls)**, serta modal **Impor Excel (.xls)** massal. |
-| `/admin/profil.php` | Admin & Operator | **Profil Akun & Keamanan:** Menu identitas akun (diakses langsung dengan mengklik nama akun di header), mendukung unggah foto profil (avatar), ubah nama lengkap, ubah username, dan pembaruan password aman. |
-| `/admin/password.php` | Admin & Operator | *Redirect alias* ke halaman `/admin/profil.php`. |
-| `/admin/logout.php` | Admin & Operator | Mengakhiri sesi pengguna secara aman. |
+| Hak Akses | Username | Password | Deskripsi Hak Akses |
+| --- | :---: | :---: | --- |
+| **Administrator** | `admin` | `admin123` | **Hak Akses Penuh:** Dashboard, DHBA, Rekap Harian, Rekap Matriks, Arsip Dokumen, Master Kelas, Siswa, Guru, Mapel, Impor Excel, Editor Template Ujian WYSIWYG, Pengaturan Sekolah/Kop, Manajemen Pengguna, dan Profil Akun. |
+| **Operator** | `operator` | `operator123` | **Hak Operasional:** Dashboard, DHBA, Rekap Harian, Rekap Matriks, Arsip Dokumen, Data Master, Impor Excel, dan Profil Akun (tanpa akses ke menu Pengaturan & Template). |
 
 ---
 
-## 🎨 Pembaruan Desain & UI/UX Terkini
+## 📁 Struktur Menu & Navigasi Panel Admin
 
-1. **Menu Publik Arsip Dokumen (Pelihat Pengawas):**
-   * Halaman publik `/arsip.php` yang dirancang khusus bagi para pengawas ujian untuk memeriksa apakah berkas presensi dan berita acara yang baru saja diisi sudah tersimpan dengan aman di database sekolah.
-   * Menyediakan filter lengkap: pencarian teks bebas (mata pelajaran, nama pengawas, ruang ujian), filter tanggal pelaksanaan ujian, filter tingkat kelas (X, XI, XII), filter kelas spesifik, serta filter status kelengkapan dokumen.
-   * Dilengkapi tombol pratinjau PDF langsung (`target="_blank"`) yang men-stream berkas PDF secara instan ke tab browser baru.
-2. **Penyempurnaan Header Admin: Tombol Hapus Cache & Akses Profil:**
-   * Tombol ganti password di header telah dilebur ke nama akun pengguna (`/admin/profil.php`), sehingga mengklik nama akun langsung membuka menu **Profil Akun**.
-   * Menambahkan tombol ikon **Hapus Cache (`bi-trash3`)** di header atas untuk membersihkan cache browser/storage lokal dan merefresh kembali halaman sesuai menu terakhir yang dibuka.
-3. **Menu Profil Akun Lengkap dengan Foto Profil (Avatar):**
-   * Halaman `/admin/profil.php` memfasilitasi identitas akun pengguna, pratinjau avatar interaktif, unggah foto profil baru, serta pembaruan password.
-   * Foto avatar otomatis tampil pada pojok kanan atas bilah header admin.
-4. **Pratinjau Dokumen Tab Baru (Ikon Mata 👁️ Langsung Tampil Utuh):**
-   * Membuka dokumen PDF resmi secara *native* di tab baru (`/admin/absensi.php?action=view_single&id=...` dan `/admin/berita-acara.php?action=view_single&id=...`) dengan header `application/pdf; inline`. Dokumen A4 tampil 100% utuh, jernih, dan responsif.
-5. **Popup Konfirmasi "Lanjut / Tidak" untuk Tombol Hapus Semua Data:**
-   * Menggantikan prompt native dengan modal dialog konfirmasi modern dan elegan (`#modalConfirmResetGlobal`) dengan dua pilihan tombol tegas: **"Lanjut"** (merah) dan **"Tidak"** (abu-abu).
-6. **Fitur Intip/Lihat Password Interaktif (Ikon Mata 👁️):**
-   * Diterapkan pada tabel data pengguna, form tambah pengguna, dan formulir login admin.
-7. **Unduh Sekaligus Berupa File ZIP (Universal ZIP Generator):**
-   * Mendukung native `ZipArchive` serta mesin fallback murni **Pure-PHP PKZIP Packer** berstandar RFC tanpa dependensi modul eksternal.
-8. **Format Matriks Rekap Kehadiran Siswa:**
-   * Judul kolom mata pelajaran diputar 180° secara vertikal (`writing-mode: vertical-rl; transform: rotate(180deg)`), kalkulasi otomatis persentase kehadiran `(Hadir + Dispensasi) / Total Mapel × 100%`.
-9. **Standardisasi Ikon Aksi & Format Excel (.xls):**
-   * Seluruh tabel master dan arsip menggunakan kelompok tombol ikon yang seragam (`.action-btn-group`), format ekspor/impor `.xls` berstandar MIME `application/vnd.ms-excel` dan proteksi teks `mso-number-format: "\@"`.
-10. **Modul Master Data Mapel & Integrasi Form Publik:**
-    * Master data kurikulum ujian sekolah terhubung dinamis ke input formulir publik melalui datalist pencarian cepat.
-11. **Tata Letak Filter Horizontal Mendatar:**
-    * Formulir filter pada menu Arsip Daftar Hadir dan Berita Acara tersusun sejajar rapi dalam satu baris mendatar dan responsif melipat di perangkat seluler.
+Sistem panel admin disusun menjadi 4 kelompok menu terpadu:
+
+### 📊 Dashboard
+* **Ringkasan Realtime:** Total kelas, siswa, guru, sesi ujian terdata, status Google Drive, alert selisih dokumen rekonsiliasi, dan pintasan cepat input.
+
+### 🏢 GRUP 1: DATA MASTER
+* **Data Kelas (`/admin/kelas.php`):** Kelola rombongan belajar tingkat X, XI, XII.
+* **Data Siswa (`/admin/siswa.php`):** Kelola data peserta ujian, filter per kelas, ekspor Excel `.xls`.
+* **Data Guru (`/admin/guru.php`):** Master pendidik & pengawas ujian, ceklis akses cepat, ekspor Excel `.xls`.
+* **Data Mata Pelajaran (`/admin/mapel.php`):** Master kurikulum ujian (Umum, Kejuruan, Muatan Lokal), sinkron otomatis ke formulir pengawas.
+* **Impor Data Excel (`/admin/import-siswa.php`):** Fasilitas unggah massal Siswa, Guru, dan Mapel berformat `.xls`.
+
+### 📈 GRUP 2: REKAP DAN LAPORAN
+* **Daftar Hadir & Berita Acara (`/admin/dhba.php`):** Entri cepat DHBA dari panel admin.
+* **Rekap Kehadiran Harian (`/admin/rekap-harian.php`):** Monitoring harian per tingkat dengan 7 kartu status warna, filter presisi, cetak A4, dan ekspor Excel.
+* **Rekap Kehadiran Siswa (`/admin/rekap-kehadiran.php`):** Rekapitulasi matriks kehadiran kelas dengan judul mapel vertikal (*rotated headers*), persentase kehadiran, ekspor Excel, dan cetak PDF Landscape.
+* **Arsip Daftar Hadir dan Berita Acara (`/admin/arsip-dhba.php`):** Pengarsipan terpadu DHBA, audit rekonsiliasi selisih dokumen, filter status, dan unduh massal berkas ZIP per tingkat/tanggal.
+
+### 🛡️ GRUP 3: PAKTA INTEGRITAS
+* **Formulir Pakta Integritas (`/admin/pakta-integritas.php`):** Input data dan tanda tangan panitia pelaksana.
+* **Arsip Pakta Integritas (`/admin/arsip-pakta.php`):** Tabel rekaman dokumen pakta integritas dan fitur cetak/unduh PDF.
+
+### ⚙️ GRUP 4: PENGATURAN
+* **Template Ujian (`/admin/template-ujian.php`):** Editor WYSIWYG redaksi berita acara dan konfigurasi nama ujian.
+* **Pengaturan Sekolah (`/admin/pengaturan.php`):** Pengaturan nama sekolah, alamat, kop surat naskah, unggah logo, dan tautan Google Drive.
+* **Manajemen Pengguna (`/admin/users.php`):** Tambah, ubah peran, dan intip password akun admin/operator.
+* **Profil Akun (`/admin/profil.php`):** Unggah avatar profil, ganti nama, dan perbarui password akun pribadi.
 
 ---
 
-## 🗄️ Arsitektur Basis Data
+## 🗄️ Basis Data Terpasang (Pre-Seeded)
 
-Aplikasi mendukung 2 mode basis data yang keduanya menyimpan seluruh perubahan secara terpusat:
+Aplikasi telah dilengkapi basis data SQLite mandiri di:
+```text
+database/sas.sqlite
+```
+Basis data ini telah terisi penuh (*pre-seeded*) dengan:
+* **Identitas Resmi:** SMK NEGERI FYJ Channel.
+* **11 Kelas Siap Pakai:** XII AK, XII BD 1, XII BD 2, XII DKV, XII LPB, XII LPKKK 1, XII LPKKK 2, XII MP 1, XII MP 2, XII TKJ, XII TSM.
+* **258 Siswa Aktif:** Lengkap dengan nomor NIS, NISN, dan rombel.
+* **Data Pendidik & Mata Pelajaran:** Siap dipilih melalui auto-complete / searchable dropdown pada formulir ujian.
+* **Riwayat Sesi Ujian & Berita Acara:** Tersimpan untuk simulasi langsung pelaporan harian dan rekonsiliasi.
 
-1. **SQLite (Bawaan & Siap Pakai):** Tersimpan di `database/sas.sqlite`. Sudah terisi penuh (*pre-seeded*) dengan:
-   * **Identitas Sekolah:** SMK NEGERI FYJ Channel (Jl. Merpati No. 1).
-   * **11 Kelas aktif:** XII AK, XII BD 1, XII BD 2, XII DKV, XII LPB, XII LPKKK 1, XII LPKKK 2, XII MP 1, XII MP 2, XII TKJ, XII TSM.
-   * **258 Siswa:** Lengkap dengan NIS, NISN, dan nama siswa terdaftar.
-   * **Data Guru & Pengawas:** Pendidik aktif dan siap dipilih pada formulir ujian.
-   * **31 Mata Pelajaran:** Kurikulum pre-seeded di tabel `mapel` (Umum, Kejuruan, Muatan Lokal).
-   * **100 Arsip Daftar Hadir & 94 Berita Acara:** Tersimpan lengkap dengan riwayat waktu pelaksanaan.
-   * **Template Ujian:** SAS Ganjil 2026/2027 siap pakai.
-2. **MySQL / MariaDB:** File dump skema dan data lengkap tersedia di:
+*(Tersedia pula skema cadangan MySQL di `database/database_mysql.sql` jika sewaktu-waktu ingin dialihkan ke server database MySQL/MariaDB).*
 
-   ```text
-   database/database_mysql.sql
-   ```
+---
 
-   Untuk beralih ke MySQL, cukup sesuaikan konstanta di `config/database.php`. Seluruh query telah diabstraksi via PDO sehingga 100% kompatibel antara SQLite dan MySQL.
+## 🛠️ Catatan Pemeliharaan & Pengembangan
+
+Bagi pengembang atau AI assistant yang akan melakukan modifikasi lebih lanjut:
+* **Wajib membaca file `Catatan.md` terlebih dahulu** sebelum melakukan pembaruan apapun pada kode sumber sistem ini.
+* Seluruh file PHP yang dimodifikasi wajib diverifikasi dengan `php -l` bebas error.
+* Repositori GitHub resmi: [https://github.com/01dell18-gif/Web-sas-DHnBA-2.git](https://github.com/01dell18-gif/Web-sas-DHnBA-2.git) (Branch `main`).
+
+---
+*© 2026 SMK NEGERI FYJ Channel — Sistem Administrasi Ujian Terpadu.*

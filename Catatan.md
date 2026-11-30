@@ -1,0 +1,167 @@
+# CATATAN TEKNIS DAN PANDUAN PENGEMBANGAN SISTEM (SAS)
+## WEB SAS: DAFTAR HADIR & BERITA ACARA UJIAN (DHnBA-2)
+**SMK NEGERI FYJ CHANNEL**
+
+---
+
+> [!IMPORTANT]
+> **ATURAN MUTLAK BAGI DEVELOPER / AI AGENT:**
+> **SELALU BACA DAN PAHAMI ISI FILE `Catatan.md` INI TERLEBIH DAHULU** sebelum memulai analisis, modifikasi, penambahan fitur, atau refactoring kode pada web ini. Dokumen ini merangkum arsitektur inti, batasan sistem, dan aturan konektivitas yang tidak boleh dirusak.
+
+---
+
+## 1. HAL-HAL PENTING YANG TIDAK BOLEH DIRUBAH (CRITICAL RULES)
+
+### A. Format Kunci Sesi Terpadu (`dhba_key`)
+* Setiap berkas absensi dan berita acara yang dibuat bersamaan diikat oleh pengenal unik: `dhba_key`.
+* Format baku `dhba_key`: `YYYY-MM-DD_TINGKAT_KELAS_MAPEL_SESI_RUANG` (contoh: `2026-11-30_XII_XII-TKJ_Matematika_Sesi-1_Ruang-01`).
+* **Jangan mengubah algoritma pembentukan `dhba_key`** baik di `/dhba.php`, `/admin/arsip-dhba.php`, maupun backend generator PDF. Format ini adalah dasar pencocokan silang (rekonsiliasi) dan penggabungan arsip otomatis.
+
+### B. Logo Sekolah dan Kop Surat Terpusat (`settings`)
+* Semua dokumen cetak (Daftar Hadir, Berita Acara, Pakta Integritas, Rekap Matriks, Rekap Harian) **WAJIB** mengambil logo dan teks kop surat secara dinamis dari tabel `settings` di database melalui fungsi helper `get_setting()` atau query PDO langsung.
+* **DILARANG KERAS** melakukan hardcode logo atau teks kop surat pada menu/dokumen baru. Logo yang aktif tersimpan di `storage/uploads/logo/` dan diatur melalui menu **Pengaturan** (`/admin/pengaturan.php`).
+
+### C. Server Binding & Konfigurasi Ekstensi PHP (`start-server.bat`)
+* Web server built-in PHP **HARUS SELALU** di-bind ke alamat `0.0.0.0:8081` (BUKAN `127.0.0.1:8081`). Binding ke `0.0.0.0` adalah syarat mutlak agar web dapat diakses oleh HP, tablet, atau komputer lain dalam satu jaringan Wi-Fi/LAN lokal.
+* Pada Windows, pemanggilan PHP via CLI **WAJIB** menyertakan opsi `-d extension_dir="...ext" -d browscap=""` dan mengaktifkan ekstensi (`pdo_sqlite`, `gd`, `zip`, `mbstring`). Hal ini untuk mencegah fatal error *PHP standard module* ketika project berada di drive berbeda dengan instalasi XAMPP/PHP (misal XAMPP di `C:` dan project di `D:`).
+* Script `start-server.bat` **TIDAK BOLEH** langsung keluar (exit) sendiri jika ada error; perintah `pause` harus selalu disertakan di akhir dan pada blok penanganan error.
+
+### D. Struktur Navigasi & Tata Letak Responsif Mobile
+* **Mode Mobile Web Publik & Admin:** Menggunakan navigasi bawah mengambang (`.mobile-bottom-nav`) dan menu samping drawer offcanvas (`.mobile-side-drawer`). Jangan menghapus class CSS ini dari `assets/css/app.css`.
+* Pratinjau Kertas A4 di perangkat mobile memiliki fitur **"Pas Lebar"** (`.scale-viewport`) agar lembar A4 tidak terpotong di layar HP.
+* Informasi nomor versi web **hanya diletakkan di sidebar navigasi / footer**, bukan di top navbar/header agar header tetap bersih dan proporsional.
+
+### E. Kompatibilitas Database Dual-Engine (SQLite & MySQL)
+* Sistem menggunakan **SQLite (`database/sas.sqlite`)** sebagai penyimpanan default mandiri tanpa perlu menyalakan service MySQL.
+* Seluruh kueri SQL di dalam sistem harus menggunakan abstraksi PDO berparameter (`prepare` & `execute`) yang kompatibel secara sintaks dengan SQLite dan MySQL (hindari sintaks non-standar yang merusak salah satu engine).
+
+### F. Git Repository Remote
+* Remote repository utama adalah:
+  `https://github.com/01dell18-gif/Web-sas-DHnBA-2.git` (Branch: `main`).
+* Setiap pembaruan yang selesai diverifikasi wajib di-commit dan di-push ke remote ini.
+
+---
+
+## 2. PETA MODUL & STRUKTUR FILE APLIKASI
+
+```
+App SAS/
+├── admin/                        # Panel Pengelola (Admin & Operator)
+│   ├── index.php                 # Dashboard statistik, metrik, & pintasan cepat
+│   ├── layout_header.php         # Kerangka header & sidebar admin (Grup 1-4)
+│   ├── layout_footer.php         # Script penutup & modal info versi aplikasi
+│   ├── dhba.php                  # Input formulir terpadu DHBA di panel admin
+│   ├── arsip-dhba.php            # Arsip terpadu DHBA, filter rekonsiliasi & ZIP
+│   ├── rekap-harian.php          # [BARU] Rekap Kehadiran Harian per Tingkat (Statistik 7 Card)
+│   ├── rekap-kehadiran.php       # Rekap Matriks Kehadiran Siswa per Kelas (Rotated Header)
+│   ├── pakta-integritas.php      # Formulir Pakta Integritas Panitia Pelaksana
+│   ├── arsip-pakta.php           # Arsip Pakta Integritas Panitia & Unduh ZIP/PDF
+│   ├── kelas.php                 # Master Data Kelas
+│   ├── siswa.php                 # Master Data Siswa & Ekspor Excel (.xls)
+│   ├── guru.php                  # Master Data Guru & Pengawas Ujian
+│   ├── mapel.php                 # Master Data Mata Pelajaran Ujian
+│   ├── import-siswa.php          # Impor Terpadu Excel (.xls) Siswa, Guru, Mapel
+│   ├── template-ujian.php        # Editor Template Ujian & Redaksi Berita Acara
+│   ├── pengaturan.php            # Konfigurasi Identitas Sekolah, Logo, Kop & Drive
+│   ├── users.php                 # Manajemen Akun Pengguna & Hak Akses (RBAC)
+│   ├── profil.php                # Profil Akun, Ganti Password, & Upload Avatar
+│   ├── preview.php               # Pratinjau Dokumen A4 Terpadu Tab Baru
+│   ├── export-rekap-excel.php    # Ekspor Excel (.xls) Matriks Kehadiran
+│   ├── export-rekap-pdf.php      # Cetak PDF Matriks Kehadiran Siswa
+│   └── login.php / logout.php    # Otentikasi sesi admin/operator
+│
+├── api/                          # REST API & Endpoint Pendukung
+│   ├── get-students.php          # Mengambil daftar siswa berdasarkan class_id (JSON)
+│   ├── clear-cache.php           # Pembersih cache sesi dan temporary storage
+│   └── get-pakta-detail.php      # Detail data pakta integritas untuk modal popup
+│
+├── assets/                       # Aset Statis UI
+│   ├── css/app.css               # Desain utama, tema modern, mobile navigation & print rules
+│   └── js/app.js                 # Logika interaktif frontend & signature pad
+│
+├── config/                       # Konfigurasi Inti
+│   └── database.php              # Koneksi PDO SQLite / MySQL & helper sistem
+│
+├── database/                     # Tempat Berkas Database
+│   ├── sas.sqlite                # Database aktif SQLite (pre-seeded lengkap)
+│   └── database_mysql.sql        # Dump skema alternatif MySQL
+│
+├── storage/                      # Folder Penyimpanan File Dinamis
+│   └── uploads/                  # Foto logo, tanda tangan, foto ruang ujian
+│
+├── index.php                     # Beranda Portal Web Publik (Mobile Responsive)
+├── dhba.php                      # Formulir Terpadu Publik Daftar Hadir & Berita Acara
+├── pakta-integritas.php          # Formulir Publik Pakta Integritas Ujian Resmi
+├── arsip.php                     # Portal Publik Pelihat Arsip Pengawas (dengan tab DHBA & Pakta)
+├── generate-dhba.php             # Mesin Dompdf Generator PDF DHBA A4
+├── generate-pakta.php            # Mesin Dompdf Generator PDF Pakta Integritas A4
+├── start-server.bat              # Script Runner Server Lokal & LAN Multi-Device
+├── Dockerfile                    # Konfigurasi Image Docker PHP 8.2 Apache
+├── docker-compose.yml            # Konfigurasi Kontainer Docker
+├── Catatan.md                    # DOKUMEN INI (Wajib dibaca sebelum update)
+└── README.md                     # Panduan Lengkap Pengguna & Operator
+```
+
+---
+
+## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
+
+### Pembaruan v2.5.0 (30 November 2026)
+1. **Menu Rekap Kehadiran Harian per Tingkat (`/admin/rekap-harian.php`):**
+   * Diletakkan di panel admin pada grup **Rekap dan Laporan**.
+   * Menampilkan 7 kartu indikator metrik berwarna:
+     - `TOTAL PESERTA` (Aksen Biru)
+     - `HADIR` (Aksen Hijau Emerald)
+     - `SAKIT (S)` (Aksen Oranye Amber)
+     - `IZIN (I)` (Aksen Kuning)
+     - `DISPENSASI (D)` (Aksen Biru Muda Sky)
+     - `ALPHA / TANPA KET` (Aksen Merah)
+     - `TOTAL TIDAK HADIR` (Aksen Ungu)
+   * Dilengkapi filter presisi: Tanggal Ujian, Tingkat Kelas (X/XI/XII), Kelas Spesifik, Status Tampil (Default: Hanya Siswa Tidak Hadir), dan Mata Pelajaran.
+   * Dilengkapi fitur **Cetak Dokumen (A4)** siap cetak langsung dan tombol **Ekspor Excel (.xls)**.
+   * Database telah diisi (*seeded*) dengan data sampel presensi 30 November 2026 yang cocok 100% dengan kebutuhan operasional sekolah.
+
+2. **Penyempurnaan Script Runner `start-server.bat`:**
+   * Deteksi otomatis instalasi PHP di `C:\xampp`, `D:\xampp`, `E:\xampp`, `C:\laragon`, `D:\laragon`, `C:\php`, `D:\php`, dan System PATH.
+   * Menghindari crash fatal lintas drive dengan secara otomatis mengatur `-d extension_dir="...ext" -d browscap=""`.
+   * Otomatis membuat folder penyimpanan (`database`, `uploads`, `uploads/signatures`, `uploads/arsip_pakta`) jika belum ada.
+   * Otomatis mendeteksi IP LAN komputer utama dan menampilkan petunjuk URL agar HP/tablet lain dapat langsung mengakses via `http://<IP_KOMPUTER>:8081/`.
+   * Deteksi port 8081 jika sudah aktif sehingga tidak menumpuk proses baru.
+   * Jendela CMD tidak langsung tertutup jika ada kendala, memudahkan diagnosa.
+
+3. **Penggabungan Formulir & Arsip DHBA:**
+   * Formulir Daftar Hadir dan Formulir Berita Acara digabung menjadi satu alur input efisien di `/dhba.php` (Publik) dan `/admin/dhba.php` (Admin).
+   * Pratinjau Kertas A4 dapat beralih langsung antara tampilan Berita Acara dan Daftar Hadir dengan 1 kali klik.
+   * Menu arsip digabung menjadi **Arsip Daftar Hadir dan Berita Acara** (`/admin/arsip-dhba.php`) dilengkapi tab audit/rekonsiliasi dokumen dan unduh berkas ZIP massal.
+
+4. **Integrasi Pakta Integritas Panitia Pelaksana:**
+   * Formulir publik di `/pakta-integritas.php` dan admin di `/admin/pakta-integritas.php`.
+   * Menggunakan logo dan kop surat terpusat dari Pengaturan.
+   * Dilengkapi tombol modal popup *Buka Arsip Pakta Integritas* di web publik.
+
+5. **Optimalisasi Tampilan Mobile (Mobile Adaptive UI):**
+   * Bilah menu navigasi bawah (`.mobile-bottom-nav`) seperti aplikasi native pada smartphone.
+   * Drawer menu samping minimalis, judul dan logo tertata rapi.
+   * Fitur auto-scale pratinjau A4 agar tidak terpotong pada layar ponsel beresolusi kecil.
+
+---
+
+## 4. PROSEDUR SEBELUM MELAKUKAN UPDATE TERBARU (CHECKLIST)
+
+Setiap kali akan mengimplementasikan perubahan baru di repositori ini, ikuti langkah berikut:
+1. **Baca `Catatan.md`** secara saksama untuk memastikan fitur baru tidak melanggar aturan di Bagian 1.
+2. Lakukan pengecekan sintaksis PHP dengan:
+   ```cmd
+   php -l path/to/file.php
+   ```
+   Pastikan tidak ada sintaks error sebelum file diuji.
+3. Pastikan database SQLite `database/sas.sqlite` tetap memiliki integritas data yang valid.
+4. Periksa apakah menu baru memerlukan update pada `layout_header.php`, `index.php`, atau `assets/css/app.css`.
+5. Uji responsivitas baik pada mode desktop maupun mobile viewport (lebar $\le 768\text{px}$).
+6. Dokumentasikan penambahan/perubahan baru ke dalam `Catatan.md` pada bagian **LOG PEMBARUAN TERAKHIR**.
+7. Commit dan push ke repository GitHub:
+   ```cmd
+   git add .
+   git commit -m "deskripsi pembaruan"
+   git push origin main
+   ```
