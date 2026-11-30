@@ -1043,49 +1043,48 @@ function generate_berita_acara_pdf_file(int $id): ?string {
 
 // --- INFORMASI VERSI WEB & CHANGELOG ---
 if (!defined('APP_VERSION')) {
-    define('APP_VERSION', '2.4.0');
+    define('APP_VERSION', '2.5.0');
 }
 
 function get_app_version_info(): array {
     return [
         'version' => APP_VERSION,
-        'release_date' => '29 November 2026',
-        'build_code' => 'DHnBA-2.4.0-PROD',
+        'release_date' => '30 November 2026',
+        'build_code' => 'DHnBA-2.5.0-PROD',
         'app_name' => 'SAS - Sistem Administrasi Ujian',
         'repo_url' => 'https://github.com/01dell18-gif/Web-sas-DHnBA-2.git',
         'current_features' => [
             [
+                'badge' => 'UTAMA',
+                'badge_color' => '#4f46e5',
+                'title' => 'Formulir Terpadu DHBA (Daftar Hadir & Berita Acara)',
+                'desc' => 'Penggabungan formulir pengisian presensi siswa dan berita acara ujian menjadi 1 formulir terpadu (DHBA) sehingga pengawas cukup mengisi sekali untuk mencetak kedua berkas sekaligus.'
+            ],
+            [
+                'badge' => 'BARU',
+                'badge_color' => '#0284c7',
+                'title' => 'Switcher Pratinjau Kertas A4 (DH vs BA)',
+                'desc' => 'Tampilan pratinjau kertas A4 interaktif dilengkapi bilah pengalih instan untuk memeriksa Lembar Daftar Hadir dan Lembar Berita Acara (2 Halaman beserta foto dokumentasi).'
+            ],
+            [
                 'badge' => 'BARU',
                 'badge_color' => '#10b981',
-                'title' => 'Grup Pakta Integritas (Pengawas Ruang & Panitia Pelaksana)',
-                'desc' => 'Dukungan resmi untuk Pakta Integritas Pengawas Ruang dan Panitia Pelaksana. Dilengkapi input khusus "Jabatan dalam Panitia", pencarian otomatis nama guru & NIP dari database, serta tanda tangan digital kanvas.'
+                'title' => 'Arsip Terpadu Daftar Hadir dan Berita Acara',
+                'desc' => 'Penggabungan Arsip Daftar Hadir, Berita Acara, dan Audit Rekonsiliasi menjadi 1 menu lengkap di panel admin, dilengkapi filter status kelengkapan dan bilah unduh ZIP cepat per kelas/tanggal.'
             ],
             [
-                'badge' => 'BARU',
-                'badge_color' => '#6366f1',
-                'title' => 'Pratinjau Kertas A4 (Live Simulation) & Dompdf Generator',
-                'desc' => 'Tampilan cetak kertas A4 interaktif secara real-time di layar. Dokumen PDF A4 resmi dapat diunduh langsung dan tersimpan permanen di storage server.'
-            ],
-            [
-                'badge' => 'UPDATE',
-                'badge_color' => '#0284c7',
-                'title' => 'Sinkronisasi Otomatis Logo Sekolah & Kop Surat',
-                'desc' => 'Logo web dan kop surat instansi pada seluruh formulir pakta integritas dan cetak terhubung 100% secara dinamis dengan menu Pengaturan Sistem.'
-            ],
-            [
-                'badge' => 'BARU',
-                'badge_color' => '#f59e0b',
-                'title' => 'Popup Arsip Dokumen Cepat di Web Publik',
-                'desc' => 'Akses modal popup instan di antarmuka publik untuk melihat dan mengunduh seluruh arsip dokumen Pakta Integritas tanpa hambatan otentikasi.'
-            ],
-            [
-                'badge' => 'BARU',
-                'badge_color' => '#8b5cf6',
-                'title' => 'Editor Template Visual WYSIWYG Admin',
-                'desc' => 'Menu Template Pakta Integritas di admin panel untuk mengubah judul, butir-butir ikrar integritas, variabel dinamis, serta tombol pulihkan ke standar resmi.'
+                'badge' => 'DOCKER',
+                'badge_color' => '#059669',
+                'title' => 'Dukungan Docker Container Aktif',
+                'desc' => 'Tersedia Dockerfile dan docker-compose.yml untuk menjalankan web aplikasi secara kontainerisasi penuh dengan Apache PHP 8.2 dan persistensi database/storage.'
             ]
         ],
         'version_history' => [
+            [
+                'version' => 'v2.4.0',
+                'date' => '29 November 2026',
+                'summary' => 'Grup Pakta Integritas (Pengawas & Panitia), Mobile Bottom Navigation & Drawer UI.'
+            ],
             [
                 'version' => 'v2.3.0',
                 'date' => '28 November 2026',
@@ -1239,8 +1238,7 @@ function render_public_mobile_nav(string $activePage = ''): string {
     $ver = APP_VERSION;
     $homeActive = ($activePage === 'home') ? 'active' : '';
     $adminActive = ($activePage === 'admin') ? 'active' : '';
-    $absensiActive = ($activePage === 'absensi') ? 'active' : '';
-    $baActive = ($activePage === 'berita-acara') ? 'active' : '';
+    $dhbaActive = ($activePage === 'dhba' || $activePage === 'absensi' || $activePage === 'berita-acara') ? 'active' : '';
     $paktaActive = ($activePage === 'pakta') ? 'active' : '';
     $arsipActive = ($activePage === 'arsip') ? 'active' : '';
 
@@ -1275,18 +1273,11 @@ function render_public_mobile_nav(string $activePage = ''): string {
     </div>
 
     <div class="public-drawer-body">
-        <a href="/absensi.php" class="public-drawer-item {$absensiActive}">
+        <a href="/dhba.php" class="public-drawer-item {$dhbaActive}">
             <div class="drawer-item-icon">
-                <i class="bi bi-clipboard-check"></i>
+                <i class="bi bi-file-earmark-diff"></i>
             </div>
-            <div class="drawer-item-text">Daftar Hadir</div>
-        </a>
-
-        <a href="/berita-acara.php" class="public-drawer-item {$baActive}">
-            <div class="drawer-item-icon">
-                <i class="bi bi-file-earmark-text"></i>
-            </div>
-            <div class="drawer-item-text">Berita Acara</div>
+            <div class="drawer-item-text">Daftar Hadir & Berita Acara</div>
         </a>
 
         <a href="/pakta-integritas.php" class="public-drawer-item {$paktaActive}">

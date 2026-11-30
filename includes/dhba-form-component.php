@@ -1,0 +1,687 @@
+<?php
+// Reusable Component: Formulir & Pratinjau Terpadu Daftar Hadir & Berita Acara (DHBA)
+// Digunakan di Web Publik (/dhba.php) dan Panel Admin (/admin/dhba.php)
+
+if (!isset($templates)) {
+    $templates = dbFetchAll("SELECT * FROM template_ujian WHERE aktif = 1 ORDER BY id DESC");
+}
+if (!isset($classes)) {
+    $classes = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY tingkat DESC, nama_kelas ASC");
+}
+if (!isset($gurus)) {
+    $gurus = dbFetchAll("SELECT * FROM guru WHERE aktif = 1 ORDER BY nama ASC");
+}
+if (!isset($mapels)) {
+    $mapels = dbFetchAll("SELECT * FROM mapel WHERE aktif = 1 ORDER BY nama_mapel ASC");
+}
+
+$defaultTpl = $templates[0] ?? [
+    'id' => 1,
+    'nama_ujian' => 'Sumatif Akhir Semester (SAS) Ganjil',
+    'tahun_ajaran' => '2026/2027'
+];
+$namaSekolah = $namaSekolah ?? get_setting('nama_sekolah', 'SMK NEGERI FYJ Channel');
+$kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png');
+?>
+
+<style>
+.preview-switch-bar {
+    display: flex;
+    align-items: center;
+    background: #1e293b;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 3px;
+}
+.btn-preview-switch {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.btn-preview-switch.active {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+.btn-preview-switch:hover:not(.active) {
+    color: #f8fafc;
+    background: rgba(255,255,255,0.08);
+}
+.student-status-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.student-status-btn.active-Hadir {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #047857;
+}
+.student-status-btn.active-Dispensasi {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+.student-status-btn.active-Izin {
+    background: #fefce8;
+    border-color: #facc15;
+    color: #a16207;
+}
+.student-status-btn.active-Sakit {
+    background: #fff7ed;
+    border-color: #fb923c;
+    color: #c2410c;
+}
+.student-status-btn.active-Tidak {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #b91c1c;
+}
+</style>
+
+<!-- Mobile Tabs Switcher (Formulir vs Pratinjau Kertas A4) -->
+<div class="mobile-tabs">
+    <button type="button" class="mobile-tab-btn active" data-tab="form">
+        <i class="bi bi-pencil-square"></i> Formulir Input
+    </button>
+    <button type="button" class="mobile-tab-btn" data-tab="preview">
+        <i class="bi bi-file-earmark-pdf"></i> Pratinjau Kertas A4
+    </button>
+</div>
+
+<div class="split-layout">
+    <!-- PANEL FORMULIR (KIRI) -->
+    <div class="panel-form" id="panelForm">
+        <form id="formDHBA" method="POST" action="/generate-dhba.php" enctype="multipart/form-data">
+            <?= csrf_field() ?>
+            <input type="hidden" name="ttd_pengawas_1_data" id="ttd_pengawas_1_data">
+            <input type="hidden" name="ttd_pengawas_2_data" id="ttd_pengawas_2_data">
+            <input type="hidden" name="template_id" id="template_id" value="<?= $defaultTpl['id'] ?>">
+            <input type="hidden" name="foto_base64_json" id="foto_base64_json">
+
+            <!-- 1. IDENTITAS & JADWAL UJIAN -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title"><i class="bi bi-calendar-event"></i> 1. Identitas & Jadwal Ujian</span>
+                </div>
+                <div class="card-body">
+                    <?php if (!empty($templates)): ?>
+                    <div class="form-group">
+                        <label class="form-label" for="selectTemplate">Pilih Template Ujian</label>
+                        <select id="selectTemplate" class="form-select" onchange="applyExamTemplate(this.value)">
+                            <?php foreach ($templates as $t): ?>
+                                <option value="<?= $t['id'] ?>" 
+                                        data-nama="<?= htmlspecialchars($t['nama_ujian']) ?>" 
+                                        data-tahun="<?= htmlspecialchars($t['tahun_ajaran']) ?>"
+                                        data-semester="Ganjil"
+                                        <?= $t['id'] == $defaultTpl['id'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($t['nama_ujian']) ?> (<?= htmlspecialchars($t['tahun_ajaran']) ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <?php endif; ?>
+
+                    <div class="form-group">
+                        <label class="form-label" for="nama_ujian">Nama Ujian <span class="required">*</span></label>
+                        <input type="text" name="nama_ujian" id="nama_ujian" class="form-control" 
+                               value="<?= htmlspecialchars($defaultTpl['nama_ujian']) ?>" required>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="tahun_ajaran">Tahun Ajaran <span class="required">*</span></label>
+                            <input type="text" name="tahun_ajaran" id="tahun_ajaran" class="form-control" 
+                                   value="<?= htmlspecialchars($defaultTpl['tahun_ajaran']) ?>" placeholder="Misal: 2026/2027" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="semester">Semester <span class="required">*</span></label>
+                            <select name="semester" id="semester" class="form-select" required>
+                                <option value="Ganjil" selected>Ganjil</option>
+                                <option value="Genap">Genap</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="tanggal_ujian">Tanggal Pelaksanaan <span class="required">*</span></label>
+                            <input type="date" name="tanggal_ujian" id="tanggal_ujian" class="form-control" 
+                                   value="<?= date('Y-m-d') ?>" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="mata_pelajaran">Mata Pelajaran <span class="required">*</span></label>
+                            <input type="text" name="mata_pelajaran" id="mata_pelajaran" class="form-control input-mapel-search" 
+                                   list="datalist_mapel" placeholder="Ketik atau pilih mata pelajaran..." autocomplete="off" required>
+                            <datalist id="datalist_mapel">
+                                <?php foreach ($mapels as $m): ?>
+                                    <option value="<?= htmlspecialchars($m['nama_mapel']) ?>">
+                                        <?= !empty($m['kode_mapel']) ? '[' . htmlspecialchars($m['kode_mapel']) . '] ' : '' ?><?= htmlspecialchars($m['nama_mapel']) ?><?= !empty($m['kelompok']) ? ' (' . htmlspecialchars($m['kelompok']) . ')' : '' ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="sesi">Sesi Ujian</label>
+                            <input type="text" name="sesi" id="sesi" class="form-control" placeholder="Contoh: 1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="ruang">Ruang Ujian <span class="required">*</span></label>
+                            <input type="text" name="ruang" id="ruang" class="form-control" placeholder="Contoh: Lab 1" value="Lab 1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Waktu Mulai - Selesai (24 Jam) <span class="required">*</span></label>
+                            <div style="display: flex; gap: 6px; align-items: center;">
+                                <input type="text" name="jam_mulai" id="jam_mulai" class="form-control time-24h" 
+                                       value="07:30" placeholder="07:30" maxlength="5" pattern="^([01]?[0-9]|2[0-3]):[0-5][0-9]$" title="Format jam 24 jam HH:mm" required>
+                                <span style="font-weight: bold; color: var(--slate-600);">-</span>
+                                <input type="text" name="jam_selesai" id="jam_selesai" class="form-control time-24h" 
+                                       value="09:30" placeholder="09:30" maxlength="5" pattern="^([01]?[0-9]|2[0-3]):[0-5][0-9]$" title="Format jam 24 jam HH:mm" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PEMILIHAN KELAS & PRESENSI SISWA -->
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <span class="card-title"><i class="bi bi-people"></i> 2. Kelas & Kehadiran Peserta</span>
+                    <button type="button" id="btnSetAllHadir" class="btn btn-secondary btn-sm" style="font-size: 0.76rem; padding: 3px 8px;">
+                        <i class="bi bi-check2-all"></i> Set Semua Hadir
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="class_id">Pilih Kelas Ujian <span class="required">*</span></label>
+                        <input type="hidden" name="nama_kelas" id="nama_kelas">
+                        <select name="class_id" id="class_id" class="form-select" required>
+                            <option value="">-- Pilih Kelas Aktif --</option>
+                            <?php foreach ($classes as $c): ?>
+                                <option value="<?= $c['id'] ?>" data-nama="<?= htmlspecialchars($c['nama_kelas']) ?>">
+                                    <?= htmlspecialchars($c['nama_kelas']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <!-- Indikator Loading -->
+                    <div id="studentLoading" style="display: none; text-align: center; padding: 1.25rem; color: var(--primary);">
+                        <i class="bi bi-arrow-repeat spin"></i> Memuat daftar peserta ujian...
+                    </div>
+
+                    <!-- Container Input Siswa -->
+                    <div id="studentsContainer" style="max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem; background: #fafafa;">
+                        <div style="text-align: center; color: var(--text-muted); padding: 1.5rem; font-size: 0.85rem;">
+                            <i class="bi bi-person-lines-fill" style="font-size: 1.5rem; display: block; margin-bottom: 0.35rem; opacity: 0.5;"></i>
+                            Silakan pilih kelas di atas untuk memuat daftar siswa.
+                        </div>
+                    </div>
+
+                    <!-- Rekapitulasi Presensi Live -->
+                    <div style="background: var(--slate-50); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.85rem; margin-top: 0.65rem;">
+                        <div style="font-weight: 700; font-size: 0.8rem; color: var(--text-heading); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem;">
+                            <i class="bi bi-pie-chart" style="color: var(--primary);"></i> Sinkronisasi Rekap Kehadiran:
+                        </div>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; font-size: 0.8rem;">
+                            <span>Hadir: <strong id="rekapHadirForm">0</strong></span>
+                            <span>Dispensasi: <strong id="rekapDispensasiForm">0</strong></span>
+                            <span>Izin: <strong id="rekapIzinForm">0</strong></span>
+                            <span>Sakit: <strong id="rekapSakitForm">0</strong></span>
+                            <span>Tidak Hadir: <strong id="rekapTidakHadirForm" style="color: var(--danger);">0</strong></span>
+                            <span>Total Siswa: <strong id="rekapTotalForm">0</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Inputs Sinkron Berita Acara -->
+                    <input type="hidden" name="peserta_seharusnya" id="peserta_seharusnya" value="0">
+                    <input type="hidden" name="peserta_hadir" id="peserta_hadir" value="0">
+                    <input type="hidden" name="peserta_tidak_hadir" id="peserta_tidak_hadir" value="0">
+                </div>
+            </div>
+
+            <!-- 3. KELENGKAPAN BERITA ACARA -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title"><i class="bi bi-file-earmark-richtext"></i> 3. Kelengkapan Berita Acara & Foto</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="blangko_berita_acara">Blangko Berita Acara (Eks)</label>
+                            <input type="number" name="blangko_berita_acara" id="blangko_berita_acara" class="form-control" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="blangko_daftar_hadir">Blangko Daftar Hadir (Eks)</label>
+                            <input type="number" name="blangko_daftar_hadir" id="blangko_daftar_hadir" class="form-control" value="1" min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="catatan_pelaksanaan">Catatan / Kejadian Khusus Selama Ujian</label>
+                        <textarea name="catatan_pelaksanaan" id="catatan_pelaksanaan" class="form-control" rows="2" placeholder="Pelaksanaan ujian berjalan tertib, aman, dan lancar tanpa kendala teknis.">Pelaksanaan ujian berjalan tertib, aman, dan lancar tanpa kendala teknis.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="foto_kegiatan">Unggah Foto Dokumentasi Pelaksanaan (Maksimal 4 Foto)</label>
+                        <input type="file" name="foto_kegiatan[]" id="foto_kegiatan" class="form-control" accept="image/*" multiple>
+                        <div class="form-hint">Dapat memilih langsung dari kamera HP atau galeri. Foto otomatis dikompresi agar proses unduh cepat.</div>
+                    </div>
+
+                    <div id="fotoPreviewBox" style="display: none; margin-top: 0.65rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                            <span style="font-size: 0.8rem; font-weight: 600; color: var(--slate-700);">
+                                Foto Terpilih (<span id="fotoCount">0</span>/4):
+                            </span>
+                            <button type="button" id="btnClearPhotos" class="btn btn-secondary btn-sm" style="padding: 2px 7px; font-size: 0.74rem;">
+                                <i class="bi bi-trash"></i> Hapus Foto
+                            </button>
+                        </div>
+                        <div id="fotoThumbnailsList" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. IDENTITAS & TANDA TANGAN PENGAWAS -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title"><i class="bi bi-pen"></i> 4. Identitas & Tanda Tangan Pengawas</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--primary);">
+                                <i class="bi bi-person-check-fill"></i> Pengawas I
+                            </h4>
+                            <div class="form-group">
+                                <label class="form-label" for="nama_pengawas_1">
+                                    Nama Lengkap <span class="required">*</span>
+                                    <span style="font-weight: normal; font-size: 0.72rem; color: var(--text-muted);">(Ketik/pilih guru)</span>
+                                </label>
+                                <input type="text" name="nama_pengawas_1" id="nama_pengawas_1" list="list_guru_pengawas" 
+                                       class="form-control input-guru-search" 
+                                       placeholder="Ketik untuk mencari atau pilih guru..." 
+                                       autocomplete="off" required 
+                                       oninput="handleGuruSearch(1, this)" 
+                                       onchange="handleGuruSearch(1, this)">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="nip_pengawas_1">NIP (Opsional)</label>
+                                <input type="text" name="nip_pengawas_1" id="nip_pengawas_1" class="form-control" placeholder="19800101... atau -">
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--primary);">
+                                <i class="bi bi-person-check"></i> Pengawas II
+                            </h4>
+                            <div class="form-group">
+                                <label class="form-label" for="nama_pengawas_2">
+                                    Nama Lengkap (Opsional)
+                                    <span style="font-weight: normal; font-size: 0.72rem; color: var(--text-muted);">(Ketik/pilih guru)</span>
+                                </label>
+                                <input type="text" name="nama_pengawas_2" id="nama_pengawas_2" list="list_guru_pengawas" 
+                                       class="form-control input-guru-search" 
+                                       placeholder="Ketik untuk mencari atau pilih guru..." 
+                                       autocomplete="off" 
+                                       oninput="handleGuruSearch(2, this)" 
+                                       onchange="handleGuruSearch(2, this)">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="nip_pengawas_2">NIP (Opsional)</label>
+                                <input type="text" name="nip_pengawas_2" id="nip_pengawas_2" class="form-control" placeholder="19850202... atau -">
+                            </div>
+                        </div>
+                    </div>
+
+                    <datalist id="list_guru_pengawas">
+                        <?php foreach ($gurus as $g): ?>
+                            <option value="<?= htmlspecialchars($g['nama']) ?>">NIP: <?= htmlspecialchars($g['nip'] ?: '-') ?></option>
+                        <?php endforeach; ?>
+                    </datalist>
+
+                    <!-- Pilihan Mode Tanda Tangan -->
+                    <div style="background: var(--slate-50); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.85rem; margin: 0.65rem 0;">
+                        <label class="form-label" style="font-weight: 700; margin-bottom: 0.35rem;">Metode Tanda Tangan Pengawas:</label>
+                        <div style="display: flex; gap: 1.25rem;">
+                            <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.82rem;">
+                                <input type="radio" name="signature_mode" value="digital" checked>
+                                <span>Gores Tanda Tangan Digital (Di Layar HP/Mouse)</span>
+                            </label>
+                            <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.82rem;">
+                                <input type="radio" name="signature_mode" value="manual">
+                                <span>Tanda Tangan Pena Basah Manual (Setelah Dicetak)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Canvas Tanda Tangan Digital -->
+                    <div id="canvasContainer">
+                        <div class="grid-2">
+                            <div>
+                                <label class="form-label">Tanda Tangan Pengawas I:</label>
+                                <div class="signature-box" style="border: 1.5px dashed #cbd5e1; border-radius: 6px; background: #fff;">
+                                    <canvas id="canvas_ttd_pengawas_1" style="width: 100%; height: 115px; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px;">
+                                    <button type="button" id="btnClearTtd1" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;"><i class="bi bi-eraser"></i> Bersihkan</button>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted);">Sentuhan / mouse</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Tanda Tangan Pengawas II:</label>
+                                <div class="signature-box" style="border: 1.5px dashed #cbd5e1; border-radius: 6px; background: #fff;">
+                                    <canvas id="canvas_ttd_pengawas_2" style="width: 100%; height: 115px; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3px;">
+                                    <button type="button" id="btnClearTtd2" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;"><i class="bi bi-eraser"></i> Bersihkan</button>
+                                    <span style="font-size: 0.7rem; color: var(--text-muted);">Sentuhan / mouse</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="manualSignNotice" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.65rem 0.85rem; border-radius: 6px; font-size: 0.8rem; color: #1e40af; margin-top: 0.5rem;">
+                        <i class="bi bi-info-circle-fill" style="margin-right: 0.35rem;"></i> <strong>Mode Manual Dipilih:</strong> Dokumen PDF akan menyediakan kolom tanda tangan kosong untuk dibubuhi tanda tangan pena basah setelah dicetak.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOMBOL AKSI UTAMA DHBA -->
+            <div class="form-actions" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="submit" name="action" value="zip" class="btn btn-primary" style="flex: 2; padding: 0.75rem 1rem; font-size: 0.95rem; font-weight: 700;">
+                    <i class="bi bi-file-earmark-zip"></i> Unduh Paket DHBA (.ZIP)
+                </button>
+                <button type="submit" name="action" value="download_ba" class="btn btn-secondary" style="padding: 0.75rem;" title="Unduh Lembar Berita Acara Saja">
+                    <i class="bi bi-file-earmark-text"></i> PDF Berita Acara
+                </button>
+                <button type="submit" name="action" value="download_dh" class="btn btn-secondary" style="padding: 0.75rem;" title="Unduh Lembar Daftar Hadir Saja">
+                    <i class="bi bi-clipboard-check"></i> PDF Daftar Hadir
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="confirmResetDHBAForm()" style="padding: 0.75rem;" title="Reset Formulir">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- PANEL PRATINJAU KERTAS A4 (KANAN) -->
+    <div class="panel-preview" id="panelPreview">
+        <div class="panel-preview-header" style="position: sticky; top: 0; z-index: 20; background: #253047; color: #ffffff; width: 100%; padding: 0.55rem 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; box-shadow: 0 2px 6px rgba(37, 48, 71, 0.15);">
+            <!-- Switcher Tombol: Daftar Hadir vs Berita Acara -->
+            <div class="preview-switch-bar">
+                <button type="button" class="btn-preview-switch active" id="btnSwitchDH" onclick="switchA4Preview('dh')">
+                    <i class="bi bi-clipboard-check"></i> Daftar Hadir
+                </button>
+                <button type="button" class="btn-preview-switch" id="btnSwitchBA" onclick="switchA4Preview('ba')">
+                    <i class="bi bi-file-earmark-text"></i> Berita Acara
+                </button>
+            </div>
+
+            <!-- Tombol Pas Lebar / 100% Scaler A4 -->
+            <div style="display: flex; align-items: center; gap: 0.35rem;">
+                <button type="button" id="btnZoomToggle" class="btn btn-sm" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;" onclick="togglePreviewFit()" title="Sesuaikan lebar halaman dengan layar">
+                    <i class="bi bi-aspect-ratio"></i> Pas Lebar
+                </button>
+            </div>
+        </div>
+
+        <div class="a4-wrapper" id="a4Wrapper">
+            <!-- ============================================ -->
+            <!-- DOKUMEN 1: PRATINJAU A4 DAFTAR HADIR        -->
+            <!-- ============================================ -->
+            <div id="previewDHContainer" style="width: 100%;">
+                <div class="a4-page" id="a4PageDH">
+                    <!-- KOP SURAT SEKOLAH -->
+                    <div id="pvDHKopSurat">
+                        <?= render_kop_surat_html(false) ?>
+                    </div>
+
+                    <!-- JUDUL DOKUMEN -->
+                    <div class="doc-title" style="text-align: center; font-size: 11.5pt; font-weight: bold; text-transform: uppercase; margin: 10px 0 12px 0; line-height: 1.3;">
+                        DAFTAR HADIR PESERTA UJIAN<br>
+                        <span id="pvDHNamaUjian">SUMATIF AKHIR SEMESTER (SAS) GANJIL</span><br>
+                        TAHUN AJARAN <span id="pvDHTahunAjaran">2026/2027</span>
+                    </div>
+
+                    <!-- METADATA UJIAN -->
+                    <table class="meta-table" style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
+                        <tr>
+                            <td style="width: 16%;">Hari / Tanggal</td>
+                            <td style="width: 2%;">:</td>
+                            <td style="width: 38%;"><strong id="pvDHHariTanggal">-</strong></td>
+                            <td style="width: 14%;">Kelas</td>
+                            <td style="width: 2%;">:</td>
+                            <td style="width: 28%;"><strong id="pvDHKelas">-</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Mata Pelajaran</td>
+                            <td>:</td>
+                            <td><strong id="pvDHMataPelajaran">-</strong></td>
+                            <td>Sesi / Ruang</td>
+                            <td>:</td>
+                            <td><span id="pvDHSesi">1</span> / <span id="pvDHRuang">Lab 1</span></td>
+                        </tr>
+                        <tr>
+                            <td>Waktu Ujian</td>
+                            <td>:</td>
+                            <td><span id="pvDHWaktu">07:30 - 09:30 WITA</span></td>
+                            <td>Semester</td>
+                            <td>:</td>
+                            <td><span id="pvDHSemester">Ganjil</span></td>
+                        </tr>
+                    </table>
+
+                    <!-- TABEL SISWA -->
+                    <table class="attendance-table" style="width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 15px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 35px; border: 1px solid #000; padding: 4px; background: #f1f5f9; text-align: center;">No</th>
+                                <th style="width: 85px; border: 1px solid #000; padding: 4px; background: #f1f5f9; text-align: center;">NIS</th>
+                                <th style="border: 1px solid #000; padding: 4px; background: #f1f5f9;">Nama Peserta Didik</th>
+                                <th style="width: 100px; border: 1px solid #000; padding: 4px; background: #f1f5f9; text-align: center;">Kehadiran</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pvDHStudentTbody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: #666; border: 1px solid #000;">
+                                    (Silakan pilih kelas pada formulir di sebelah kiri)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- REKAPITULASI KEHADIRAN -->
+                    <div class="rekap-box" style="margin-top: 10px; font-size: 10pt;">
+                        <div style="font-weight: bold; font-size: 9.5pt;">Rekapitulasi Kehadiran:</div>
+                        <table class="rekap-table" style="border-collapse: collapse; margin-top: 4px; font-size: 9pt;">
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;">Hadir</td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;">Dispensasi</td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;">Izin</td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;">Sakit</td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;">Tidak Hadir</td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center; background: #f1f5f9;"><strong>Total Siswa</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;"><strong id="pvDHRekapHadir">0</strong></td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;"><strong id="pvDHRekapDispensasi">0</strong></td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;"><strong id="pvDHRekapIzin">0</strong></td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;"><strong id="pvDHRekapSakit">0</strong></td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center;"><strong id="pvDHRekapTidakHadir" style="color: red;">0</strong></td>
+                                <td style="border: 1px solid #000; padding: 3px 8px; text-align: center; background: #f1f5f9;"><strong id="pvDHRekapTotal">0</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- AREA TANDA TANGAN PENGAWAS (DH) -->
+                    <div class="signature-section" style="width: 100%; margin-top: 25px; font-size: 10pt;">
+                        <div class="signature-row" style="display: flex; justify-content: space-between;">
+                            <div class="signature-col" id="pvDHColPengawas2" style="width: 45%; text-align: center; display: none;">
+                                <div>Pengawas II,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvDHSignImg2" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 2">
+                                </div>
+                                <div class="signature-name" id="pvDHNamaPengawas2" style="font-weight: bold; text-decoration: underline;">Pengawas II</div>
+                                <div class="signature-nip" id="pvDHNipPengawas2" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                            <div class="signature-col" id="pvDHColPengawas1" style="width: 45%; text-align: center; margin-left: auto;">
+                                <div>Pengawas I,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvDHSignImg1" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 1">
+                                </div>
+                                <div class="signature-name" id="pvDHNamaPengawas1" style="font-weight: bold; text-decoration: underline;">Pengawas I</div>
+                                <div class="signature-nip" id="pvDHNipPengawas1" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- DOKUMEN 2: PRATINJAU A4 BERITA ACARA        -->
+            <!-- ============================================ -->
+            <div id="previewBAContainer" style="width: 100%; display: none;">
+                <!-- HALAMAN 1 BERITA ACARA -->
+                <div class="a4-page" id="a4PageBA1" style="margin-bottom: 25px;">
+                    <!-- KOP SURAT SEKOLAH -->
+                    <div id="pvBAKopSurat">
+                        <?= render_kop_surat_html(false) ?>
+                    </div>
+
+                    <!-- JUDUL DOKUMEN -->
+                    <div class="doc-title" id="pvBAJudulDoc" style="text-align: center; font-size: 11.5pt; font-weight: bold; text-transform: uppercase; margin: 10px 0 14px 0; line-height: 1.3;">
+                        BERITA ACARA<br>
+                        PENYELENGGARAAN SUMATIF AKHIR SEMESTER (SAS) GANJIL<br>
+                        TAHUN AJARAN <span id="pvBATahunAjaran">2026/2027</span>
+                    </div>
+
+                    <!-- REDAKSI BERITA ACARA -->
+                    <div id="pvBABeritaAcaraContent" style="font-size: 10.5pt; line-height: 1.6; text-align: justify; margin: 15px 0;">
+                    </div>
+
+                    <!-- AREA TANDA TANGAN PENGAWAS (BA HAL 1) -->
+                    <div class="signature-section" style="margin-top: 30px;">
+                        <div class="signature-row" style="display: flex; justify-content: space-between;">
+                            <div class="signature-col" id="pvBAColPengawas2" style="width: 45%; text-align: center; display: none;">
+                                <div>Pengawas II,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvBASignImg2" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 2">
+                                </div>
+                                <div class="signature-name" id="pvBANamaPengawas2" style="font-weight: bold; text-decoration: underline;">Pengawas II</div>
+                                <div class="signature-nip" id="pvBANipPengawas2" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                            <div class="signature-col" id="pvBAColPengawas1" style="width: 45%; text-align: center; margin-left: auto;">
+                                <div>Pengawas I,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvBASignImg1" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 1">
+                                </div>
+                                <div class="signature-name" id="pvBANamaPengawas1" style="font-weight: bold; text-decoration: underline;">Pengawas I</div>
+                                <div class="signature-nip" id="pvBANipPengawas1" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HALAMAN 2 BERITA ACARA: LAMPIRAN FOTO DOKUMENTASI -->
+                <div class="a4-page" id="a4PageBA2">
+                    <div class="kop-surat" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px; text-align: center;">
+                        <img src="/<?= htmlspecialchars($kopPath) ?>" alt="Kop Surat Resmi" style="width: 100%; max-height: 95px; object-fit: contain; display: block; margin: 0 auto;">
+                    </div>
+
+                    <div class="doc-title" style="text-align: center; font-size: 11pt; font-weight: bold; margin: 6px 0 10px 0;">
+                        LAMPIRAN BUKTI PELAKSANAAN UJIAN
+                    </div>
+
+                    <div style="border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 14px; font-size: 9.5pt; line-height: 1.45;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 55%; vertical-align: top;">
+                                    <strong>Nama Ujian:</strong> <span id="pvBALpNamaUjian">-</span><br>
+                                    <strong>Mata Pelajaran:</strong> <span id="pvBALpMapel">-</span>
+                                </td>
+                                <td style="width: 45%; vertical-align: top;">
+                                    <strong>Kelas / Ruang:</strong> <span id="pvBALpKelas">-</span> / <span id="pvBALpRuang">-</span><br>
+                                    <strong>Hari / Tanggal:</strong> <span id="pvBALpTanggal">-</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- GRID FOTO LIVE PREVIEW -->
+                    <div id="pvBAFotoGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 25px;">
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #64748b; border: 1px dashed #cbd5e1; border-radius: 6px;">
+                            (Belum ada foto dokumentasi yang diunggah)
+                        </div>
+                    </div>
+
+                    <!-- AREA TANDA TANGAN PENGAWAS (BA HAL 2) -->
+                    <div class="signature-section" style="margin-top: 25px;">
+                        <div class="signature-row" style="display: flex; justify-content: space-between;">
+                            <div class="signature-col" id="pvBAColPengawas2_Page2" style="width: 45%; text-align: center; display: none;">
+                                <div>Pengawas II,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvBASignImg2_Page2" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 2">
+                                </div>
+                                <div class="signature-name" id="pvBANamaPengawas2_Page2" style="font-weight: bold; text-decoration: underline;">Pengawas II</div>
+                                <div class="signature-nip" id="pvBANipPengawas2_Page2" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                            <div class="signature-col" id="pvBAColPengawas1_Page2" style="width: 45%; text-align: center; margin-left: auto;">
+                                <div>Pengawas I,</div>
+                                <div class="signature-space" style="height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0;">
+                                    <img id="pvBASignImg1_Page2" style="display: none; max-height: 55px; max-width: 150px;" alt="TTD Pengawas 1">
+                                </div>
+                                <div class="signature-name" id="pvBANamaPengawas1_Page2" style="font-weight: bold; text-decoration: underline;">Pengawas I</div>
+                                <div class="signature-nip" id="pvBANipPengawas1_Page2" style="font-size: 9pt;">NIP. -</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+window.EXAM_TEMPLATES = <?= json_encode($templates, JSON_UNESCAPED_UNICODE) ?>;
+window.SCHOOL_NAME = <?= json_encode($namaSekolah, JSON_UNESCAPED_UNICODE) ?>;
+window.GURU_DATA = <?= json_encode(array_column($gurus, 'nip', 'nama'), JSON_UNESCAPED_UNICODE) ?>;
+
+function handleGuruSearch(num, el) {
+    const val = el.value.trim();
+    if (window.GURU_DATA && window.GURU_DATA.hasOwnProperty(val)) {
+        const nipInput = document.getElementById('nip_pengawas_' + num);
+        if (nipInput) {
+            const nipVal = window.GURU_DATA[val];
+            nipInput.value = (nipVal && nipVal !== '-') ? nipVal : '';
+            nipInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    }
+}
+
+function confirmResetDHBAForm() {
+    window.showConfirmDialog('Apakah Anda yakin ingin mengosongkan kembali seluruh isian formulir Daftar Hadir & Berita Acara?', function() {
+        document.getElementById('formDHBA').reset();
+        window.location.reload();
+    }, 'Kosongkan Formulir', true);
+}
+</script>
+<script src="/assets/js/signature-pad.js"></script>
+<script src="/assets/js/dhba.js?v=<?= time() ?>"></script>

@@ -34,6 +34,18 @@ function getDb(): PDO {
         ]);
         $pdo->exec('PRAGMA foreign_keys = ON;');
         $pdo->exec('PRAGMA journal_mode = WAL;');
+
+        // Auto-check migration for dhba_key on SQLite
+        try {
+            $colsAbsensi = $pdo->query("PRAGMA table_info(absensi)")->fetchAll(PDO::FETCH_COLUMN, 1);
+            if (!empty($colsAbsensi) && !in_array('dhba_key', $colsAbsensi)) {
+                $pdo->exec("ALTER TABLE absensi ADD COLUMN dhba_key TEXT");
+            }
+            $colsBa = $pdo->query("PRAGMA table_info(berita_acara)")->fetchAll(PDO::FETCH_COLUMN, 1);
+            if (!empty($colsBa) && !in_array('dhba_key', $colsBa)) {
+                $pdo->exec("ALTER TABLE berita_acara ADD COLUMN dhba_key TEXT");
+            }
+        } catch (\Throwable $e) {}
     } else {
         $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
         $pdo = new PDO($dsn, DB_USER, DB_PASS, [

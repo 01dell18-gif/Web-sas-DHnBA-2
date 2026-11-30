@@ -179,6 +179,11 @@ $userAvatarUrl = get_user_avatar($currentUser);
             <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
         </a>
 
+        <!-- DHBA Standalone Input -->
+        <a href="/admin/dhba.php" class="admin-menu-item <?= $currentScript === 'dhba.php' ? 'active' : '' ?>" style="margin-bottom: 0.5rem;">
+            <i class="bi bi-file-earmark-diff"></i> <span>Daftar Hadir & Berita Acara</span>
+        </a>
+
         <!-- GRUP 1: DATA MASTER (Disatukan dengan Kelola Siswa & Impor Excel) -->
         <?php 
         $isMasterActive = in_array($currentScript, ['kelas.php', 'siswa.php', 'guru.php', 'mapel.php', 'import-siswa.php', 'import-excel.php']); 
@@ -218,7 +223,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
         <!-- GRUP 2: REKAP DAN LAPORAN -->
         <?php 
-        $isRekapActive = in_array($currentScript, ['rekap-kehadiran.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
+        $isRekapActive = in_array($currentScript, ['rekap-kehadiran.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
         ?>
         <div class="sidebar-nav-group <?= $isRekapActive ? 'is-open' : '' ?>">
             <button type="button" class="sidebar-group-header <?= $isRekapActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -234,17 +239,9 @@ $userAvatarUrl = get_user_avatar($currentUser);
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Rekap Kehadiran</span>
                 </a>
-                <a href="/admin/absensi.php" class="sidebar-sub-item <?= $currentScript === 'absensi.php' ? 'active' : '' ?>">
+                <a href="/admin/arsip-dhba.php" class="sidebar-sub-item <?= in_array($currentScript, ['arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']) ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
-                    <span class="sidebar-sub-text">Arsip Daftar Hadir</span>
-                </a>
-                <a href="/admin/berita-acara.php" class="sidebar-sub-item <?= $currentScript === 'berita-acara.php' ? 'active' : '' ?>">
-                    <span class="sidebar-sub-bullet"></span>
-                    <span class="sidebar-sub-text">Arsip Berita Acara</span>
-                </a>
-                <a href="/admin/rekonsiliasi.php" class="sidebar-sub-item <?= $currentScript === 'rekonsiliasi.php' ? 'active' : '' ?>">
-                    <span class="sidebar-sub-bullet"></span>
-                    <span class="sidebar-sub-text">Rekonsiliasi Dokumen</span>
+                    <span class="sidebar-sub-text">Arsip Daftar Hadir dan Berita Acara</span>
                 </a>
             </div>
         </div>

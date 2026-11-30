@@ -560,8 +560,7 @@ foreach ($sessions as $key => $sess) {
     </div>
     <ul class="nav-links" id="navLinks">
         <li><a href="/" class="nav-link"><i class="bi bi-house"></i> Beranda</a></li>
-        <li><a href="/absensi.php" class="nav-link"><i class="bi bi-clipboard-check"></i> Daftar Hadir</a></li>
-        <li><a href="/berita-acara.php" class="nav-link"><i class="bi bi-file-earmark-text"></i> Berita Acara</a></li>
+        <li><a href="/dhba.php" class="nav-link"><i class="bi bi-file-earmark-diff"></i> DHBA</a></li>
         <li><a href="/pakta-integritas.php" class="nav-link"><i class="bi bi-shield-check"></i> Pakta Integritas</a></li>
         <li><a href="/arsip.php" class="nav-link active"><i class="bi bi-archive"></i> Arsip Dokumen</a></li>
         <li><a href="/admin/login.php" class="btn btn-secondary btn-sm"><i class="bi bi-shield-lock"></i> Admin</a></li>
@@ -584,11 +583,8 @@ foreach ($sessions as $key => $sess) {
                 </p>
             </div>
             <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-                <a href="/absensi.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
-                    <i class="bi bi-plus-lg"></i> Isi Daftar Hadir
-                </a>
-                <a href="/berita-acara.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
-                    <i class="bi bi-plus-lg"></i> Isi Berita Acara
+                <a href="/dhba.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
+                    <i class="bi bi-plus-lg"></i> Isi DHBA
                 </a>
                 <a href="/pakta-integritas.php" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.15); color: #ffffff; border-color: rgba(255,255,255,0.25);">
                     <i class="bi bi-shield-check"></i> Isi Pakta Integritas

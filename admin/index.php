@@ -30,8 +30,8 @@ $logs = dbFetchAll("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 10");
         </div>
     </div>
     <div class="page-header-actions">
-        <a href="/admin/rekonsiliasi.php" class="btn btn-secondary btn-sm">
-            <i class="bi bi-shield-check"></i> <span>Audit & Rekonsiliasi</span>
+        <a href="/admin/arsip-dhba.php" class="btn btn-secondary btn-sm">
+            <i class="bi bi-archive-fill"></i> <span>Arsip DHBA</span>
         </a>
     </div>
 </div>
@@ -53,8 +53,8 @@ $logs = dbFetchAll("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 10");
         </div>
     </div>
     <div>
-        <a href="/admin/rekonsiliasi.php?status=mismatch" class="btn-action-glow btn-action-glow-indigo" style="background: linear-gradient(135deg, #e11d48, #be123c); box-shadow: 0 3px 10px rgba(225, 29, 72, 0.3);">
-            <i class="bi bi-search"></i> Telusuri & Lihat Pelakunya ➔
+        <a href="/admin/arsip-dhba.php?status=mismatch" class="btn-action-glow btn-action-glow-indigo" style="background: linear-gradient(135deg, #e11d48, #be123c); box-shadow: 0 3px 10px rgba(225, 29, 72, 0.3);">
+            <i class="bi bi-search"></i> Telusuri & Lihat Selisih ➔
         </a>
     </div>
 </div>
@@ -138,14 +138,11 @@ $logs = dbFetchAll("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 10");
             <span class="card-title">Aksi & Pintasan Cepat</span>
         </div>
         <div class="card-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <a href="/admin/absensi.php" class="btn btn-primary">
-                📑 Kelola & Unduh Arsip Daftar Hadir (.ZIP / .PDF)
+            <a href="/admin/dhba.php" class="btn btn-primary">
+                📝 Buat Daftar Hadir & Berita Acara (DHBA)
             </a>
-            <a href="/admin/berita-acara.php" class="btn btn-primary" style="background-color: #b45309; border-color: #b45309;">
-                📋 Kelola & Unduh Berita Acara (.ZIP / .PDF)
-            </a>
-            <a href="/admin/rekonsiliasi.php" class="btn btn-secondary" style="border-color: #4657d9; color: #4657d9; background: #eef0fd; font-weight: 600;">
-                🛡️ Audit & Rekonsiliasi Kelengkapan Dokumen (Cek Selisih)
+            <a href="/admin/arsip-dhba.php" class="btn btn-secondary" style="border-color: #4657d9; color: #4657d9; background: #eef0fd; font-weight: 600;">
+                📁 Kelola & Unduh Arsip DHBA (.ZIP / .PDF)
             </a>
             <a href="/admin/rekap-kehadiran.php" class="btn btn-secondary">
                 📊 Matriks Rekap Kehadiran Siswa

@@ -94,6 +94,7 @@ $db->exec("CREATE TABLE IF NOT EXISTS absensi (
     pdf_path VARCHAR(255) DEFAULT '',
     file_size INTEGER DEFAULT 0,
     data_siswa TEXT,
+    dhba_key VARCHAR(100) DEFAULT NULL,
     created_at DATETIME,
     updated_at DATETIME
 );");
@@ -129,6 +130,7 @@ $db->exec("CREATE TABLE IF NOT EXISTS berita_acara (
     foto_dokumentasi TEXT,
     pdf_path VARCHAR(255) DEFAULT '',
     file_size INTEGER DEFAULT 0,
+    dhba_key VARCHAR(100) DEFAULT NULL,
     created_at DATETIME,
     updated_at DATETIME
 );");

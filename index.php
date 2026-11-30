@@ -156,8 +156,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
     </div>
     <ul class="nav-links" id="navLinks">
         <li><a href="/" class="nav-link active"><i class="bi bi-house"></i> Beranda</a></li>
-        <li><a href="/absensi.php" class="nav-link"><i class="bi bi-clipboard-check"></i> Daftar Hadir</a></li>
-        <li><a href="/berita-acara.php" class="nav-link"><i class="bi bi-file-earmark-text"></i> Berita Acara</a></li>
+        <li><a href="/dhba.php" class="nav-link"><i class="bi bi-file-earmark-diff"></i> DHBA</a></li>
         <li><a href="/pakta-integritas.php" class="nav-link"><i class="bi bi-shield-check"></i> Pakta Integritas</a></li>
         <li><a href="/arsip.php" class="nav-link"><i class="bi bi-archive"></i> Arsip Dokumen</a></li>
         <li><a href="/admin/login.php" class="btn btn-secondary btn-sm"><i class="bi bi-shield-lock"></i> Admin</a></li>
@@ -174,43 +173,25 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
 
 <main class="choices-container">
     <div class="choices-grid">
-        <!-- Pilihan 1: Daftar Hadir -->
+        <!-- Pilihan 1: Daftar Hadir & Berita Acara (DHBA) -->
         <div class="choice-card">
             <div>
                 <div class="choice-icon" style="background: var(--primary-light); color: var(--primary);">
-                    <i class="bi bi-clipboard-check"></i>
+                    <i class="bi bi-file-earmark-diff"></i>
                 </div>
-                <h2 class="choice-title">Daftar Hadir Ujian</h2>
+                <h2 class="choice-title">Daftar Hadir & Berita Acara (DHBA)</h2>
                 <p class="choice-desc">
-                    Isi kehadiran siswa per kelas secara live dan unduh lembar presensi resmi cetak PDF format A4.
+                    Isi kehadiran siswa per kelas secara live dan cetak Daftar Hadir serta Berita Acara resmi format A4 PDF dalam sekali pengisian.
                 </p>
             </div>
             <div>
-                <a href="/absensi.php" class="btn btn-primary btn-block" style="padding: 0.85rem; font-size: 1rem;">
-                    Buka Daftar Hadir <i class="bi bi-arrow-right"></i>
+                <a href="/dhba.php" class="btn btn-primary btn-block" style="padding: 0.85rem; font-size: 1rem;">
+                    Buka DHBA <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
 
-        <!-- Pilihan 2: Berita Acara -->
-        <div class="choice-card">
-            <div>
-                <div class="choice-icon" style="background: var(--lavender); color: var(--primary);">
-                    <i class="bi bi-file-earmark-text"></i>
-                </div>
-                <h2 class="choice-title">Berita Acara Ujian</h2>
-                <p class="choice-desc">
-                    Catat jalannya ujian, rekap kehadiran, unggah foto bukti pelaksanaan, dan unduh PDF resmi.
-                </p>
-            </div>
-            <div>
-                <a href="/berita-acara.php" class="btn btn-primary btn-block" style="padding: 0.85rem; font-size: 1rem;">
-                    Buka Berita Acara <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Pilihan 3: Pakta Integritas -->
+        <!-- Pilihan 2: Pakta Integritas -->
         <div class="choice-card">
             <div>
                 <div class="choice-icon" style="background: #eef2ff; color: #4f46e5;">
@@ -228,7 +209,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
             </div>
         </div>
 
-        <!-- Pilihan 4: Arsip Dokumen (Pelihat Pengawas) -->
+        <!-- Pilihan 3: Arsip Dokumen (Pelihat Pengawas) -->
         <div class="choice-card">
             <div>
                 <div class="choice-icon" style="background: #e0f2fe; color: #0284c7;">
@@ -236,7 +217,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
                 </div>
                 <h2 class="choice-title">Arsip Dokumen Ujian</h2>
                 <p class="choice-desc">
-                    Lihat dan pastikan lembar presensi serta berita acara yang telah dibuat sudah tersimpan aman di database.
+                    Lihat dan pastikan lembar presensi serta berita acara yang telah dibuat sudah tersimpan aman di database server.
                 </p>
             </div>
             <div>
