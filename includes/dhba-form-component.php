@@ -27,72 +27,81 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
 <link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
 
 <style>
-.preview-switch-bar {
-    display: flex;
-    align-items: center;
-    background: #1e293b;
-    padding: 3px;
-    border-radius: 8px;
-    gap: 3px;
-}
-.btn-preview-switch {
-    background: transparent;
-    border: none;
-    color: #94a3b8;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-.btn-preview-switch.active {
-    background: #4f46e5;
-    color: #ffffff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-}
-.btn-preview-switch:hover:not(.active) {
-    color: #f8fafc;
-    background: rgba(255,255,255,0.08);
-}
-.student-status-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    padding: 3px 6px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-.student-status-btn.active-Hadir {
-    background: #ecfdf5;
-    border-color: #10b981;
-    color: #047857;
-}
-.student-status-btn.active-Dispensasi {
-    background: #eff6ff;
-    border-color: #3b82f6;
-    color: #1d4ed8;
-}
-.student-status-btn.active-Izin {
-    background: #fefce8;
-    border-color: #facc15;
-    color: #a16207;
-}
-.student-status-btn.active-Sakit {
-    background: #fff7ed;
-    border-color: #fb923c;
-    color: #c2410c;
-}
-.student-status-btn.active-Tidak {
-    background: #fef2f2;
-    border-color: #ef4444;
-    color: #b91c1c;
-}
+    .preview-switch-bar {
+        display: flex;
+        align-items: center;
+        background: #1e293b;
+        padding: 3px;
+        border-radius: 8px;
+        gap: 3px;
+    }
+
+    .btn-preview-switch {
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .btn-preview-switch.active {
+        background: #4f46e5;
+        color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-preview-switch:hover:not(.active) {
+        color: #f8fafc;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .student-status-btn {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        padding: 3px 6px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .student-status-btn.active-Hadir {
+        background: #ecfdf5;
+        border-color: #10b981;
+        color: #047857;
+    }
+
+    .student-status-btn.active-Dispensasi {
+        background: #eff6ff;
+        border-color: #3b82f6;
+        color: #1d4ed8;
+    }
+
+    .student-status-btn.active-Izin {
+        background: #fefce8;
+        border-color: #facc15;
+        color: #a16207;
+    }
+
+    .student-status-btn.active-Sakit {
+        background: #fff7ed;
+        border-color: #fb923c;
+        color: #c2410c;
+    }
+
+    .student-status-btn.active-Tidak {
+        background: #fef2f2;
+        border-color: #ef4444;
+        color: #b91c1c;
+    }
 </style>
 
 <!-- Mobile Tabs Switcher (Formulir vs Pratinjau Kertas A4) -->
@@ -116,39 +125,39 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
             <input type="hidden" name="foto_base64_json" id="foto_base64_json">
 
             <!-- 1. IDENTITAS & JADWAL UJIAN -->
-            <div class="card">
+            <div class="card" style="position: relative; z-index: 30; overflow: visible !important;">
                 <div class="card-header">
                     <span class="card-title"><i class="bi bi-calendar-event"></i> 1. Identitas & Jadwal Ujian</span>
                 </div>
-                <div class="card-body">
+                <div class="card-body" style="overflow: visible !important;">
                     <?php if (!empty($templates)): ?>
-                    <div class="form-group">
-                        <label class="form-label" for="selectTemplate">Pilih Template Ujian</label>
-                        <select id="selectTemplate" class="form-select" onchange="applyExamTemplate(this.value)">
-                            <?php foreach ($templates as $t): ?>
-                                <option value="<?= $t['id'] ?>" 
-                                        data-nama="<?= htmlspecialchars($t['nama_ujian']) ?>" 
+                        <div class="form-group">
+                            <label class="form-label" for="selectTemplate">Pilih Template Ujian</label>
+                            <select id="selectTemplate" class="form-select" onchange="applyExamTemplate(this.value)">
+                                <?php foreach ($templates as $t): ?>
+                                    <option value="<?= $t['id'] ?>"
+                                        data-nama="<?= htmlspecialchars($t['nama_ujian']) ?>"
                                         data-tahun="<?= htmlspecialchars($t['tahun_ajaran']) ?>"
                                         data-semester="Ganjil"
                                         <?= $t['id'] == $defaultTpl['id'] ? 'selected' : '' ?>>
-                                    <?= htmlspecialchars($t['nama_ujian']) ?> (<?= htmlspecialchars($t['tahun_ajaran']) ?>)
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
+                                        <?= htmlspecialchars($t['nama_ujian']) ?> (<?= htmlspecialchars($t['tahun_ajaran']) ?>)
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                     <?php endif; ?>
 
                     <div class="form-group">
                         <label class="form-label" for="nama_ujian">Nama Ujian <span class="required">*</span></label>
-                        <input type="text" name="nama_ujian" id="nama_ujian" class="form-control" 
-                               value="<?= htmlspecialchars($defaultTpl['nama_ujian']) ?>" required>
+                        <input type="text" name="nama_ujian" id="nama_ujian" class="form-control"
+                            value="<?= htmlspecialchars($defaultTpl['nama_ujian']) ?>" required>
                     </div>
 
                     <div class="grid-2">
                         <div class="form-group">
                             <label class="form-label" for="tahun_ajaran">Tahun Ajaran <span class="required">*</span></label>
-                            <input type="text" name="tahun_ajaran" id="tahun_ajaran" class="form-control" 
-                                   value="<?= htmlspecialchars($defaultTpl['tahun_ajaran']) ?>" placeholder="Misal: 2026/2027" required>
+                            <input type="text" name="tahun_ajaran" id="tahun_ajaran" class="form-control"
+                                value="<?= htmlspecialchars($defaultTpl['tahun_ajaran']) ?>" placeholder="Misal: 2026/2027" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="semester">Semester <span class="required">*</span></label>
@@ -162,13 +171,13 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                     <div class="grid-2">
                         <div class="form-group">
                             <label class="form-label" for="tanggal_ujian">Tanggal Pelaksanaan <span class="required">*</span></label>
-                            <input type="date" name="tanggal_ujian" id="tanggal_ujian" class="form-control" 
-                                   value="<?= date('Y-m-d') ?>" required>
+                            <input type="date" name="tanggal_ujian" id="tanggal_ujian" class="form-control"
+                                value="<?= date('Y-m-d') ?>" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="mata_pelajaran">Mata Pelajaran <span class="required">*</span></label>
-                            <input type="text" name="mata_pelajaran" id="mata_pelajaran" class="form-control input-mapel-search" 
-                                   list="datalist_mapel" placeholder="Ketik atau pilih mata pelajaran..." autocomplete="off" required>
+                            <input type="text" name="mata_pelajaran" id="mata_pelajaran" class="form-control input-mapel-search"
+                                list="datalist_mapel" placeholder="Ketik atau pilih mata pelajaran..." autocomplete="off" required>
                             <datalist id="datalist_mapel">
                                 <?php foreach ($mapels as $m): ?>
                                     <option value="<?= htmlspecialchars($m['nama_mapel']) ?>">
@@ -179,6 +188,18 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                         </div>
                     </div>
 
+                    <?php
+                    $timeSlots24 = [
+                        '07:00', '07:15', '07:30', '07:45',
+                        '08:00', '08:15', '08:30', '08:45',
+                        '09:00', '09:15', '09:30', '09:45',
+                        '10:00', '10:15', '10:30', '10:45',
+                        '11:00', '11:15', '11:30', '11:45',
+                        '12:00', '12:30', '13:00', '13:15',
+                        '13:30', '13:45', '14:00', '14:15',
+                        '14:30', '14:45', '15:00', '15:30', '16:00'
+                    ];
+                    ?>
                     <div class="jadwal-grid-row">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="sesi">Sesi Ujian</label>
@@ -194,23 +215,49 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                 <div class="time-picker-wrapper" style="position: relative; flex: 1;">
                                     <input type="text" name="jam_mulai" id="jam_mulai" class="form-control time-input-24h" 
                                            value="07:30" maxlength="5" placeholder="07:30" autocomplete="off" required
-                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px;">
+                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px; cursor: pointer;"
+                                           title="Klik untuk memilih jam atau ketik manual (format 24 jam)">
                                     <button type="button" class="btn-toggle-time" data-target="jam_mulai" tabindex="-1" aria-label="Pilih Jam Mulai"
                                             style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
                                         <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
                                     </button>
-                                    <div id="popup_jam_mulai" class="time-24h-dropdown" style="display: none;"></div>
+                                    <div id="popup_jam_mulai" class="time-24h-dropdown" style="display: none;">
+                                        <div class="time-popup-content">
+                                            <div class="time-popup-header"><i class="bi bi-clock-history"></i> PILIH JAM (24 JAM)</div>
+                                            <div class="time-popup-grid">
+                                                <?php foreach ($timeSlots24 as $slot): ?>
+                                                    <button type="button" class="btn-time-slot <?= $slot === '07:30' ? 'is-active' : '' ?>" data-val="<?= $slot ?>"><?= $slot ?></button>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <div style="font-size: 0.68rem; color: #64748b; text-align: center; margin-top: 5px; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                                                Bisa diketik langsung format 24 jam
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <span style="font-weight: bold; color: var(--slate-600); flex-shrink: 0;">-</span>
                                 <div class="time-picker-wrapper" style="position: relative; flex: 1;">
                                     <input type="text" name="jam_selesai" id="jam_selesai" class="form-control time-input-24h" 
                                            value="09:30" maxlength="5" placeholder="09:30" autocomplete="off" required
-                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px;">
+                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px; cursor: pointer;"
+                                           title="Klik untuk memilih jam atau ketik manual (format 24 jam)">
                                     <button type="button" class="btn-toggle-time" data-target="jam_selesai" tabindex="-1" aria-label="Pilih Jam Selesai"
                                             style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
                                         <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
                                     </button>
-                                    <div id="popup_jam_selesai" class="time-24h-dropdown" style="display: none;"></div>
+                                    <div id="popup_jam_selesai" class="time-24h-dropdown" style="display: none;">
+                                        <div class="time-popup-content">
+                                            <div class="time-popup-header"><i class="bi bi-clock-history"></i> PILIH JAM (24 JAM)</div>
+                                            <div class="time-popup-grid">
+                                                <?php foreach ($timeSlots24 as $slot): ?>
+                                                    <button type="button" class="btn-time-slot <?= $slot === '09:30' ? 'is-active' : '' ?>" data-val="<?= $slot ?>"><?= $slot ?></button>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <div style="font-size: 0.68rem; color: #64748b; text-align: center; margin-top: 5px; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                                                Bisa diketik langsung format 24 jam
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -219,7 +266,7 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
             </div>
 
             <!-- 2. PEMILIHAN KELAS & PRESENSI SISWA -->
-            <div class="card">
+            <div class="card" style="position: relative; z-index: 10;">
                 <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
                     <span class="card-title"><i class="bi bi-people"></i> 2. Kelas & Kehadiran Peserta</span>
                     <button type="button" id="btnSetAllHadir" class="btn btn-secondary btn-sm" style="font-size: 0.76rem; padding: 3px 8px;">
@@ -245,35 +292,35 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                         <!-- Custom Searchable Combobox -->
                         <div class="kelas-combobox" id="kelasCombobox" style="position: relative;">
                             <div style="position: relative; display: flex; align-items: center;">
-                                <input type="text" id="input_cari_kelas" class="form-control" 
-                                       placeholder="-- Ketik untuk cari (misal: XII TKJ, DKV) atau pilih kelas --" 
-                                       autocomplete="off" 
-                                       style="padding-right: 2.5rem; background: #ffffff; cursor: pointer;">
+                                <input type="text" id="input_cari_kelas" class="form-control"
+                                    placeholder="-- Ketik untuk cari (misal: XII TKJ, DKV) atau pilih kelas --"
+                                    autocomplete="off"
+                                    style="padding-right: 2.5rem; background: #ffffff; cursor: pointer;">
                                 <button type="button" id="btnToggleKelasDropdown" aria-label="Buka pilihan kelas" tabindex="-1"
-                                        style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center;">
+                                    style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center;">
                                     <i class="bi bi-chevron-down" id="iconChevronKelas" style="font-size: 0.85rem; transition: transform 0.2s ease;"></i>
                                 </button>
                             </div>
 
                             <!-- Dropdown Popup Menu -->
-                            <div id="kelasDropdownMenu" class="combobox-menu" 
-                                 style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 250px; overflow-y: auto; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); z-index: 1050; padding: 4px;">
-                                <?php 
+                            <div id="kelasDropdownMenu" class="combobox-menu"
+                                style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 250px; overflow-y: auto; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); z-index: 1050; padding: 4px;">
+                                <?php
                                 $groupedClasses = [];
                                 foreach ($classes as $c) {
                                     $groupedClasses[$c['tingkat']][] = $c;
                                 }
-                                foreach ($groupedClasses as $tingkat => $items): 
+                                foreach ($groupedClasses as $tingkat => $items):
                                 ?>
                                     <div class="combobox-group-title" style="padding: 6px 10px; font-size: 0.72rem; font-weight: 700; color: #4f46e5; background: #f8fafc; border-radius: 4px; margin-top: 4px;">
                                         TINGKAT <?= htmlspecialchars($tingkat) ?>
                                     </div>
                                     <?php foreach ($items as $c): ?>
-                                        <div class="combobox-item-class" 
-                                             data-id="<?= $c['id'] ?>" 
-                                             data-nama="<?= htmlspecialchars($c['nama_kelas']) ?>"
-                                             data-tingkat="<?= htmlspecialchars($c['tingkat']) ?>"
-                                             style="padding: 7px 10px; font-size: 0.84rem; color: #1e293b; cursor: pointer; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s ease;">
+                                        <div class="combobox-item-class"
+                                            data-id="<?= $c['id'] ?>"
+                                            data-nama="<?= htmlspecialchars($c['nama_kelas']) ?>"
+                                            data-tingkat="<?= htmlspecialchars($c['tingkat']) ?>"
+                                            style="padding: 7px 10px; font-size: 0.84rem; color: #1e293b; cursor: pointer; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s ease;">
                                             <span>
                                                 <i class="bi bi-mortarboard-fill" style="color: #6366f1; margin-right: 6px; font-size: 0.85rem;"></i>
                                                 <strong><?= htmlspecialchars($c['nama_kelas']) ?></strong>
@@ -384,12 +431,12 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                     Nama Lengkap <span class="required">*</span>
                                     <span style="font-weight: normal; font-size: 0.72rem; color: var(--text-muted);">(Ketik/pilih guru)</span>
                                 </label>
-                                <input type="text" name="nama_pengawas_1" id="nama_pengawas_1" list="list_guru_pengawas" 
-                                       class="form-control input-guru-search" 
-                                       placeholder="Ketik untuk mencari atau pilih guru..." 
-                                       autocomplete="off" required 
-                                       oninput="handleGuruSearch(1, this)" 
-                                       onchange="handleGuruSearch(1, this)">
+                                <input type="text" name="nama_pengawas_1" id="nama_pengawas_1" list="list_guru_pengawas"
+                                    class="form-control input-guru-search"
+                                    placeholder="Ketik untuk mencari atau pilih guru..."
+                                    autocomplete="off" required
+                                    oninput="handleGuruSearch(1, this)"
+                                    onchange="handleGuruSearch(1, this)">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="nip_pengawas_1">NIP (Opsional)</label>
@@ -406,12 +453,12 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                     Nama Lengkap (Opsional)
                                     <span style="font-weight: normal; font-size: 0.72rem; color: var(--text-muted);">(Ketik/pilih guru)</span>
                                 </label>
-                                <input type="text" name="nama_pengawas_2" id="nama_pengawas_2" list="list_guru_pengawas" 
-                                       class="form-control input-guru-search" 
-                                       placeholder="Ketik untuk mencari atau pilih guru..." 
-                                       autocomplete="off" 
-                                       oninput="handleGuruSearch(2, this)" 
-                                       onchange="handleGuruSearch(2, this)">
+                                <input type="text" name="nama_pengawas_2" id="nama_pengawas_2" list="list_guru_pengawas"
+                                    class="form-control input-guru-search"
+                                    placeholder="Ketik untuk mencari atau pilih guru..."
+                                    autocomplete="off"
+                                    oninput="handleGuruSearch(2, this)"
+                                    onchange="handleGuruSearch(2, this)">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="nip_pengawas_2">NIP (Opsional)</label>
@@ -827,318 +874,321 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
 </div>
 
 <script>
-window.EXAM_TEMPLATES = <?= json_encode($templates, JSON_UNESCAPED_UNICODE) ?>;
-window.SCHOOL_NAME = <?= json_encode($namaSekolah, JSON_UNESCAPED_UNICODE) ?>;
-window.GURU_DATA = <?= json_encode(array_column($gurus, 'nip', 'nama'), JSON_UNESCAPED_UNICODE) ?>;
+    window.EXAM_TEMPLATES = <?= json_encode($templates, JSON_UNESCAPED_UNICODE) ?>;
+    window.SCHOOL_NAME = <?= json_encode($namaSekolah, JSON_UNESCAPED_UNICODE) ?>;
+    window.GURU_DATA = <?= json_encode(array_column($gurus, 'nip', 'nama'), JSON_UNESCAPED_UNICODE) ?>;
 
-function openDHBAModal() {
-    const modal = document.getElementById('modalSuccessDHBA');
-    if (modal) {
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closeDHBAModal() {
-    const modal = document.getElementById('modalSuccessDHBA');
-    if (modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-    }
-}
-
-function resetAndCloseDHBAModal() {
-    closeDHBAModal();
-    const form = document.getElementById('formDHBA');
-    if (form) form.reset();
-    window.location.reload();
-}
-
-function showModalDownloadDHBA(data) {
-    document.getElementById('modalDHKelas').textContent = data.nama_kelas || '-';
-    document.getElementById('modalDHMapel').textContent = data.mata_pelajaran || '-';
-    document.getElementById('modalDHTanggal').textContent = data.tanggal_ujian || '-';
-
-    const btnZip = document.getElementById('modalBtnDownloadZip');
-    const btnBA = document.getElementById('modalBtnDownloadBA');
-    const btnDH = document.getElementById('modalBtnDownloadDH');
-
-    if (btnZip && data.url_zip) btnZip.href = data.url_zip;
-    if (btnBA && data.url_ba) btnBA.href = data.url_ba;
-    if (btnDH && data.url_dh) btnDH.href = data.url_dh;
-
-    openDHBAModal();
-}
-
-function handleGuruSearch(num, el) {
-    const val = el.value.trim();
-    if (window.GURU_DATA && window.GURU_DATA.hasOwnProperty(val)) {
-        const nipInput = document.getElementById('nip_pengawas_' + num);
-        if (nipInput) {
-            const nipVal = window.GURU_DATA[val];
-            nipInput.value = (nipVal && nipVal !== '-') ? nipVal : '';
-            nipInput.dispatchEvent(new Event('input', { bubbles: true }));
+    function openDHBAModal() {
+        const modal = document.getElementById('modalSuccessDHBA');
+        if (modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         }
     }
-}
 
-function toggleFullscreen() {
-    const sim = document.getElementById('a4Wrapper');
-    if (!sim) return;
-    if (!document.fullscreenElement) {
-        if (sim.requestFullscreen) sim.requestFullscreen();
-        else if (sim.webkitRequestFullscreen) sim.webkitRequestFullscreen();
-    } else {
-        if (document.exitFullscreen) document.exitFullscreen();
+    function closeDHBAModal() {
+        const modal = document.getElementById('modalSuccessDHBA');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
     }
-}
 
-function confirmResetDHBAForm() {
-    window.showConfirmDialog('Apakah Anda yakin ingin mengosongkan kembali seluruh isian formulir Daftar Hadir & Berita Acara?', function() {
-        document.getElementById('formDHBA').reset();
+    function resetAndCloseDHBAModal() {
+        closeDHBAModal();
+        const form = document.getElementById('formDHBA');
+        if (form) form.reset();
         window.location.reload();
-    }, 'Kosongkan Formulir', true);
-}
-
-// Inisialisasi Searchable Combobox untuk Pilih Kelas Ujian
-document.addEventListener('DOMContentLoaded', function() {
-    const inputCari = document.getElementById('input_cari_kelas');
-    const btnToggle = document.getElementById('btnToggleKelasDropdown');
-    const menu = document.getElementById('kelasDropdownMenu');
-    const chevron = document.getElementById('iconChevronKelas');
-    const select = document.getElementById('class_id');
-    const inputNama = document.getElementById('nama_kelas');
-    const notFound = document.getElementById('kelasNotFound');
-    if (!inputCari || !menu || !select) return;
-
-    const items = menu.querySelectorAll('.combobox-item-class');
-    const groups = menu.querySelectorAll('.combobox-group-title');
-
-    function openMenu() {
-        menu.style.display = 'block';
-        if (chevron) chevron.style.transform = 'rotate(180deg)';
     }
 
-    function closeMenu() {
-        menu.style.display = 'none';
-        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    function showModalDownloadDHBA(data) {
+        document.getElementById('modalDHKelas').textContent = data.nama_kelas || '-';
+        document.getElementById('modalDHMapel').textContent = data.mata_pelajaran || '-';
+        document.getElementById('modalDHTanggal').textContent = data.tanggal_ujian || '-';
+
+        const btnZip = document.getElementById('modalBtnDownloadZip');
+        const btnBA = document.getElementById('modalBtnDownloadBA');
+        const btnDH = document.getElementById('modalBtnDownloadDH');
+
+        if (btnZip && data.url_zip) btnZip.href = data.url_zip;
+        if (btnBA && data.url_ba) btnBA.href = data.url_ba;
+        if (btnDH && data.url_dh) btnDH.href = data.url_dh;
+
+        openDHBAModal();
     }
 
-    function toggleMenu() {
-        if (menu.style.display === 'block') {
-            closeMenu();
+    function handleGuruSearch(num, el) {
+        const val = el.value.trim();
+        if (window.GURU_DATA && window.GURU_DATA.hasOwnProperty(val)) {
+            const nipInput = document.getElementById('nip_pengawas_' + num);
+            if (nipInput) {
+                const nipVal = window.GURU_DATA[val];
+                nipInput.value = (nipVal && nipVal !== '-') ? nipVal : '';
+                nipInput.dispatchEvent(new Event('input', {
+                    bubbles: true
+                }));
+            }
+        }
+    }
+
+    function toggleFullscreen() {
+        const sim = document.getElementById('a4Wrapper');
+        if (!sim) return;
+        if (!document.fullscreenElement) {
+            if (sim.requestFullscreen) sim.requestFullscreen();
+            else if (sim.webkitRequestFullscreen) sim.webkitRequestFullscreen();
         } else {
-            filterItems('');
-            openMenu();
+            if (document.exitFullscreen) document.exitFullscreen();
         }
     }
 
-    function filterItems(query) {
-        const q = query.toLowerCase().trim();
-        let visibleCount = 0;
-
-        items.forEach(item => {
-            const nama = (item.getAttribute('data-nama') || '').toLowerCase();
-            const tingkat = (item.getAttribute('data-tingkat') || '').toLowerCase();
-            if (!q || nama.includes(q) || tingkat.includes(q)) {
-                item.style.display = 'flex';
-                visibleCount++;
-            } else {
-                item.style.display = 'none';
-            }
-        });
-
-        groups.forEach(g => {
-            let next = g.nextElementSibling;
-            let groupHasVisible = false;
-            while (next && next.classList.contains('combobox-item-class')) {
-                if (next.style.display !== 'none') {
-                    groupHasVisible = true;
-                    break;
-                }
-                next = next.nextElementSibling;
-            }
-            g.style.display = groupHasVisible ? 'block' : 'none';
-        });
-
-        if (notFound) {
-            notFound.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
+    function confirmResetDHBAForm() {
+        window.showConfirmDialog('Apakah Anda yakin ingin mengosongkan kembali seluruh isian formulir Daftar Hadir & Berita Acara?', function() {
+            document.getElementById('formDHBA').reset();
+            window.location.reload();
+        }, 'Kosongkan Formulir', true);
     }
-
-    function selectClass(id, nama) {
-        inputCari.value = nama;
-        select.value = id;
-        if (inputNama) inputNama.value = nama;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        closeMenu();
-    }
-
-    inputCari.addEventListener('click', function(e) {
-        e.stopPropagation();
-        openMenu();
-    });
-
-    inputCari.addEventListener('focus', function(e) {
-        openMenu();
-    });
-
-    if (btnToggle) {
-        btnToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            toggleMenu();
-        });
-    }
-
-    inputCari.addEventListener('input', function() {
-        openMenu();
-        filterItems(this.value);
-
-        const typed = this.value.trim().toLowerCase();
-        const exact = Array.from(items).find(i => 
-            (i.getAttribute('data-nama') || '').toLowerCase() === typed
-        );
-        if (exact) {
-            select.value = exact.getAttribute('data-id');
-            if (inputNama) inputNama.value = exact.getAttribute('data-nama');
-            select.dispatchEvent(new Event('change', { bubbles: true }));
-        } else if (!typed) {
-            select.value = '';
-            if (inputNama) inputNama.value = '';
-            select.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-    });
-
-    items.forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const id = this.getAttribute('data-id');
-            const nama = this.getAttribute('data-nama');
-            selectClass(id, nama);
-        });
-
-        item.addEventListener('mouseenter', function() {
-            this.style.background = '#eef2ff';
-        });
-        item.addEventListener('mouseleave', function() {
-            this.style.background = '';
-        });
-    });
-
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('#kelasCombobox')) {
-            closeMenu();
-        }
-    });
 
     // =========================================================
-    // Kontrol Input Waktu 24 Jam (Manual & Pop-up Presets)
+    // Inisialisasi Kontrol DHBA: Combobox Kelas & Waktu 24 Jam
     // =========================================================
-    const timeSlots = [
-        '07:00', '07:15', '07:30', '07:45',
-        '08:00', '08:15', '08:30', '08:45',
-        '09:00', '09:15', '09:30', '09:45',
-        '10:00', '10:15', '10:30', '10:45',
-        '11:00', '11:15', '11:30', '11:45',
-        '12:00', '12:30', '13:00', '13:15',
-        '13:30', '13:45', '14:00', '14:15',
-        '14:30', '14:45', '15:00', '15:30', '16:00'
-    ];
+    (function() {
+        function initDHBAControls() {
+            // --- 1. COMBOBOX KELAS UJIAN ---
+            const inputCari = document.getElementById('input_cari_kelas');
+            const btnToggleKelas = document.getElementById('btnToggleKelasDropdown');
+            const menuKelas = document.getElementById('kelasDropdownMenu');
+            const chevronKelas = document.getElementById('iconChevronKelas');
+            const selectKelas = document.getElementById('class_id');
+            const inputNamaKelas = document.getElementById('nama_kelas');
+            const notFoundKelas = document.getElementById('kelasNotFound');
 
-    ['jam_mulai', 'jam_selesai'].forEach(fieldId => {
-        const input = document.getElementById(fieldId);
-        const popup = document.getElementById('popup_' + fieldId);
-        const btn = document.querySelector(`.btn-toggle-time[data-target="${fieldId}"]`);
-        if (!input || !popup) return;
+            if (inputCari && menuKelas && selectKelas) {
+                const items = menuKelas.querySelectorAll('.combobox-item-class');
+                const groups = menuKelas.querySelectorAll('.combobox-group-title');
 
-        // Bangun HTML popup 24 jam
-        let html = '<div class="time-popup-content">';
-        html += '<div class="time-popup-header">PILIH JAM (24 JAM)</div>';
-        html += '<div class="time-popup-grid">';
-        timeSlots.forEach(slot => {
-            html += `<button type="button" class="btn-time-slot" data-val="${slot}">${slot}</button>`;
-        });
-        html += '</div></div>';
-        popup.innerHTML = html;
+                function openKelasMenu() {
+                    menuKelas.style.display = 'block';
+                    if (chevronKelas) chevronKelas.style.transform = 'rotate(180deg)';
+                }
 
-        function openPopup() {
-            document.querySelectorAll('.time-24h-dropdown').forEach(p => {
-                if (p !== popup) p.style.display = 'none';
+                function closeKelasMenu() {
+                    menuKelas.style.display = 'none';
+                    if (chevronKelas) chevronKelas.style.transform = 'rotate(0deg)';
+                }
+
+                function toggleKelasMenu() {
+                    if (menuKelas.style.display === 'block') {
+                        closeKelasMenu();
+                    } else {
+                        filterKelas('');
+                        openKelasMenu();
+                    }
+                }
+
+                function filterKelas(query) {
+                    const q = query.toLowerCase().trim();
+                    let visibleCount = 0;
+
+                    items.forEach(item => {
+                        const nama = (item.getAttribute('data-nama') || '').toLowerCase();
+                        const tingkat = (item.getAttribute('data-tingkat') || '').toLowerCase();
+                        if (!q || nama.includes(q) || tingkat.includes(q)) {
+                            item.style.display = 'flex';
+                            visibleCount++;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+
+                    groups.forEach(g => {
+                        let next = g.nextElementSibling;
+                        let groupHasVisible = false;
+                        while (next && next.classList.contains('combobox-item-class')) {
+                            if (next.style.display !== 'none') {
+                                groupHasVisible = true;
+                                break;
+                            }
+                            next = next.nextElementSibling;
+                        }
+                        g.style.display = groupHasVisible ? 'block' : 'none';
+                    });
+
+                    if (notFoundKelas) {
+                        notFoundKelas.style.display = visibleCount === 0 ? 'block' : 'none';
+                    }
+                }
+
+                function selectClass(id, nama) {
+                    inputCari.value = nama;
+                    selectKelas.value = id;
+                    if (inputNamaKelas) inputNamaKelas.value = nama;
+                    selectKelas.dispatchEvent(new Event('change', { bubbles: true }));
+                    closeKelasMenu();
+                }
+
+                inputCari.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    openKelasMenu();
+                });
+
+                inputCari.addEventListener('focus', function(e) {
+                    openKelasMenu();
+                });
+
+                if (btnToggleKelas) {
+                    btnToggleKelas.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        toggleKelasMenu();
+                    });
+                }
+
+                inputCari.addEventListener('input', function() {
+                    openKelasMenu();
+                    filterKelas(this.value);
+
+                    const typed = this.value.trim().toLowerCase();
+                    const exact = Array.from(items).find(i => 
+                        (i.getAttribute('data-nama') || '').toLowerCase() === typed
+                    );
+                    if (exact) {
+                        selectKelas.value = exact.getAttribute('data-id');
+                        if (inputNamaKelas) inputNamaKelas.value = exact.getAttribute('data-nama');
+                        selectKelas.dispatchEvent(new Event('change', { bubbles: true }));
+                    } else if (!typed) {
+                        selectKelas.value = '';
+                        if (inputNamaKelas) inputNamaKelas.value = '';
+                        selectKelas.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+
+                items.forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = this.getAttribute('data-id');
+                        const nama = this.getAttribute('data-nama');
+                        selectClass(id, nama);
+                    });
+
+                    item.addEventListener('mouseenter', function() {
+                        this.style.background = '#eef2ff';
+                    });
+                    item.addEventListener('mouseleave', function() {
+                        this.style.background = '';
+                    });
+                });
+            }
+
+            // --- 2. KONTROL WAKTU 24 JAM (KLIK INPUT LANGSUNG MUNCUL POPUP & MANUAL) ---
+            ['jam_mulai', 'jam_selesai'].forEach(fieldId => {
+                const input = document.getElementById(fieldId);
+                const popup = document.getElementById('popup_' + fieldId);
+                const wrapper = input ? input.closest('.time-picker-wrapper') : null;
+                if (!input || !popup) return;
+
+                function openTimePopup() {
+                    document.querySelectorAll('.time-24h-dropdown').forEach(p => {
+                        if (p !== popup) p.style.display = 'none';
+                    });
+                    popup.style.display = 'block';
+
+                    const curVal = input.value.trim();
+                    popup.querySelectorAll('.btn-time-slot').forEach(b => {
+                        b.classList.toggle('is-active', b.getAttribute('data-val') === curVal);
+                    });
+                }
+
+                function closeTimePopup() {
+                    popup.style.display = 'none';
+                }
+
+                // KLIK INPUT ATAU FOCUS: LANGSUNG BUKA DROPDOWN WAKTU 24 JAM
+                input.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    openTimePopup();
+                });
+
+                input.addEventListener('focus', function(e) {
+                    openTimePopup();
+                });
+
+                // KLIK TOMBOL IKON JAM
+                const btn = wrapper ? wrapper.querySelector('.btn-toggle-time') : null;
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (popup.style.display === 'block') {
+                            closeTimePopup();
+                        } else {
+                            openTimePopup();
+                        }
+                    });
+                }
+
+                // KLIK SLOT WAKTU DARI DROPDOWN
+                popup.addEventListener('click', function(e) {
+                    const slotBtn = e.target.closest('.btn-time-slot');
+                    if (slotBtn) {
+                        e.stopPropagation();
+                        input.value = slotBtn.getAttribute('data-val');
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+                        closeTimePopup();
+                    }
+                });
+
+                // INPUT MANUAL 24 JAM (FORMAT OTOMATIS)
+                input.addEventListener('input', function(e) {
+                    let val = this.value.replace(/[^0-9:]/g, '');
+                    if (/^\d{2}$/.test(val) && e.inputType !== 'deleteContentBackward') {
+                        val = val + ':';
+                    } else if (/^\d{3}$/.test(val)) {
+                        val = val.slice(0, 2) + ':' + val.slice(2);
+                    }
+                    this.value = val.slice(0, 5);
+                });
+
+                // NORMALISASI SAAT BLUR
+                input.addEventListener('blur', function() {
+                    let val = this.value.trim();
+                    if (!val) return;
+                    if (/^\d{1,2}$/.test(val)) {
+                        let h = parseInt(val, 10);
+                        if (h > 23) h = 23;
+                        this.value = String(h).padStart(2, '0') + ':00';
+                    } else if (/^(\d{1,2})[.:](\d{1,2})$/.test(val)) {
+                        const parts = val.split(/[.:]/);
+                        let h = Math.min(23, Math.max(0, parseInt(parts[0], 10)));
+                        let m = Math.min(59, Math.max(0, parseInt(parts[1], 10)));
+                        this.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+                    } else if (!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(val)) {
+                        this.value = fieldId === 'jam_mulai' ? '07:30' : '09:30';
+                    }
+                    this.dispatchEvent(new Event('input', { bubbles: true }));
+                    this.dispatchEvent(new Event('change', { bubbles: true }));
+                });
             });
-            popup.style.display = 'block';
-            const curVal = input.value.trim();
-            popup.querySelectorAll('.btn-time-slot').forEach(b => {
-                if (b.getAttribute('data-val') === curVal) {
-                    b.classList.add('is-active');
-                } else {
-                    b.classList.remove('is-active');
+
+            // GLOBAL CLICK: TUTUP DROPDOWN JIKA KLIK DI LUAR
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#kelasCombobox')) {
+                    const menuKelas = document.getElementById('kelasDropdownMenu');
+                    const chevronKelas = document.getElementById('iconChevronKelas');
+                    if (menuKelas) menuKelas.style.display = 'none';
+                    if (chevronKelas) chevronKelas.style.transform = 'rotate(0deg)';
+                }
+                if (!e.target.closest('.time-picker-wrapper')) {
+                    document.querySelectorAll('.time-24h-dropdown').forEach(p => p.style.display = 'none');
                 }
             });
         }
 
-        function closePopup() {
-            popup.style.display = 'none';
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDHBAControls);
+        } else {
+            initDHBAControls();
         }
-
-        if (btn) {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                if (popup.style.display === 'block') {
-                    closePopup();
-                } else {
-                    openPopup();
-                }
-            });
-        }
-
-        popup.addEventListener('click', function(e) {
-            const slotBtn = e.target.closest('.btn-time-slot');
-            if (slotBtn) {
-                e.stopPropagation();
-                input.value = slotBtn.getAttribute('data-val');
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-                input.dispatchEvent(new Event('change', { bubbles: true }));
-                closePopup();
-            }
-        });
-
-        // Input manual 24 jam dengan auto-format & validasi
-        input.addEventListener('input', function(e) {
-            let val = this.value.replace(/[^0-9:]/g, '');
-            if (/^\d{2}$/.test(val) && e.inputType !== 'deleteContentBackward') {
-                val = val + ':';
-            } else if (/^\d{3}$/.test(val)) {
-                val = val.slice(0, 2) + ':' + val.slice(2);
-            }
-            this.value = val.slice(0, 5);
-        });
-
-        input.addEventListener('blur', function() {
-            let val = this.value.trim();
-            if (!val) return;
-            if (/^\d{1,2}$/.test(val)) {
-                let h = parseInt(val, 10);
-                if (h > 23) h = 23;
-                this.value = String(h).padStart(2, '0') + ':00';
-            } else if (/^(\d{1,2})[.:](\d{1,2})$/.test(val)) {
-                const parts = val.split(/[.:]/);
-                let h = Math.min(23, Math.max(0, parseInt(parts[0], 10)));
-                let m = Math.min(59, Math.max(0, parseInt(parts[1], 10)));
-                this.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-            } else if (!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(val)) {
-                this.value = fieldId === 'jam_mulai' ? '07:30' : '09:30';
-            }
-            this.dispatchEvent(new Event('input', { bubbles: true }));
-            this.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-    });
-
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.time-picker-wrapper')) {
-            document.querySelectorAll('.time-24h-dropdown').forEach(p => p.style.display = 'none');
-        }
-    });
-});
+    })();
 </script>
 <script src="/assets/js/signature-pad.js"></script>
 <script src="/assets/js/dhba.js?v=<?= time() ?>"></script>

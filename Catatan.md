@@ -106,6 +106,19 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.7 (30 November 2026)
+1. **Pemicu Dropdown Waktu 24 Jam Langsung pada Klik Input (`jam_mulai` & `jam_selesai`):**
+   * Menambahkan event listener `click` dan `focus` langsung pada kotak input teks waktu (`.time-input-24h`), sehingga pengguna cukup mengklik kotak waktu untuk langsung memunculkan menu dropdown slot waktu 24 jam (`07:00` - `16:00`).
+   * Tombol ikon jam (`bi-clock`) tetap berfungsi sebagai tombol toggle buka/tutup menu pop-up.
+2. **Penanganan Tata Letak & Overflow Kartu Identitas & Jadwal Ujian (`overflow: visible`):**
+   * Mengatur `position: relative; z-index: 30; overflow: visible !important;` pada Kartu 1 dan `.card-body` agar menu dropdown pop-up waktu 24 jam tidak terpotong oleh batasan kartu (`overflow: hidden`) dan tampil leluasa di atas Kartu 2.
+   * Mengatur Kartu 2 dengan `position: relative; z-index: 10;`.
+3. **Penyempurnaan Struktur HTML Pop-up Waktu & Penghapusan Konflik Datalist:**
+   * Dropdown waktu 24 jam telah di-render langsung secara *pre-rendered* di dalam dokumen HTML dengan grid 4 kolom rapi dan penanda status aktif (`is-active`).
+   * Menghapus atribut `list="list_jam_24h"` dari input agar browser native tidak memunculkan overlay datalist yang menutupi atau bertabrakan dengan menu dropdown kustom 24 jam.
+   * Pilihan jam langsung menutup pop-up, memperbarui nilai input, dan memicu sinkronisasi otomatis ke pratinjau A4 serta redaksi Berita Acara.
+   * Input manual tetap aktif dengan format otomatis 24 jam murni tanpa AM/PM.
+
 ### Pembaruan v2.5.6 (30 November 2026)
 1. **Penataan Ulang Tata Letak Baris Jadwal Ujian (`.jadwal-grid-row`):**
    * Mengganti pembagian grid 3 kolom yang sempit menjadi tata letak proporsional: Sesi Ujian (85px), Ruang Ujian (1fr), dan Waktu Mulai - Selesai (1.6fr).
