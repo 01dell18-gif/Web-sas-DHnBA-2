@@ -179,26 +179,38 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                         </div>
                     </div>
 
-                    <div class="grid-3">
-                        <div class="form-group">
+                    <div class="jadwal-grid-row">
+                        <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="sesi">Sesi Ujian</label>
-                            <input type="text" name="sesi" id="sesi" class="form-control" placeholder="Contoh: 1" value="1">
+                            <input type="text" name="sesi" id="sesi" class="form-control" placeholder="1" value="1" style="text-align: center;">
                         </div>
-                        <div class="form-group">
+                        <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="ruang">Ruang Ujian <span class="required">*</span></label>
                             <input type="text" name="ruang" id="ruang" class="form-control" placeholder="Contoh: Lab 1" value="Lab 1" required>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" for="jam_mulai">Waktu Mulai - Selesai (24 Jam) <span class="required">*</span></label>
-                            <div style="display: flex; gap: 8px; align-items: center;">
-                                <div style="flex: 1;">
-                                    <input type="time" name="jam_mulai" id="jam_mulai" class="form-control time-24h" 
-                                           value="07:30" step="60" required style="font-size: 0.92rem; font-weight: 600; text-align: center;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Waktu Mulai - Selesai (24 Jam) <span class="required">*</span></label>
+                            <div style="display: flex; gap: 6px; align-items: center;">
+                                <div class="time-picker-wrapper" style="position: relative; flex: 1;">
+                                    <input type="text" name="jam_mulai" id="jam_mulai" class="form-control time-input-24h" 
+                                           value="07:30" maxlength="5" placeholder="07:30" autocomplete="off" required
+                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px;">
+                                    <button type="button" class="btn-toggle-time" data-target="jam_mulai" tabindex="-1" aria-label="Pilih Jam Mulai"
+                                            style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
+                                        <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
+                                    </button>
+                                    <div id="popup_jam_mulai" class="time-24h-dropdown" style="display: none;"></div>
                                 </div>
-                                <span style="font-weight: bold; color: var(--slate-600);">-</span>
-                                <div style="flex: 1;">
-                                    <input type="time" name="jam_selesai" id="jam_selesai" class="form-control time-24h" 
-                                           value="09:30" step="60" required style="font-size: 0.92rem; font-weight: 600; text-align: center;">
+                                <span style="font-weight: bold; color: var(--slate-600); flex-shrink: 0;">-</span>
+                                <div class="time-picker-wrapper" style="position: relative; flex: 1;">
+                                    <input type="text" name="jam_selesai" id="jam_selesai" class="form-control time-input-24h" 
+                                           value="09:30" maxlength="5" placeholder="09:30" autocomplete="off" required
+                                           style="padding-right: 1.8rem; font-weight: 600; text-align: center; letter-spacing: 0.5px;">
+                                    <button type="button" class="btn-toggle-time" data-target="jam_selesai" tabindex="-1" aria-label="Pilih Jam Selesai"
+                                            style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
+                                        <i class="bi bi-clock" style="font-size: 0.85rem;"></i>
+                                    </button>
+                                    <div id="popup_jam_selesai" class="time-24h-dropdown" style="display: none;"></div>
                                 </div>
                             </div>
                         </div>
@@ -1016,6 +1028,114 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('click', function(e) {
         if (!e.target.closest('#kelasCombobox')) {
             closeMenu();
+        }
+    });
+
+    // =========================================================
+    // Kontrol Input Waktu 24 Jam (Manual & Pop-up Presets)
+    // =========================================================
+    const timeSlots = [
+        '07:00', '07:15', '07:30', '07:45',
+        '08:00', '08:15', '08:30', '08:45',
+        '09:00', '09:15', '09:30', '09:45',
+        '10:00', '10:15', '10:30', '10:45',
+        '11:00', '11:15', '11:30', '11:45',
+        '12:00', '12:30', '13:00', '13:15',
+        '13:30', '13:45', '14:00', '14:15',
+        '14:30', '14:45', '15:00', '15:30', '16:00'
+    ];
+
+    ['jam_mulai', 'jam_selesai'].forEach(fieldId => {
+        const input = document.getElementById(fieldId);
+        const popup = document.getElementById('popup_' + fieldId);
+        const btn = document.querySelector(`.btn-toggle-time[data-target="${fieldId}"]`);
+        if (!input || !popup) return;
+
+        // Bangun HTML popup 24 jam
+        let html = '<div class="time-popup-content">';
+        html += '<div class="time-popup-header">PILIH JAM (24 JAM)</div>';
+        html += '<div class="time-popup-grid">';
+        timeSlots.forEach(slot => {
+            html += `<button type="button" class="btn-time-slot" data-val="${slot}">${slot}</button>`;
+        });
+        html += '</div></div>';
+        popup.innerHTML = html;
+
+        function openPopup() {
+            document.querySelectorAll('.time-24h-dropdown').forEach(p => {
+                if (p !== popup) p.style.display = 'none';
+            });
+            popup.style.display = 'block';
+            const curVal = input.value.trim();
+            popup.querySelectorAll('.btn-time-slot').forEach(b => {
+                if (b.getAttribute('data-val') === curVal) {
+                    b.classList.add('is-active');
+                } else {
+                    b.classList.remove('is-active');
+                }
+            });
+        }
+
+        function closePopup() {
+            popup.style.display = 'none';
+        }
+
+        if (btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (popup.style.display === 'block') {
+                    closePopup();
+                } else {
+                    openPopup();
+                }
+            });
+        }
+
+        popup.addEventListener('click', function(e) {
+            const slotBtn = e.target.closest('.btn-time-slot');
+            if (slotBtn) {
+                e.stopPropagation();
+                input.value = slotBtn.getAttribute('data-val');
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                closePopup();
+            }
+        });
+
+        // Input manual 24 jam dengan auto-format & validasi
+        input.addEventListener('input', function(e) {
+            let val = this.value.replace(/[^0-9:]/g, '');
+            if (/^\d{2}$/.test(val) && e.inputType !== 'deleteContentBackward') {
+                val = val + ':';
+            } else if (/^\d{3}$/.test(val)) {
+                val = val.slice(0, 2) + ':' + val.slice(2);
+            }
+            this.value = val.slice(0, 5);
+        });
+
+        input.addEventListener('blur', function() {
+            let val = this.value.trim();
+            if (!val) return;
+            if (/^\d{1,2}$/.test(val)) {
+                let h = parseInt(val, 10);
+                if (h > 23) h = 23;
+                this.value = String(h).padStart(2, '0') + ':00';
+            } else if (/^(\d{1,2})[.:](\d{1,2})$/.test(val)) {
+                const parts = val.split(/[.:]/);
+                let h = Math.min(23, Math.max(0, parseInt(parts[0], 10)));
+                let m = Math.min(59, Math.max(0, parseInt(parts[1], 10)));
+                this.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+            } else if (!/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(val)) {
+                this.value = fieldId === 'jam_mulai' ? '07:30' : '09:30';
+            }
+            this.dispatchEvent(new Event('input', { bubbles: true }));
+            this.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.time-picker-wrapper')) {
+            document.querySelectorAll('.time-24h-dropdown').forEach(p => p.style.display = 'none');
         }
     });
 });

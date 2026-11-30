@@ -3315,6 +3315,84 @@ body.sidebar-collapsed .admin-main {
     background-color: #eef2ff !important;
 }
 
+/* Layout Jadwal Terpadu */
+.jadwal-grid-row {
+    display: grid;
+    grid-template-columns: 85px 1fr 1.6fr;
+    gap: 0.65rem;
+    align-items: flex-start;
+}
+
+@media (max-width: 640px) {
+    .jadwal-grid-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    .jadwal-grid-row > div:nth-child(3) {
+        grid-column: 1 / -1 !important;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Time 24h Pop-up & Slot styling */
+.time-24h-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 190px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    z-index: 1060;
+    padding: 6px;
+}
+
+.time-popup-header {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #4f46e5;
+    margin-bottom: 4px;
+    padding: 2px 4px;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 4px;
+}
+
+.time-popup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    max-height: 165px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.btn-time-slot {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 4px 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+}
+
+.btn-time-slot:hover {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+}
+
+.btn-time-slot.is-active {
+    background: #4f46e5;
+    color: #ffffff;
+    border-color: #4338ca;
+}
+
 
 
 

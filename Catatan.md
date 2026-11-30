@@ -106,6 +106,18 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.6 (30 November 2026)
+1. **Penataan Ulang Tata Letak Baris Jadwal Ujian (`.jadwal-grid-row`):**
+   * Mengganti pembagian grid 3 kolom yang sempit menjadi tata letak proporsional: Sesi Ujian (85px), Ruang Ujian (1fr), dan Waktu Mulai - Selesai (1.6fr).
+   * Memberikan ruang horizontal leluasa (~240px+) pada kolom waktu sehingga kedua kotak input waktu dan tanda pemisah strip (`-`) tidak lagi terpotong pada batas kartu formulir.
+   * Responsif mobile: pada layar smartphone $\le 640\text{px}$, Sesi dan Ruang otomatis berdampingan di baris atas, sedangkan kolom waktu menempati satu baris penuh di bawahnya.
+
+2. **Kontrol Khusus Waktu 24 Jam (Manual & Pop-up Presets Tanpa AM/PM):**
+   * Mengeliminasi ketergantungan pada `<input type="time">` browser yang menampilkan format 12 jam AM/PM ketika locale sistem operasi/peramban pengguna menggunakan Bahasa Inggris (US).
+   * Input waktu kini murni format 24 jam (`HH:mm`, `00:00` - `23:59`) tanpa ada teks AM/PM.
+   * Input manual: otomatis menyisipkan tanda titik dua (`:`), membatasi jam maksimal 23 dan menit maksimal 59, serta menormalisasi input cepat (misal mengetik `8` otomatis menjadi `08:00` saat selesai).
+   * Dilengkapi tombol ikon jam (`bi-clock`) yang membuka pop-up pemilih waktu 24 jam instan dari `07:00` hingga `16:00`.
+
 ### Pembaruan v2.5.5 (30 November 2026)
 1. **Penyelarasan Input Format Waktu 24 Jam pada DHBA (`includes/dhba-form-component.php`):**
    * Mengubah input `jam_mulai` dan `jam_selesai` menjadi tipe native HTML5 `<input type="time">` dengan atribut `step="60"` dan tampilan terpusat (`.time-24h`).
