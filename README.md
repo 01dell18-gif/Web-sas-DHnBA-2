@@ -159,7 +159,7 @@ Sistem menyediakan 2 tingkatan hak akses berbasis peran (Role-Based Access Contr
 Sistem panel admin disusun menjadi 4 kelompok menu terpadu:
 
 ### 📊 Dashboard
-* **Ringkasan Realtime:** Total kelas, siswa, guru, sesi ujian terdata, status Google Drive, alert selisih dokumen rekonsiliasi, dan pintasan cepat input.
+* **Ringkasan Realtime:** Total kelas, siswa, guru, sesi ujian terdata, status Google Drive, alert selisih dokumen rekonsiliasi, pembersihan riwayat log aktivitas (tombol Hapus Log), dan pintasan cepat input.
 
 ### 🏢 GRUP 1: DATA MASTER
 * **Data Kelas (`/admin/kelas.php`):** Kelola rombongan belajar tingkat X, XI, XII.

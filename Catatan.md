@@ -106,6 +106,19 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.4 (30 November 2026)
+1. **Perbaikan Tombol Hapus Cache Web & Normalisasi URL Bersih (`admin/layout_header.php`):**
+   * Menghilangkan penambahan parameter querystring `?_t=` dan `&_t=` pada URL browser saat tombol Hapus Cache (`#btnHapusCacheWeb`) ditekan.
+   * Mengatasi bug penggantian regex yang sebelumnya menghasilkan URL cacat `index.php&_t=...` sehingga menyebabkan pesan error server *404 Not Found: The requested resource ... was not found on this server*.
+   * Menambahkan pembersih URL otomatis di tag `<head>` menggunakan `history.replaceState()` sehingga jika pengguna membuka halaman dengan sisa parameter `_t=...`, URL di address bar langsung dinormalisasi menjadi bersih kembali.
+   * Alur Hapus Cache kini bekerja terpadu: menghapus `sessionStorage`, `localStorage` (tetap menjaga status sidebar), menghapus browser `CacheStorage`, memanggil endpoint `/api/clear-cache.php` (opcache & statcache), dan melakukan *clean reload* tanpa memodifikasi URL browser.
+
+2. **Penambahan Tombol Hapus Log Aktivitas di Dashboard (`admin/index.php`):**
+   * Menambahkan tombol **"Hapus Log"** (`btn-secondary btn-sm` beraksen merah dengan ikon tempat sampah) pada header kartu *Log Aktivitas Terbaru* di Dashboard Administrator.
+   * Dilengkapi dialog konfirmasi peringatan (*alert confirmation*) sebelum penghapusan dilakukan.
+   * Diproteksi secara aman menggunakan validasi CSRF (`verify_csrf()`) dan otentikasi sesi (`require_admin()`).
+   * Mengosongkan data log pada tabel `activity_logs` dan memunculkan banner notifikasi sukses (*flash message* hijau) bahwa riwayat log aktivitas telah berhasil dibersihkan.
+
 ### Pembaruan v2.5.3 (30 November 2026)
 1. **Perpindahan Menu Template Ujian ke Grup Rekap dan Laporan:**
    * Memindahkan menu **Template Ujian & Redaksi Berita Acara** (`/admin/template-ujian.php`) dari grup Pengaturan ke dalam **GRUP 2: REKAP DAN LAPORAN** pada panel admin (`admin/layout_header.php`).

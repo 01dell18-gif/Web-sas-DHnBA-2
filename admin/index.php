@@ -1,4 +1,16 @@
 <?php
+require_once __DIR__ . '/../config/functions.php';
+require_admin();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'clear_logs') {
+    verify_csrf();
+    $db = getDb();
+    $db->exec("DELETE FROM activity_logs");
+    set_flash('success', 'Riwayat log aktivitas berhasil dibersihkan.');
+    header('Location: /admin/index.php');
+    exit;
+}
+
 $pageTitle = 'Dashboard Administrator';
 require_once __DIR__ . '/layout_header.php';
 
@@ -172,8 +184,17 @@ $logs = dbFetchAll("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 10");
 
     <!-- Log Aktivitas Terakhir -->
     <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <span class="card-title">Log Aktivitas Terbaru</span>
+            <?php if (!empty($logs)): ?>
+                <form method="POST" action="/admin/index.php" style="margin: 0;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus semua riwayat log aktivitas?');">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="clear_logs">
+                    <button type="submit" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 4px 10px; color: #dc2626; border-color: #fca5a5; background: #fff5f5; display: inline-flex; align-items: center; gap: 0.35rem;" title="Hapus semua riwayat log aktivitas">
+                        <i class="bi bi-trash3"></i> <span>Hapus Log</span>
+                    </button>
+                </form>
+            <?php endif; ?>
         </div>
         <div class="card-body" style="padding: 0;">
             <div class="table-responsive">

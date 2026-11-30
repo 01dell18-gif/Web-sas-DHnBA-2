@@ -19,6 +19,21 @@ $userAvatarUrl = get_user_avatar($currentUser);
     <link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
     <script>
+    // Auto-clean any _t parameter from address bar immediately
+    (function() {
+        try {
+            if (window.location.search && window.location.search.indexOf('_t=') !== -1) {
+                var sp = new URLSearchParams(window.location.search);
+                sp.delete('_t');
+                var qs = sp.toString();
+                var clean = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', clean);
+                }
+            }
+        } catch (e) {}
+    })();
+
     // Early synchronous handlers for accordion and sidebar collapse
     window.toggleSidebarGroup = function(button, event) {
         if (event) {
@@ -81,9 +96,20 @@ $userAvatarUrl = get_user_avatar($currentUser);
         fetch('/api/clear-cache.php', { method: 'POST', cache: 'no-store' })
             .catch(function() {})
             .finally(function() {
-                var sep = window.location.href.indexOf('?') !== -1 ? '&' : '?';
-                var cleanUrl = window.location.href.replace(/([?&])_t=\d+/, '');
-                window.location.href = cleanUrl + sep + '_t=' + Date.now();
+                var cleanUrl = window.location.pathname;
+                try {
+                    var searchParams = new URLSearchParams(window.location.search);
+                    searchParams.delete('_t');
+                    var qs = searchParams.toString();
+                    cleanUrl = cleanUrl + (qs ? '?' + qs : '') + window.location.hash;
+                } catch (e) {
+                    cleanUrl = window.location.pathname + window.location.search.replace(/([?&])_t=[^&]*(&|$)/g, '$1').replace(/[?&]$/, '') + window.location.hash;
+                }
+
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', cleanUrl);
+                }
+                window.location.reload();
             });
     };
 
