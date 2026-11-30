@@ -481,6 +481,36 @@ a:hover {
     gap: 0.85rem;
 }
 
+.a4-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.25rem 1rem 3rem 1rem;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+.a4-page {
+    background: #ffffff;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 20mm;
+    box-shadow: 0 8px 24px -4px rgba(37, 48, 71, 0.12), 0 2px 6px -1px rgba(37, 48, 71, 0.06);
+    border: 1px solid #D6DAE8;
+    border-radius: 4px;
+    color: #000000;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    line-height: 1.35;
+    position: relative;
+    box-sizing: border-box;
+    margin: 0 auto;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
 @media (max-width: 1023px) {
     .panel-preview {
         display: none;

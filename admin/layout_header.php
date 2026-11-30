@@ -16,6 +16,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle) ?> - <?= htmlspecialchars($namaSekolah) ?></title>
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(__DIR__ . '/../assets/css/app.css') ? filemtime(__DIR__ . '/../assets/css/app.css') : time() ?>">
+    <link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
     <script>
     // Early synchronous handlers for accordion and sidebar collapse

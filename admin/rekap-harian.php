@@ -15,14 +15,25 @@ $filterKelas = $_GET['class_id'] ?? 'all';
 $filterStatus = $_GET['status_tampil'] ?? 'tidak_hadir'; // Default: Hanya yang Tidak Hadir (S, I, D, A)
 $filterMapel = $_GET['mapel'] ?? 'all';
 
-// Ambil daftar kelas untuk filter dropdown
-$classesList = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY tingkat ASC, nama_kelas ASC");
-
-// Ambil daftar mapel untuk filter dropdown
-$mapelsList = dbFetchAll("SELECT DISTINCT mata_pelajaran FROM absensi WHERE tanggal_ujian = :tgl ORDER BY mata_pelajaran ASC", ['tgl' => $filterTanggal]);
-if (empty($mapelsList)) {
-    $mapelsList = dbFetchAll("SELECT nama_mapel as mata_pelajaran FROM mapel WHERE aktif = 1 ORDER BY nama_mapel ASC");
+// Ambil daftar kelas HANYA dari hasil inputan absensi pada tanggal terpilih (Tidak ada dummy data)
+$classParams = ['tgl' => $filterTanggal];
+$classSql = "SELECT DISTINCT class_id as id, nama_kelas, tingkat FROM absensi WHERE tanggal_ujian = :tgl";
+if ($filterTingkat !== 'all' && !empty($filterTingkat)) {
+    $classSql .= " AND tingkat = :tingkat";
+    $classParams['tingkat'] = $filterTingkat;
 }
+$classSql .= " ORDER BY tingkat ASC, nama_kelas ASC";
+$classesList = dbFetchAll($classSql, $classParams);
+
+// Ambil daftar mapel HANYA dari hasil inputan absensi pada tanggal terpilih (Tidak ada dummy data)
+$mapelParams = ['tgl' => $filterTanggal];
+$mapelSql = "SELECT DISTINCT mata_pelajaran FROM absensi WHERE tanggal_ujian = :tgl AND mata_pelajaran != '' AND mata_pelajaran IS NOT NULL";
+if ($filterTingkat !== 'all' && !empty($filterTingkat)) {
+    $mapelSql .= " AND tingkat = :tingkat";
+    $mapelParams['tingkat'] = $filterTingkat;
+}
+$mapelSql .= " ORDER BY mata_pelajaran ASC";
+$mapelsList = dbFetchAll($mapelSql, $mapelParams);
 
 // 2. Query Sesi Ujian pada Tanggal Terpilih
 $sqlWhere = "WHERE tanggal_ujian = :tgl";
@@ -71,35 +82,11 @@ $countKelas = count($distinctClasses);
 $persenHadir = $statTotalPeserta > 0 ? round(($statHadir / $statTotalPeserta) * 100, 1) : 0;
 $persenTidakHadir = $statTotalPeserta > 0 ? round(($statTotalTidakHadir / $statTotalPeserta) * 100, 1) : 0;
 
-// 4. Ekstrak Data Siswa Perorangan
+// 4. Ekstrak Data Siswa Perorangan (Murni dari data_siswa hasil input absensi)
 $studentRows = [];
 
 foreach ($sessions as $sess) {
     $studentsData = json_decode($sess['data_siswa'] ?? '[]', true) ?: [];
-    
-    // Jika data_siswa kosong namun sesi tercatat ada yang sakit/tidak hadir, ambil siswa dari tabel siswa
-    if (empty($studentsData) && ($sess['peserta_sakit'] > 0 || $sess['peserta_tidak_hadir'] > 0 || $sess['peserta_izin'] > 0 || $sess['peserta_dispensasi'] > 0)) {
-        $dbSiswa = dbFetchAll("SELECT id, nis, nama FROM siswa WHERE class_id = :cid ORDER BY nama ASC", ['cid' => $sess['class_id']]);
-        $remainingSakit = (int)$sess['peserta_sakit'];
-        $remainingIzin = (int)$sess['peserta_izin'];
-        $remainingDisp = (int)$sess['peserta_dispensasi'];
-        $remainingAlpha = (int)$sess['peserta_tidak_hadir'];
-        
-        foreach ($dbSiswa as $st) {
-            $status = 'Hadir';
-            if ($remainingAlpha > 0) { $status = 'Tidak Hadir'; $remainingAlpha--; }
-            elseif ($remainingSakit > 0) { $status = 'Sakit'; $remainingSakit--; }
-            elseif ($remainingIzin > 0) { $status = 'Izin'; $remainingIzin--; }
-            elseif ($remainingDisp > 0) { $status = 'Dispensasi'; $remainingDisp--; }
-            
-            $studentsData[] = [
-                'id' => $st['id'],
-                'nis' => $st['nis'],
-                'nama' => $st['nama'],
-                'status' => $status
-            ];
-        }
-    }
 
     foreach ($studentsData as $st) {
         $stStatus = trim($st['status'] ?? 'Hadir');
@@ -494,12 +481,16 @@ require_once __DIR__ . '/layout_header.php';
                     <i class="bi bi-door-open"></i> Kelas
                 </label>
                 <select name="class_id" class="form-select form-select-sm">
-                    <option value="all">-- Semua Kelas --</option>
-                    <?php foreach ($classesList as $c): ?>
-                        <option value="<?= $c['id'] ?>" <?= (string)$filterKelas === (string)$c['id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($c['nama_kelas']) ?> (<?= htmlspecialchars($c['tingkat']) ?>)
-                        </option>
-                    <?php endforeach; ?>
+                    <?php if (empty($classesList)): ?>
+                        <option value="all">-- Tidak Ada Data Kelas --</option>
+                    <?php else: ?>
+                        <option value="all" <?= $filterKelas === 'all' ? 'selected' : '' ?>>-- Semua Kelas (<?= count($classesList) ?> Terdata) --</option>
+                        <?php foreach ($classesList as $c): ?>
+                            <option value="<?= $c['id'] ?>" <?= (string)$filterKelas === (string)$c['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($c['nama_kelas']) ?> (<?= htmlspecialchars($c['tingkat']) ?>)
+                            </option>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </select>
             </div>
 
@@ -539,12 +530,16 @@ require_once __DIR__ . '/layout_header.php';
                     <i class="bi bi-book"></i> Mata Pelajaran
                 </label>
                 <select name="mapel" class="form-select form-select-sm">
-                    <option value="all">-- Semua Mapel --</option>
-                    <?php foreach ($mapelsList as $m): ?>
-                        <option value="<?= htmlspecialchars($m['mata_pelajaran']) ?>" <?= $filterMapel === $m['mata_pelajaran'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($m['mata_pelajaran']) ?>
-                        </option>
-                    <?php endforeach; ?>
+                    <?php if (empty($mapelsList)): ?>
+                        <option value="all">-- Tidak Ada Data Mapel --</option>
+                    <?php else: ?>
+                        <option value="all" <?= $filterMapel === 'all' ? 'selected' : '' ?>>-- Semua Mapel (<?= count($mapelsList) ?> Terdata) --</option>
+                        <?php foreach ($mapelsList as $m): ?>
+                            <option value="<?= htmlspecialchars($m['mata_pelajaran']) ?>" <?= $filterMapel === $m['mata_pelajaran'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($m['mata_pelajaran']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </select>
             </div>
 

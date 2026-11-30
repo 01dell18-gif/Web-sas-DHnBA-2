@@ -24,6 +24,8 @@ $namaSekolah = $namaSekolah ?? get_setting('nama_sekolah', 'SMK NEGERI FYJ Chann
 $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png');
 ?>
 
+<link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
+
 <style>
 .preview-switch-bar {
     display: flex;

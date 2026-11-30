@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 page.style.transformOrigin = 'top left';
                 page.style.marginLeft = `${leftOffset.toFixed(1)}px`;
                 page.style.marginRight = `${-(naturalWidth - scaledW).toFixed(1)}px`;
-                page.style.marginBottom = `${-(naturalHeight - scaledH).toFixed(1)}px`;
+                page.style.marginBottom = `${(-(naturalHeight - scaledH) + 16).toFixed(1)}px`;
             });
         } else {
             wrapper.classList.remove('a4-fit-mode');

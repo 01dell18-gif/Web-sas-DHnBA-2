@@ -106,6 +106,20 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.2 (30 November 2026)
+1. **Perbaikan Pratinjau Kertas A4 di Panel Admin DHBA (`/admin/dhba.php`):**
+   * Menghubungkan stylesheet `assets/css/preview-a4.css` di `admin/layout_header.php`, `admin/dhba.php`, dan `includes/dhba-form-component.php` serta menambahkan definisi dasar `.a4-page` di `assets/css/app.css`.
+   * Pratinjau A4 pada Dashboard Admin kini 100% konsisten dengan template naskah resmi: berlatar belakang putih kertas fisik, memiliki bayangan drop-shadow (`box-shadow`), dimensi proporsional A4 210mm x 297mm dengan margin 15mm/20mm, dan font resmi Times New Roman.
+   * Mengaktifkan tata letak lengket (*sticky desktop layout*) sehingga panel pratinjau A4 tetap terlihat nyaman di sisi kanan saat pengisian formulir di sisi kiri di-scroll.
+   * Menambahkan margin jarak 16px antar halaman A4 (*multi-page document gap*) pada Berita Acara Halaman 1 & 2 di `assets/js/app.js` saat mode auto-fit / pas lebar aktif.
+
+2. **Refaktorisasi Rekap Kehadiran Harian per Tingkat (`/admin/rekap-harian.php` - Zero Dummy Data):**
+   * Menghapus seluruh data *dummy / mock seed* (baris ID 2-8 pada tabel `absensi`) sehingga sistem hanya menampilkan rekaman absensi nyata hasil input pengguna.
+   * Menghapus fungsi *fallback sintetis* yang sebelumnya mengarang status siswa jika data absensi kosong.
+   * Filter dropdown **Kelas** kini difilter secara dinamis **hanya menampilkan kelas yang memiliki inputan absensi pada tanggal terpilih** (`SELECT DISTINCT class_id, nama_kelas, tingkat FROM absensi WHERE tanggal_ujian = :tgl`). Jika tidak ada data absensi pada tanggal tersebut, dropdown menampilkan `-- Tidak Ada Data Kelas --`.
+   * Filter dropdown **Mata Pelajaran** difilter dinamis **hanya menampilkan mata pelajaran yang tercatat pada absensi tanggal terpilih** (`SELECT DISTINCT mata_pelajaran FROM absensi WHERE tanggal_ujian = :tgl`). Tidak lagi memuat master seluruh mapel jika absensi kosong.
+   * Bila tidak ada data absensi untuk tanggal/filter yang dipilih, seluruh 7 kartu metrik menampilkan angka `0` secara bersih, dan tabel menampilkan pesan informatif *"Tidak ada data siswa yang tercatat pada kriteria filter saat ini"* tanpa memunculkan data buatan.
+
 ### Pembaruan v2.5.1 (30 November 2026)
 1. **Penataan Menu Navigasi DHBA:**
    * Menu **Daftar Hadir & Berita Acara** dipindahkan ke dalam kelompok dropdown **GRUP 2: REKAP DAN LAPORAN** pada panel admin (`admin/layout_header.php`).
