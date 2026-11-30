@@ -831,8 +831,8 @@ foreach ($sessions as $key => $sess) {
                                             <i class="bi bi-x-circle"></i> Belum ada Daftar Hadir
                                         </div>
                                         <div style="margin-top: 3px;">
-                                            <a href="/absensi.php" target="_blank" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;">
-                                                <i class="bi bi-plus"></i> Buat DH
+                                            <a href="/dhba.php" target="_blank" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;">
+                                                <i class="bi bi-plus"></i> Buat DHBA
                                             </a>
                                         </div>
                                     <?php endif; ?>
@@ -856,8 +856,8 @@ foreach ($sessions as $key => $sess) {
                                             <i class="bi bi-x-circle"></i> Belum ada Berita Acara
                                         </div>
                                         <div style="margin-top: 3px;">
-                                            <a href="/berita-acara.php" target="_blank" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;">
-                                                <i class="bi bi-plus"></i> Buat BA
+                                            <a href="/dhba.php" target="_blank" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 7px;">
+                                                <i class="bi bi-plus"></i> Buat DHBA
                                             </a>
                                         </div>
                                     <?php endif; ?>
@@ -927,7 +927,7 @@ foreach ($sessions as $key => $sess) {
                                 </div>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <a href="/absensi.php" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 8px; margin-top: 2px;">
+                            <a href="/dhba.php" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 8px; margin-top: 2px;">
                                 <i class="bi bi-plus-lg"></i> Isi Sekarang
                             </a>
                         <?php endif; ?>
@@ -953,7 +953,7 @@ foreach ($sessions as $key => $sess) {
                                 </div>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <a href="/berita-acara.php" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 8px; margin-top: 2px;">
+                            <a href="/dhba.php" class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 2px 8px; margin-top: 2px;">
                                 <i class="bi bi-plus-lg"></i> Isi Sekarang
                             </a>
                         <?php endif; ?>

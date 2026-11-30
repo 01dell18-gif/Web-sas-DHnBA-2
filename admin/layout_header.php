@@ -182,7 +182,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
         <!-- GRUP 1: DATA MASTER (Disatukan dengan Kelola Siswa & Impor Excel) -->
         <?php 
-        $isMasterActive = in_array($currentScript, ['kelas.php', 'siswa.php', 'guru.php', 'mapel.php', 'import-siswa.php', 'import-excel.php']); 
+        $isMasterActive = in_array($currentScript, ['kelas.php', 'siswa.php', 'guru.php', 'mapel.php', 'import-siswa.php']); 
         ?>
         <div class="sidebar-nav-group <?= $isMasterActive ? 'is-open' : '' ?>">
             <button type="button" class="sidebar-group-header <?= $isMasterActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -210,7 +210,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Data Mapel</span>
                 </a>
-                <a href="/admin/import-siswa.php" class="sidebar-sub-item <?= ($currentScript === 'import-siswa.php' || $currentScript === 'import-excel.php') ? 'active' : '' ?>">
+                <a href="/admin/import-siswa.php" class="sidebar-sub-item <?= $currentScript === 'import-siswa.php' ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Impor Data Excel</span>
                 </a>
@@ -219,7 +219,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
         <!-- GRUP 2: REKAP DAN LAPORAN -->
         <?php 
-        $isRekapActive = in_array($currentScript, ['dhba.php', 'rekap-kehadiran.php', 'rekap-harian.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
+        $isRekapActive = in_array($currentScript, ['dhba.php', 'rekap-kehadiran.php', 'rekap-harian.php', 'arsip-dhba.php', 'template-ujian.php']); 
         ?>
         <div class="sidebar-nav-group <?= $isRekapActive ? 'is-open' : '' ?>">
             <button type="button" class="sidebar-group-header <?= $isRekapActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -243,9 +243,13 @@ $userAvatarUrl = get_user_avatar($currentUser);
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Rekap Kehadiran Harian</span>
                 </a>
-                <a href="/admin/arsip-dhba.php" class="sidebar-sub-item <?= in_array($currentScript, ['arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']) ? 'active' : '' ?>">
+                <a href="/admin/arsip-dhba.php" class="sidebar-sub-item <?= $currentScript === 'arsip-dhba.php' ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Arsip Daftar Hadir dan Berita Acara</span>
+                </a>
+                <a href="/admin/template-ujian.php" class="sidebar-sub-item <?= $currentScript === 'template-ujian.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Template Ujian & Redaksi Berita Acara</span>
                 </a>
             </div>
         </div>
@@ -282,7 +286,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
         <!-- GRUP 4: PENGATURAN SISTEM (ADMIN) -->
         <?php if (is_admin()): ?>
             <?php 
-            $isPengaturanActive = in_array($currentScript, ['template-ujian.php', 'pengaturan.php', 'users.php', 'profil.php', 'password.php']); 
+            $isPengaturanActive = in_array($currentScript, ['pengaturan.php', 'users.php', 'profil.php', 'password.php']); 
             ?>
             <div class="sidebar-nav-group <?= $isPengaturanActive ? 'is-open' : '' ?>">
                 <button type="button" class="sidebar-group-header <?= $isPengaturanActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -294,10 +298,6 @@ $userAvatarUrl = get_user_avatar($currentUser);
                 </button>
                 <div class="sidebar-group-sub">
                     <div class="sidebar-tree-line"></div>
-                    <a href="/admin/template-ujian.php" class="sidebar-sub-item <?= $currentScript === 'template-ujian.php' ? 'active' : '' ?>">
-                        <span class="sidebar-sub-bullet"></span>
-                        <span class="sidebar-sub-text">Template Ujian</span>
-                    </a>
                     <a href="/admin/pengaturan.php" class="sidebar-sub-item <?= $currentScript === 'pengaturan.php' ? 'active' : '' ?>">
                         <span class="sidebar-sub-bullet"></span>
                         <span class="sidebar-sub-text">Pengaturan Kop & Drive</span>

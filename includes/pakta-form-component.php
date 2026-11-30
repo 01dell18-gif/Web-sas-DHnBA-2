@@ -717,7 +717,7 @@ document.getElementById('formPakta').addEventListener('submit', function(e) {
     }
 });
 
-// Mobile Tabs Switcher (Identik dengan absensi.js & berita-acara.js)
+// Mobile Tabs Switcher (Formulir vs Pratinjau Kertas A4)
 document.addEventListener('DOMContentLoaded', function() {
     resizeCanvas();
     updatePreview();

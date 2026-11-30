@@ -13,15 +13,15 @@ if ($type === 'berita-acara' || $type === 'berita_acara' || $type === 'ba') {
     $table = 'berita_acara';
     $docTypeName = 'Berita Acara Ujian';
     $docBadge = 'BA';
-    $streamUrl = "/admin/berita-acara.php?action=view_single&id={$id}";
-    $downloadUrl = "/admin/berita-acara.php?action=download_single&id={$id}";
+    $streamUrl = "/generate-dhba.php?action=view_ba&id={$id}";
+    $downloadUrl = "/generate-dhba.php?action=get_ba&id={$id}";
     $doc = dbFetch("SELECT * FROM berita_acara WHERE id = :id", ['id' => $id]);
 } else {
     $table = 'absensi';
     $docTypeName = 'Daftar Hadir Ujian';
     $docBadge = 'DH';
-    $streamUrl = "/admin/absensi.php?action=view_single&id={$id}";
-    $downloadUrl = "/admin/absensi.php?action=download_single&id={$id}";
+    $streamUrl = "/generate-dhba.php?action=view_dh&id={$id}";
+    $downloadUrl = "/generate-dhba.php?action=get_dh&id={$id}";
     $doc = dbFetch("SELECT * FROM absensi WHERE id = :id", ['id' => $id]);
 }
 

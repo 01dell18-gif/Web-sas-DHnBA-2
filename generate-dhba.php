@@ -21,8 +21,8 @@ use Dompdf\Options;
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $action = $_GET['action'] ?? '';
 
-    // 1. Unduh Single PDF Daftar Hadir
-    if ($action === 'get_dh') {
+    // 1. Unduh / Tampilkan Single PDF Daftar Hadir
+    if ($action === 'get_dh' || $action === 'view_dh') {
         $id = (int)($_GET['id'] ?? 0);
         $dh = dbFetch("SELECT * FROM absensi WHERE id = :id", ['id' => $id]);
         if (!$dh || empty($dh['pdf_path'])) {
@@ -33,15 +33,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             die('Berkas PDF Daftar Hadir tidak ditemukan di server.');
         }
         $filename = basename($fullPath);
+        $disposition = ($action === 'view_dh') ? 'inline' : 'attachment';
+        while (ob_get_level()) { ob_end_clean(); }
         header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Disposition: ' . $disposition . '; filename="' . $filename . '"');
         header('Content-Length: ' . filesize($fullPath));
         readfile($fullPath);
         exit;
     }
 
-    // 2. Unduh Single PDF Berita Acara
-    if ($action === 'get_ba') {
+    // 2. Unduh / Tampilkan Single PDF Berita Acara
+    if ($action === 'get_ba' || $action === 'view_ba') {
         $id = (int)($_GET['id'] ?? 0);
         $ba = dbFetch("SELECT * FROM berita_acara WHERE id = :id", ['id' => $id]);
         if (!$ba || empty($ba['pdf_path'])) {
@@ -52,8 +54,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             die('Berkas PDF Berita Acara tidak ditemukan di server.');
         }
         $filename = basename($fullPath);
+        $disposition = ($action === 'view_ba') ? 'inline' : 'attachment';
+        while (ob_get_level()) { ob_end_clean(); }
         header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Disposition: ' . $disposition . '; filename="' . $filename . '"');
         header('Content-Length: ' . filesize($fullPath));
         readfile($fullPath);
         exit;

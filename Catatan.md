@@ -94,7 +94,7 @@ App SAS/
 ├── pakta-integritas.php          # Formulir Publik Pakta Integritas Ujian Resmi
 ├── arsip.php                     # Portal Publik Pelihat Arsip Pengawas (dengan tab DHBA & Pakta)
 ├── generate-dhba.php             # Mesin Dompdf Generator PDF DHBA A4
-├── generate-pakta.php            # Mesin Dompdf Generator PDF Pakta Integritas A4
+├── generate-pakta-integritas.php  # Mesin Dompdf Generator PDF Pakta Integritas A4
 ├── start-server.bat              # Script Runner Server Lokal & LAN Multi-Device
 ├── Dockerfile                    # Konfigurasi Image Docker PHP 8.2 Apache
 ├── docker-compose.yml            # Konfigurasi Kontainer Docker
@@ -105,6 +105,21 @@ App SAS/
 ---
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
+
+### Pembaruan v2.5.3 (30 November 2026)
+1. **Perpindahan Menu Template Ujian ke Grup Rekap dan Laporan:**
+   * Memindahkan menu **Template Ujian & Redaksi Berita Acara** (`/admin/template-ujian.php`) dari grup Pengaturan ke dalam **GRUP 2: REKAP DAN LAPORAN** pada panel admin (`admin/layout_header.php`).
+   * Posisi menu kini terintegrasi langsung dengan modul Daftar Hadir & Berita Acara, Rekap Kehadiran, Rekap Kehadiran Harian, dan Arsip DHBA.
+2. **Pembersihan & Penghapusan File Tidak Digunakan (Clean Codebase):**
+   * Menghapus file-file peninggalan modul lama sebelum penggabungan DHBA yang sudah tidak digunakan:
+     - Root: `absensi.php`, `berita-acara.php`, `generate-absensi.php`, `generate-berita-acara.php`
+     - Admin: `admin/absensi.php`, `admin/berita-acara.php`, `admin/rekonsiliasi.php`, `admin/import-excel.php`
+     - Assets JS: `assets/js/absensi.js`, `assets/js/berita-acara.js`
+     - Database: `database/migrate_guru.php`
+     - Direktori sampah/analisis: `analysis_data/` dan `tools/`
+3. **Penyempurnaan Integrasi Backend Generator DHBA & Preview:**
+   * Menambahkan penanganan aksi inline stream (`view_dh`, `view_ba`) pada `generate-dhba.php` agar pratinjau dokumen di tab baru (`/admin/preview.php`) merender dokumen langsung tanpa memerlukan script lama.
+   * Menyelaraskan seluruh tautan tombol pada portal publik `arsip.php` agar langsung membuka formulir terpadu `/dhba.php`.
 
 ### Pembaruan v2.5.2 (30 November 2026)
 1. **Perbaikan Pratinjau Kertas A4 di Panel Admin DHBA (`/admin/dhba.php`):**

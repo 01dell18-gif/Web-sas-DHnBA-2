@@ -173,15 +173,16 @@ Sistem panel admin disusun menjadi 4 kelompok menu terpadu:
 * **Rekap Kehadiran Harian (`/admin/rekap-harian.php`):** Monitoring harian per tingkat dengan 7 kartu status warna, filter presisi, cetak A4, dan ekspor Excel.
 * **Rekap Kehadiran Siswa (`/admin/rekap-kehadiran.php`):** Rekapitulasi matriks kehadiran kelas dengan judul mapel vertikal (*rotated headers*), persentase kehadiran, ekspor Excel, dan cetak PDF Landscape.
 * **Arsip Daftar Hadir dan Berita Acara (`/admin/arsip-dhba.php`):** Pengarsipan terpadu DHBA, audit rekonsiliasi selisih dokumen, filter status, dan unduh massal berkas ZIP per tingkat/tanggal.
+* **Template Ujian & Redaksi Berita Acara (`/admin/template-ujian.php`):** Editor WYSIWYG redaksi berita acara, variabel dinamis, dan konfigurasi template nama ujian.
 
 ### 🛡️ GRUP 3: PAKTA INTEGRITAS
 * **Formulir Pakta Integritas (`/admin/pakta-integritas.php`):** Input data dan tanda tangan panitia pelaksana.
 * **Arsip Pakta Integritas (`/admin/arsip-pakta.php`):** Tabel rekaman dokumen pakta integritas dan fitur cetak/unduh PDF.
+* **Template Pakta Integritas (`/admin/template-pakta.php`):** Editor redaksi dan butir pakta integritas resmi.
 
 ### ⚙️ GRUP 4: PENGATURAN
-* **Template Ujian (`/admin/template-ujian.php`):** Editor WYSIWYG redaksi berita acara dan konfigurasi nama ujian.
 * **Pengaturan Sekolah (`/admin/pengaturan.php`):** Pengaturan nama sekolah, alamat, kop surat naskah, unggah logo, dan tautan Google Drive.
-* **Manajemen Pengguna (`/admin/users.php`):** Tambah, ubah peran, dan intip password akun admin/operator.
+* **Manajemen Pengguna (`/admin/users.php`):** Tambah, ubah peran, dan kelola password akun admin/operator.
 * **Profil Akun (`/admin/profil.php`):** Unggah avatar profil, ganti nama, dan perbarui password akun pribadi.
 
 ---
