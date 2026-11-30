@@ -179,11 +179,6 @@ $userAvatarUrl = get_user_avatar($currentUser);
             <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
         </a>
 
-        <!-- DHBA Standalone Input -->
-        <a href="/admin/dhba.php" class="admin-menu-item <?= $currentScript === 'dhba.php' ? 'active' : '' ?>" style="margin-bottom: 0.5rem;">
-            <i class="bi bi-file-earmark-diff"></i> <span>Daftar Hadir & Berita Acara</span>
-        </a>
-
         <!-- GRUP 1: DATA MASTER (Disatukan dengan Kelola Siswa & Impor Excel) -->
         <?php 
         $isMasterActive = in_array($currentScript, ['kelas.php', 'siswa.php', 'guru.php', 'mapel.php', 'import-siswa.php', 'import-excel.php']); 
@@ -223,7 +218,7 @@ $userAvatarUrl = get_user_avatar($currentUser);
 
         <!-- GRUP 2: REKAP DAN LAPORAN -->
         <?php 
-        $isRekapActive = in_array($currentScript, ['rekap-kehadiran.php', 'rekap-harian.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
+        $isRekapActive = in_array($currentScript, ['dhba.php', 'rekap-kehadiran.php', 'rekap-harian.php', 'arsip-dhba.php', 'absensi.php', 'berita-acara.php', 'rekonsiliasi.php']); 
         ?>
         <div class="sidebar-nav-group <?= $isRekapActive ? 'is-open' : '' ?>">
             <button type="button" class="sidebar-group-header <?= $isRekapActive ? 'has-active' : '' ?>" onclick="toggleSidebarGroup(this, event)">
@@ -235,6 +230,10 @@ $userAvatarUrl = get_user_avatar($currentUser);
             </button>
             <div class="sidebar-group-sub">
                 <div class="sidebar-tree-line"></div>
+                <a href="/admin/dhba.php" class="sidebar-sub-item <?= $currentScript === 'dhba.php' ? 'active' : '' ?>">
+                    <span class="sidebar-sub-bullet"></span>
+                    <span class="sidebar-sub-text">Daftar Hadir & Berita Acara</span>
+                </a>
                 <a href="/admin/rekap-kehadiran.php" class="sidebar-sub-item <?= $currentScript === 'rekap-kehadiran.php' ? 'active' : '' ?>">
                     <span class="sidebar-sub-bullet"></span>
                     <span class="sidebar-sub-text">Rekap Kehadiran</span>

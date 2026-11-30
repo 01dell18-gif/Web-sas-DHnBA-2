@@ -106,6 +106,21 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.1 (30 November 2026)
+1. **Penataan Menu Navigasi DHBA:**
+   * Menu **Daftar Hadir & Berita Acara** dipindahkan ke dalam kelompok dropdown **GRUP 2: REKAP DAN LAPORAN** pada panel admin (`admin/layout_header.php`).
+2. **Penyempurnaan Pratinjau Kertas A4 DHBA:**
+   * Memperbaiki parsing HTML pada Berita Acara sehingga tag template (`<p>`, `<strong>`, `<ol>`, `<li>`, dsb) di-render sebagai elemen format naskah resmi, bukan teks mentah yang ter-escape.
+   * Memperbaiki kop surat pada Halaman 2 Berita Acara (Lampiran Foto) agar selalu menggunakan kop surat resmi terpusat dari fungsi `render_kop_surat_html()`.
+   * Menyelaraskan tata letak Pratinjau A4 dengan modul Pakta Integritas, dilengkapi switcher 2 pilihan (*Daftar Hadir* dan *Berita Acara*), tombol *Pas Lebar*, dan tombol *Layar Penuh*.
+3. **Penyederhanaan Tombol Aksi & Modal Popup Unduh DHBA:**
+   * Tombol aksi formulir diringkas menjadi dua tombol: **"Simpan DHBA"** dan **"Reset"**.
+   * Setelah formulir disimpan, muncul modal popup modern (`#modalSuccessDHBA`) yang menyediakan 3 pilihan unduhan instan:
+     - 📥 **Download Paket DHBA (.ZIP)**
+     - 📄 **Download Berita Acara (PDF)**
+     - 📋 **Download Daftar Hadir (PDF)**
+   * Dilengkapi tombol navigasi cepat ke Arsip DHBA, Buat Dokumen Baru, dan Tutup.
+
 ### Pembaruan v2.5.0 (30 November 2026)
 1. **Menu Rekap Kehadiran Harian per Tingkat (`/admin/rekap-harian.php`):**
    * Diletakkan di panel admin pada grup **Rekap dan Laporan**.

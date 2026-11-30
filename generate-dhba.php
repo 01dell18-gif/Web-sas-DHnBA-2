@@ -15,6 +15,105 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 use Dompdf\Dompdf;
 use Dompdf\Options;
 
+// -------------------------------------------------------------
+// A. Tangani Permintaan GET (Download Arsip / Single PDF)
+// -------------------------------------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $action = $_GET['action'] ?? '';
+
+    // 1. Unduh Single PDF Daftar Hadir
+    if ($action === 'get_dh') {
+        $id = (int)($_GET['id'] ?? 0);
+        $dh = dbFetch("SELECT * FROM absensi WHERE id = :id", ['id' => $id]);
+        if (!$dh || empty($dh['pdf_path'])) {
+            die('Dokumen Daftar Hadir tidak ditemukan.');
+        }
+        $fullPath = __DIR__ . '/' . $dh['pdf_path'];
+        if (!file_exists($fullPath)) {
+            die('Berkas PDF Daftar Hadir tidak ditemukan di server.');
+        }
+        $filename = basename($fullPath);
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . filesize($fullPath));
+        readfile($fullPath);
+        exit;
+    }
+
+    // 2. Unduh Single PDF Berita Acara
+    if ($action === 'get_ba') {
+        $id = (int)($_GET['id'] ?? 0);
+        $ba = dbFetch("SELECT * FROM berita_acara WHERE id = :id", ['id' => $id]);
+        if (!$ba || empty($ba['pdf_path'])) {
+            die('Dokumen Berita Acara tidak ditemukan.');
+        }
+        $fullPath = __DIR__ . '/' . $ba['pdf_path'];
+        if (!file_exists($fullPath)) {
+            die('Berkas PDF Berita Acara tidak ditemukan di server.');
+        }
+        $filename = basename($fullPath);
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . filesize($fullPath));
+        readfile($fullPath);
+        exit;
+    }
+
+    // 3. Unduh Paket ZIP DHBA Berdasarkan Kunci Dokumen (dhba_key)
+    if ($action === 'get_zip') {
+        $key = trim($_GET['key'] ?? '');
+        if (empty($key)) {
+            die('Kunci dokumen (DHBA Key) tidak valid.');
+        }
+        $dh = dbFetch("SELECT * FROM absensi WHERE dhba_key = :k ORDER BY id DESC LIMIT 1", ['k' => $key]);
+        $ba = dbFetch("SELECT * FROM berita_acara WHERE dhba_key = :k ORDER BY id DESC LIMIT 1", ['k' => $key]);
+
+        $filesToPack = [];
+        if ($dh && !empty($dh['pdf_path']) && file_exists(__DIR__ . '/' . $dh['pdf_path'])) {
+            $filesToPack[basename($dh['pdf_path'])] = __DIR__ . '/' . $dh['pdf_path'];
+        }
+        if ($ba && !empty($ba['pdf_path']) && file_exists(__DIR__ . '/' . $ba['pdf_path'])) {
+            $filesToPack[basename($ba['pdf_path'])] = __DIR__ . '/' . $ba['pdf_path'];
+        }
+
+        // Sertakan foto dokumentasi asli jika ada
+        if ($ba && !empty($ba['foto_dokumentasi'])) {
+            $photos = json_decode($ba['foto_dokumentasi'], true);
+            if (is_array($photos)) {
+                foreach ($photos as $idx => $pRel) {
+                    $pFull = __DIR__ . '/' . $pRel;
+                    if (file_exists($pFull)) {
+                        $filesToPack["Foto_Dokumentasi_" . ($idx + 1) . "." . pathinfo($pFull, PATHINFO_EXTENSION)] = $pFull;
+                    }
+                }
+            }
+        }
+
+        if (empty($filesToPack)) {
+            die('Tidak ada berkas PDF tersimpan untuk paket DHBA ini.');
+        }
+
+        $cleanKelas = preg_replace('/[^a-zA-Z0-9_\-]/', ' ', $dh['nama_kelas'] ?? ($ba['nama_kelas'] ?? 'Kelas'));
+        $cleanMapel = preg_replace('/[^a-zA-Z0-9_\-]/', ' ', $dh['mata_pelajaran'] ?? ($ba['mata_pelajaran'] ?? 'Mapel'));
+        $zipFilename = "Paket_DHBA-" . trim(preg_replace('/\s+/', ' ', $cleanKelas)) . "-" . trim(preg_replace('/\s+/', ' ', $cleanMapel)) . "-" . ($dh['tanggal_ujian'] ?? date('Y-m-d')) . ".zip";
+
+        $tmpZip = tempnam(sys_get_temp_dir(), 'dhba_zip');
+        if (create_zip_archive($tmpZip, $filesToPack)) {
+            header('Content-Type: application/zip');
+            header('Content-Disposition: attachment; filename="' . $zipFilename . '"');
+            header('Content-Length: ' . filesize($tmpZip));
+            readfile($tmpZip);
+            @unlink($tmpZip);
+            exit;
+        } else {
+            die('Gagal mengemas berkas ke dalam ZIP.');
+        }
+    }
+
+    http_response_code(400);
+    die('Aksi GET tidak dikenali.');
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     die('Method Not Allowed');
@@ -268,14 +367,9 @@ ob_start();
 </head>
 <body>
 
-<?php if ($kopBase64): ?>
-    <img class="kop-img" src="<?= $kopBase64 ?>" alt="Kop Surat">
-<?php else: ?>
-    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
-        <h2 style="margin: 0; font-size: 13pt;"><?= htmlspecialchars($namaSekolah) ?></h2>
-        <div style="font-size: 9pt;">PANITIA SUMATIF AKHIR SEMESTER (SAS) GANJIL</div>
-    </div>
-<?php endif; ?>
+<div style="margin-bottom: 8px;">
+    <?= render_kop_surat_html(true) ?>
+</div>
 
 <div class="doc-title">
     DAFTAR HADIR PESERTA UJIAN<br>
@@ -620,14 +714,9 @@ ob_start();
 <body>
 
 <!-- HALAMAN 1: BERITA ACARA RESMI -->
-<?php if ($kopBase64): ?>
-    <img class="kop-img" src="<?= $kopBase64 ?>" alt="Kop Surat">
-<?php else: ?>
-    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
-        <h2 style="margin: 0; font-size: 13pt;"><?= htmlspecialchars($namaSekolah) ?></h2>
-        <div style="font-size: 9pt;">PANITIA SUMATIF AKHIR SEMESTER (SAS) GANJIL</div>
-    </div>
-<?php endif; ?>
+<div style="margin-bottom: 8px;">
+    <?= render_kop_surat_html(true) ?>
+</div>
 
 <div class="doc-title">
     <?= $parsedJudul ?>
@@ -667,9 +756,9 @@ ob_start();
 <!-- HALAMAN 2: LAMPIRAN FOTO DOKUMENTASI KEGIATAN -->
 <div class="page-break"></div>
 
-<?php if ($kopBase64): ?>
-    <img class="kop-img" src="<?= $kopBase64 ?>" alt="Kop Surat">
-<?php endif; ?>
+<div style="margin-bottom: 8px;">
+    <?= render_kop_surat_html(true) ?>
+</div>
 
 <div class="doc-title" style="margin-bottom: 10px;">
     LAMPIRAN BUKTI PELAKSANAAN UJIAN<br>
@@ -822,6 +911,25 @@ log_activity('CREATE_DHBA', "Membuat Formulir Terpadu DHBA {$namaKelas} ({$mataP
 // 8. OUTPUT KE PENGGUNA SESUAI ACTION
 // =========================================================
 while (ob_get_level()) { ob_end_clean(); }
+
+// 8-AJAX. Simpan DHBA via AJAX dan kembalikan JSON untuk Popup Modal Unduh
+if ($action === 'save_ajax' || $action === 'ajax' || $action === 'simpan') {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'status' => 'success',
+        'message' => 'Dokumen Daftar Hadir dan Berita Acara berhasil disimpan!',
+        'dhba_key' => $dhbaKey,
+        'id_dh' => $newIdDH,
+        'id_ba' => $newIdBA,
+        'nama_kelas' => $namaKelas,
+        'mata_pelajaran' => $mataPelajaran,
+        'tanggal_ujian' => $tanggalUjian,
+        'url_zip' => '/generate-dhba.php?action=get_zip&key=' . urlencode($dhbaKey),
+        'url_ba' => '/generate-dhba.php?action=get_ba&id=' . $newIdBA,
+        'url_dh' => '/generate-dhba.php?action=get_dh&id=' . $newIdDH
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 // 8a. Unduh Single PDF Daftar Hadir
 if ($action === 'download_dh') {

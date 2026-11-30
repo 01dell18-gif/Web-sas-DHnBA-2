@@ -405,17 +405,11 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
             </div>
 
             <!-- TOMBOL AKSI UTAMA DHBA -->
-            <div class="form-actions" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <button type="submit" name="action" value="zip" class="btn btn-primary" style="flex: 2; padding: 0.75rem 1rem; font-size: 0.95rem; font-weight: 700;">
-                    <i class="bi bi-file-earmark-zip"></i> Unduh Paket DHBA (.ZIP)
+            <div class="form-actions" style="display: flex; gap: 0.75rem; align-items: center; margin-top: 1.15rem;">
+                <button type="submit" id="btnSimpanDHBA" class="btn btn-primary" style="flex: 2; padding: 0.85rem 1.25rem; font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);">
+                    <i class="bi bi-floppy-fill"></i> Simpan DHBA
                 </button>
-                <button type="submit" name="action" value="download_ba" class="btn btn-secondary" style="padding: 0.75rem;" title="Unduh Lembar Berita Acara Saja">
-                    <i class="bi bi-file-earmark-text"></i> PDF Berita Acara
-                </button>
-                <button type="submit" name="action" value="download_dh" class="btn btn-secondary" style="padding: 0.75rem;" title="Unduh Lembar Daftar Hadir Saja">
-                    <i class="bi bi-clipboard-check"></i> PDF Daftar Hadir
-                </button>
-                <button type="button" class="btn btn-secondary" onclick="confirmResetDHBAForm()" style="padding: 0.75rem;" title="Reset Formulir">
+                <button type="button" class="btn btn-secondary" onclick="confirmResetDHBAForm()" style="padding: 0.85rem 1.25rem; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.4rem;" title="Reset Formulir">
                     <i class="bi bi-arrow-counterclockwise"></i> Reset
                 </button>
             </div>
@@ -439,6 +433,9 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
             <div style="display: flex; align-items: center; gap: 0.35rem;">
                 <button type="button" id="btnZoomToggle" class="btn btn-sm" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;" onclick="togglePreviewFit()" title="Sesuaikan lebar halaman dengan layar">
                     <i class="bi bi-aspect-ratio"></i> Pas Lebar
+                </button>
+                <button type="button" class="btn btn-sm" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;" onclick="toggleFullscreen()" title="Layar Penuh">
+                    <i class="bi bi-fullscreen"></i>
                 </button>
             </div>
         </div>
@@ -602,8 +599,8 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
 
                 <!-- HALAMAN 2 BERITA ACARA: LAMPIRAN FOTO DOKUMENTASI -->
                 <div class="a4-page" id="a4PageBA2">
-                    <div class="kop-surat" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px; text-align: center;">
-                        <img src="/<?= htmlspecialchars($kopPath) ?>" alt="Kop Surat Resmi" style="width: 100%; max-height: 95px; object-fit: contain; display: block; margin: 0 auto;">
+                    <div id="pvBAKopSurat_Page2" style="margin-bottom: 8px;">
+                        <?= render_kop_surat_html(false) ?>
                     </div>
 
                     <div class="doc-title" style="text-align: center; font-size: 11pt; font-weight: bold; margin: 6px 0 10px 0;">
@@ -659,10 +656,150 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
     </div>
 </div>
 
+<!-- MODAL POPUP SUKSES SIMPAN & UNDUH HASIL DHBA -->
+<div class="arsip-modal-backdrop" id="modalSuccessDHBA" style="display: none;" onclick="if(event.target === this) closeDHBAModal()">
+    <div class="arsip-modal-box" style="max-width: 540px;" role="dialog" aria-modal="true" aria-labelledby="modalDHSuccessTitle">
+        <div class="arsip-modal-header" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 1.1rem 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div style="width: 42px; height: 42px; border-radius: 50%; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; flex-shrink: 0; border: 1.5px solid #a7f3d0;">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <div>
+                    <h3 id="modalDHSuccessTitle" class="arsip-modal-title" style="font-size: 1.12rem; color: #0f172a; margin: 0 0 2px 0;">
+                        Dokumen DHBA Berhasil Disimpan!
+                    </h3>
+                    <div class="arsip-modal-sub" id="modalDHSubTitle" style="color: #64748b; font-size: 0.8rem;">
+                        Data presensi & berita acara telah tercatat resmi di sistem database.
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="version-modal-close" onclick="closeDHBAModal()" aria-label="Tutup Dialog">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="arsip-modal-body" style="padding: 1.25rem;">
+            <!-- Ringkasan Sesi -->
+            <div style="background: #f1f5f9; border-left: 4px solid #4f46e5; border-radius: 6px; padding: 0.65rem 0.85rem; margin-bottom: 1.15rem; font-size: 0.82rem; color: #334155;">
+                <div style="display: grid; grid-template-columns: auto 1fr; gap: 2px 8px;">
+                    <span style="color: #64748b;">Kelas:</span>
+                    <strong id="modalDHKelas">-</strong>
+                    <span style="color: #64748b;">Mata Pelajaran:</span>
+                    <strong id="modalDHMapel">-</strong>
+                    <span style="color: #64748b;">Tanggal Ujian:</span>
+                    <span id="modalDHTanggal">-</span>
+                </div>
+            </div>
+
+            <div style="font-size: 0.82rem; font-weight: 700; color: #1e293b; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i class="bi bi-cloud-arrow-down" style="color: #4f46e5; font-size: 1rem;"></i> Silakan Pilih Dokumen yang Ingin Diunduh:
+            </div>
+
+            <!-- 3 Tombol Download Sesuai Permintaan User -->
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                <!-- 1. Download Paket DHBA (.ZIP) -->
+                <a href="#" id="modalBtnDownloadZip" class="btn btn-primary" target="_blank" style="padding: 0.85rem 1rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 36px; height: 36px; border-radius: 6px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="bi bi-file-earmark-zip-fill"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-weight: 800; font-size: 0.95rem; line-height: 1.2;">Download Paket DHBA (.ZIP)</div>
+                            <div style="font-size: 0.74rem; opacity: 0.9; font-weight: normal;">Daftar Hadir PDF + Berita Acara PDF + Foto Lampiran</div>
+                        </div>
+                    </div>
+                    <i class="bi bi-download" style="font-size: 1.15rem;"></i>
+                </a>
+
+                <!-- 2. Download Berita Acara (PDF) -->
+                <a href="#" id="modalBtnDownloadBA" class="btn" target="_blank" style="background: #0284c7; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; border: none;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 36px; height: 36px; border-radius: 6px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="bi bi-file-earmark-text-fill"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-weight: 700; font-size: 0.92rem; line-height: 1.2;">Download Berita Acara (PDF)</div>
+                            <div style="font-size: 0.74rem; opacity: 0.9; font-weight: normal;">Format 2 Halaman A4 Resmi & Lampiran Dokumentasi</div>
+                        </div>
+                    </div>
+                    <i class="bi bi-download" style="font-size: 1.15rem;"></i>
+                </a>
+
+                <!-- 3. Download Daftar Hadir (PDF) -->
+                <a href="#" id="modalBtnDownloadDH" class="btn" target="_blank" style="background: #059669; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; border: none;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 36px; height: 36px; border-radius: 6px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="bi bi-clipboard-check-fill"></i>
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-weight: 700; font-size: 0.92rem; line-height: 1.2;">Download Daftar Hadir (PDF)</div>
+                            <div style="font-size: 0.74rem; opacity: 0.9; font-weight: normal;">Lembar Presensi Peserta Ujian Resmi Format A4</div>
+                        </div>
+                    </div>
+                    <i class="bi bi-download" style="font-size: 1.15rem;"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="arsip-modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: #f8fafc; padding: 0.75rem 1.25rem;">
+            <a href="<?= isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] ? '/admin/arsip-dhba.php' : '/arsip.php' ?>" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">
+                <i class="bi bi-archive"></i> Buka Arsip DHBA
+            </a>
+            <div style="display: flex; gap: 0.45rem;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="resetAndCloseDHBAModal()" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">
+                    <i class="bi bi-plus-circle"></i> Buat Baru
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeDHBAModal()" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 window.EXAM_TEMPLATES = <?= json_encode($templates, JSON_UNESCAPED_UNICODE) ?>;
 window.SCHOOL_NAME = <?= json_encode($namaSekolah, JSON_UNESCAPED_UNICODE) ?>;
 window.GURU_DATA = <?= json_encode(array_column($gurus, 'nip', 'nama'), JSON_UNESCAPED_UNICODE) ?>;
+
+function openDHBAModal() {
+    const modal = document.getElementById('modalSuccessDHBA');
+    if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeDHBAModal() {
+    const modal = document.getElementById('modalSuccessDHBA');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+}
+
+function resetAndCloseDHBAModal() {
+    closeDHBAModal();
+    const form = document.getElementById('formDHBA');
+    if (form) form.reset();
+    window.location.reload();
+}
+
+function showModalDownloadDHBA(data) {
+    document.getElementById('modalDHKelas').textContent = data.nama_kelas || '-';
+    document.getElementById('modalDHMapel').textContent = data.mata_pelajaran || '-';
+    document.getElementById('modalDHTanggal').textContent = data.tanggal_ujian || '-';
+
+    const btnZip = document.getElementById('modalBtnDownloadZip');
+    const btnBA = document.getElementById('modalBtnDownloadBA');
+    const btnDH = document.getElementById('modalBtnDownloadDH');
+
+    if (btnZip && data.url_zip) btnZip.href = data.url_zip;
+    if (btnBA && data.url_ba) btnBA.href = data.url_ba;
+    if (btnDH && data.url_dh) btnDH.href = data.url_dh;
+
+    openDHBAModal();
+}
 
 function handleGuruSearch(num, el) {
     const val = el.value.trim();
@@ -673,6 +810,17 @@ function handleGuruSearch(num, el) {
             nipInput.value = (nipVal && nipVal !== '-') ? nipVal : '';
             nipInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
+    }
+}
+
+function toggleFullscreen() {
+    const sim = document.getElementById('a4Wrapper');
+    if (!sim) return;
+    if (!document.fullscreenElement) {
+        if (sim.requestFullscreen) sim.requestFullscreen();
+        else if (sim.webkitRequestFullscreen) sim.webkitRequestFullscreen();
+    } else {
+        if (document.exitFullscreen) document.exitFullscreen();
     }
 }
 

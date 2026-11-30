@@ -499,27 +499,49 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Helper interpolasi template teks editorial
-    function renderEditorialHtml(text, vars, boldValues = true) {
+    function renderEditorialHtml(text, vars, isRawHtml = false) {
         if (!text) return '';
-        let escaped = String(text)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+        let result = String(text);
 
-        for (const [key, val] of Object.entries(vars)) {
-            const cleanVal = String(val ?? '')
+        if (!isRawHtml) {
+            // Plain text (seperti judul berita acara): escape HTML lalu interpolasi
+            result = result
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
-            const replacement = boldValues ? '<strong>' + cleanVal + '</strong>' : cleanVal;
-            escaped = escaped.split('[' + key + ']').join(replacement);
-        }
 
-        return escaped.replace(/\r\n|\r|\n/g, '<br>');
+            for (const [key, val] of Object.entries(vars)) {
+                const cleanVal = String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                const regex = new RegExp('\\[' + key + '\\]', 'gi');
+                result = result.replace(regex, cleanVal);
+            }
+
+            return result.replace(/\r\n|\r|\n/g, '<br>');
+        } else {
+            // Rich HTML template (seperti redaksi_isi dari database):
+            // Pertahankan tag HTML format (<p>, <strong>, <ol>, <li>, dll) dan substitusi placeholder [var]
+            for (const [key, val] of Object.entries(vars)) {
+                const cleanVal = String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+
+                const formattedVal = (key === 'catatan_pelaksanaan' || key === 'catatan')
+                    ? cleanVal.replace(/\r\n|\r|\n/g, '<br>')
+                    : cleanVal;
+
+                const regex = new RegExp('\\[' + key + '\\]', 'gi');
+                result = result.replace(regex, formattedVal);
+            }
+
+            return result;
+        }
     }
 
     function updateLivePreview() {
@@ -840,6 +862,96 @@ document.addEventListener('DOMContentLoaded', function() {
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // 8. Penanganan Simpan DHBA & Tampilan Modal Popup Unduh
+    // =========================================================
+    const formDHBA = document.getElementById('formDHBA');
+    const btnSimpanDHBA = document.getElementById('btnSimpanDHBA');
+
+    if (formDHBA) {
+        formDHBA.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validasi Input Wajib
+            const classSelect = document.getElementById('class_id');
+            if (!classSelect || !classSelect.value) {
+                alert('Silakan pilih Kelas Ujian terlebih dahulu!');
+                classSelect?.focus();
+                return;
+            }
+
+            const mapelInput = document.getElementById('mata_pelajaran');
+            if (!mapelInput || !mapelInput.value.trim()) {
+                alert('Silakan isi Mata Pelajaran!');
+                mapelInput?.focus();
+                return;
+            }
+
+            const p1Input = document.getElementById('nama_pengawas_1');
+            if (!p1Input || !p1Input.value.trim()) {
+                alert('Silakan isi Nama Pengawas I!');
+                p1Input?.focus();
+                return;
+            }
+
+            // Simpan Tanda Tangan Digital ke Hidden Input jika mode digital
+            const isDigital = document.querySelector('input[name="signature_mode"]:checked')?.value === 'digital';
+            if (isDigital) {
+                if (pad1 && !pad1.isEmpty()) {
+                    if (hiddenTtd1) hiddenTtd1.value = pad1.toDataURL();
+                }
+                if (pad2 && !pad2.isEmpty()) {
+                    if (hiddenTtd2) hiddenTtd2.value = pad2.toDataURL();
+                }
+            }
+
+            // Tampilkan status loading pada tombol Simpan
+            const originalBtnHtml = btnSimpanDHBA ? btnSimpanDHBA.innerHTML : 'Simpan DHBA';
+            if (btnSimpanDHBA) {
+                btnSimpanDHBA.disabled = true;
+                btnSimpanDHBA.innerHTML = '<i class="bi bi-arrow-repeat spin"></i> Menyimpan Dokumen DHBA...';
+            }
+
+            const formData = new FormData(formDHBA);
+            formData.append('action', 'save_ajax');
+
+            fetch('/generate-dhba.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Terjadi kesalahan pada server (Status ' + res.status + ')');
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (btnSimpanDHBA) {
+                    btnSimpanDHBA.disabled = false;
+                    btnSimpanDHBA.innerHTML = originalBtnHtml;
+                }
+
+                if (data.status === 'success') {
+                    if (typeof showModalDownloadDHBA === 'function') {
+                        showModalDownloadDHBA(data);
+                    } else {
+                        alert('Dokumen DHBA berhasil disimpan!');
+                    }
+                } else {
+                    alert(data.message || 'Gagal menyimpan dokumen DHBA.');
+                }
+            })
+            .catch(err => {
+                if (btnSimpanDHBA) {
+                    btnSimpanDHBA.disabled = false;
+                    btnSimpanDHBA.innerHTML = originalBtnHtml;
+                }
+                console.error(err);
+                alert('Gagal menyimpan dokumen: ' + err.message);
+            });
+        });
     }
 
     // Eksekusi awal saat DOM siap
