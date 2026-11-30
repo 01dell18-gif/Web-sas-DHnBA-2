@@ -506,7 +506,7 @@ $filteredSessions = array_filter($sessions, function($s) use ($filterStatus, $fi
 });
 
 // Ambil daftar kelas untuk dropdown filter
-$classes = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY tingkat DESC, nama_kelas ASC");
+$classes = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY CASE tingkat WHEN 'X' THEN 1 WHEN 'XI' THEN 2 WHEN 'XII' THEN 3 ELSE 4 END, nama_kelas ASC");
 
 require_once __DIR__ . '/layout_header.php';
 ?>

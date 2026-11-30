@@ -3266,6 +3266,55 @@ body.sidebar-collapsed .admin-main {
     }
 }
 
+/* Custom Searchable Combobox & 24h Time Inputs */
+.time-24h {
+    min-width: 100px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.5px;
+}
+
+.kelas-combobox {
+    position: relative;
+    width: 100%;
+}
+
+.combobox-menu {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    z-index: 1050;
+}
+
+.combobox-group-title {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #4f46e5;
+    background: #f8fafc;
+    border-radius: 4px;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+.combobox-item-class {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    color: #1e293b;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.15s ease;
+}
+
+.combobox-item-class:hover {
+    background-color: #eef2ff !important;
+}
+
 
 
 

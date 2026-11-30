@@ -106,6 +106,24 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.5 (30 November 2026)
+1. **Penyelarasan Input Format Waktu 24 Jam pada DHBA (`includes/dhba-form-component.php`):**
+   * Mengubah input `jam_mulai` dan `jam_selesai` menjadi tipe native HTML5 `<input type="time">` dengan atribut `step="60"` dan tampilan terpusat (`.time-24h`).
+   * Format input menjamin format waktu resmi 24 jam (`00:00` - `23:59`) dan memunculkan kontrol pemilih waktu jam & menit native yang nyaman pada browser desktop maupun mobile/HP.
+   * Nilai waktu tersinkronisasi otomatis dengan mesin pratinjau live dokumen A4 dan penyimpanan database.
+
+2. **Searchable Combobox pada Pemilihan Kelas Ujian (Bisa Diketik & Dropdown):**
+   * Menggantikan `<select>` statis dengan komponen Combobox Terpadu (`#kelasCombobox`):
+     - Memungkinkan pengawas/operator mengetik nama kelas secara bebas (misal: "XII TKJ", "DKV", "12") untuk memfilter kelas secara instan (*type-to-filter*).
+     - Dilengkapi tombol chevron dropdown yang dapat diklik untuk menampilkan seluruh kelas yang dikelompokkan berdasarkan tingkat (Tingkat X, XI, XII) lengkap dengan program keahliannya.
+     - Terhubung mulus ke hidden select `#class_id` dan `#nama_kelas` sehingga proses pemanggilan siswa (`/api/get-students.php`), validasi form, dan pratinjau A4 tetap berjalan presisi 100%.
+
+3. **Sinkronisasi Data Kelas di Seluruh Menu Aplikasi (15 Kelas Aktif):**
+   * Memperbaiki basis data `database/sas.sqlite` dan `database/database_mysql.sql` dengan mengaktifkan seluruh 15 kelas (`UPDATE kelas SET aktif = 1`). Sebelumnya kelas 5-15 (seluruh kelas XII) bernilai `aktif = 0` sehingga tidak muncul pada formulir presensi.
+   * Menyelaraskan seluruh kueri pemanggilan kelas di `dhba.php`, `admin/dhba.php`, `includes/dhba-form-component.php`, `admin/arsip-dhba.php`, `admin/rekap-kehadiran.php`, `admin/siswa.php`, `admin/export-rekap-pdf.php`, dan `arsip.php` dengan pengurutan terstruktur:
+     `ORDER BY CASE tingkat WHEN 'X' THEN 1 WHEN 'XI' THEN 2 WHEN 'XII' THEN 3 ELSE 4 END, nama_kelas ASC`.
+   * Dashboard Admin kini menampilkan metrik kelas dan siswa aktif 100% sinkron: `15 / 15 Kelas Aktif / Total` dan `262 / 262 Siswa Aktif / Total`.
+
 ### Pembaruan v2.5.4 (30 November 2026)
 1. **Perbaikan Tombol Hapus Cache Web & Normalisasi URL Bersih (`admin/layout_header.php`):**
    * Menghilangkan penambahan parameter querystring `?_t=` dan `&_t=` pada URL browser saat tombol Hapus Cache (`#btnHapusCacheWeb`) ditekan.

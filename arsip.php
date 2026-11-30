@@ -111,7 +111,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
 // Ambil seluruh data absensi dan berita acara dari Database
 $allDH = dbFetchAll("SELECT * FROM absensi ORDER BY tanggal_ujian DESC, id DESC");
 $allBA = dbFetchAll("SELECT * FROM berita_acara ORDER BY tanggal_ujian DESC, id DESC");
-$allKelas = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY tingkat ASC, nama_kelas ASC");
+$allKelas = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY CASE tingkat WHEN 'X' THEN 1 WHEN 'XI' THEN 2 WHEN 'XII' THEN 3 ELSE 4 END, nama_kelas ASC");
 
 // Kelompokkan sesi berdasarkan tanggal_ujian || class_id || LOWER(TRIM(mata_pelajaran))
 $sessions = [];

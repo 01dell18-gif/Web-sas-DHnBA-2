@@ -16,7 +16,7 @@ $selectedTahun = trim($_GET['tahun_ajaran'] ?? '2026/2027');
 $selectedSemester = trim($_GET['semester'] ?? 'Ganjil');
 
 if ($selectedClassId <= 0) {
-    $firstClass = dbFetch("SELECT id FROM kelas WHERE aktif = 1 ORDER BY tingkat DESC, nama_kelas ASC LIMIT 1");
+    $firstClass = dbFetch("SELECT id FROM kelas WHERE aktif = 1 ORDER BY CASE tingkat WHEN 'X' THEN 1 WHEN 'XI' THEN 2 WHEN 'XII' THEN 3 ELSE 4 END, nama_kelas ASC LIMIT 1");
     if ($firstClass) {
         $selectedClassId = (int)$firstClass['id'];
     }

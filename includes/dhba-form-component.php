@@ -6,7 +6,7 @@ if (!isset($templates)) {
     $templates = dbFetchAll("SELECT * FROM template_ujian WHERE aktif = 1 ORDER BY id DESC");
 }
 if (!isset($classes)) {
-    $classes = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY tingkat DESC, nama_kelas ASC");
+    $classes = dbFetchAll("SELECT * FROM kelas WHERE aktif = 1 ORDER BY CASE tingkat WHEN 'X' THEN 1 WHEN 'XI' THEN 2 WHEN 'XII' THEN 3 ELSE 4 END, nama_kelas ASC");
 }
 if (!isset($gurus)) {
     $gurus = dbFetchAll("SELECT * FROM guru WHERE aktif = 1 ORDER BY nama ASC");
@@ -189,13 +189,17 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                             <input type="text" name="ruang" id="ruang" class="form-control" placeholder="Contoh: Lab 1" value="Lab 1" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Waktu Mulai - Selesai (24 Jam) <span class="required">*</span></label>
-                            <div style="display: flex; gap: 6px; align-items: center;">
-                                <input type="text" name="jam_mulai" id="jam_mulai" class="form-control time-24h" 
-                                       value="07:30" placeholder="07:30" maxlength="5" pattern="^([01]?[0-9]|2[0-3]):[0-5][0-9]$" title="Format jam 24 jam HH:mm" required>
+                            <label class="form-label" for="jam_mulai">Waktu Mulai - Selesai (24 Jam) <span class="required">*</span></label>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <div style="flex: 1;">
+                                    <input type="time" name="jam_mulai" id="jam_mulai" class="form-control time-24h" 
+                                           value="07:30" step="60" required style="font-size: 0.92rem; font-weight: 600; text-align: center;">
+                                </div>
                                 <span style="font-weight: bold; color: var(--slate-600);">-</span>
-                                <input type="text" name="jam_selesai" id="jam_selesai" class="form-control time-24h" 
-                                       value="09:30" placeholder="09:30" maxlength="5" pattern="^([01]?[0-9]|2[0-3]):[0-5][0-9]$" title="Format jam 24 jam HH:mm" required>
+                                <div style="flex: 1;">
+                                    <input type="time" name="jam_selesai" id="jam_selesai" class="form-control time-24h" 
+                                           value="09:30" step="60" required style="font-size: 0.92rem; font-weight: 600; text-align: center;">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -211,10 +215,13 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                     </button>
                 </div>
                 <div class="card-body">
-                    <div class="form-group">
-                        <label class="form-label" for="class_id">Pilih Kelas Ujian <span class="required">*</span></label>
+                    <div class="form-group" style="position: relative;">
+                        <label class="form-label" for="input_cari_kelas">
+                            Pilih Kelas Ujian <span class="required">*</span>
+                            <span style="font-weight: normal; font-size: 0.72rem; color: var(--text-muted);">(Ketik nama kelas atau pilih dari dropdown)</span>
+                        </label>
                         <input type="hidden" name="nama_kelas" id="nama_kelas">
-                        <select name="class_id" id="class_id" class="form-select" required>
+                        <select name="class_id" id="class_id" style="position: absolute; opacity: 0; pointer-events: none; height: 0; width: 0; margin: 0; padding: 0;" required>
                             <option value="">-- Pilih Kelas Aktif --</option>
                             <?php foreach ($classes as $c): ?>
                                 <option value="<?= $c['id'] ?>" data-nama="<?= htmlspecialchars($c['nama_kelas']) ?>">
@@ -222,6 +229,54 @@ $kopPath = $kopPath ?? get_setting('kop_image_path', 'assets/img/kop-header.png'
                                 </option>
                             <?php endforeach; ?>
                         </select>
+
+                        <!-- Custom Searchable Combobox -->
+                        <div class="kelas-combobox" id="kelasCombobox" style="position: relative;">
+                            <div style="position: relative; display: flex; align-items: center;">
+                                <input type="text" id="input_cari_kelas" class="form-control" 
+                                       placeholder="-- Ketik untuk cari (misal: XII TKJ, DKV) atau pilih kelas --" 
+                                       autocomplete="off" 
+                                       style="padding-right: 2.5rem; background: #ffffff; cursor: pointer;">
+                                <button type="button" id="btnToggleKelasDropdown" aria-label="Buka pilihan kelas" tabindex="-1"
+                                        style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-chevron-down" id="iconChevronKelas" style="font-size: 0.85rem; transition: transform 0.2s ease;"></i>
+                                </button>
+                            </div>
+
+                            <!-- Dropdown Popup Menu -->
+                            <div id="kelasDropdownMenu" class="combobox-menu" 
+                                 style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 250px; overflow-y: auto; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); z-index: 1050; padding: 4px;">
+                                <?php 
+                                $groupedClasses = [];
+                                foreach ($classes as $c) {
+                                    $groupedClasses[$c['tingkat']][] = $c;
+                                }
+                                foreach ($groupedClasses as $tingkat => $items): 
+                                ?>
+                                    <div class="combobox-group-title" style="padding: 6px 10px; font-size: 0.72rem; font-weight: 700; color: #4f46e5; background: #f8fafc; border-radius: 4px; margin-top: 4px;">
+                                        TINGKAT <?= htmlspecialchars($tingkat) ?>
+                                    </div>
+                                    <?php foreach ($items as $c): ?>
+                                        <div class="combobox-item-class" 
+                                             data-id="<?= $c['id'] ?>" 
+                                             data-nama="<?= htmlspecialchars($c['nama_kelas']) ?>"
+                                             data-tingkat="<?= htmlspecialchars($c['tingkat']) ?>"
+                                             style="padding: 7px 10px; font-size: 0.84rem; color: #1e293b; cursor: pointer; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s ease;">
+                                            <span>
+                                                <i class="bi bi-mortarboard-fill" style="color: #6366f1; margin-right: 6px; font-size: 0.85rem;"></i>
+                                                <strong><?= htmlspecialchars($c['nama_kelas']) ?></strong>
+                                            </span>
+                                            <span style="font-size: 0.72rem; color: #64748b; background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">
+                                                <?= htmlspecialchars($c['program_keahlian'] ?? 'Kejuruan') ?>
+                                            </span>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php endforeach; ?>
+                                <div id="kelasNotFound" style="display: none; padding: 12px; text-align: center; color: var(--text-muted); font-size: 0.82rem;">
+                                    Tidak ada kelas yang cocok dengan kata kunci.
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Indikator Loading -->
@@ -832,6 +887,138 @@ function confirmResetDHBAForm() {
         window.location.reload();
     }, 'Kosongkan Formulir', true);
 }
+
+// Inisialisasi Searchable Combobox untuk Pilih Kelas Ujian
+document.addEventListener('DOMContentLoaded', function() {
+    const inputCari = document.getElementById('input_cari_kelas');
+    const btnToggle = document.getElementById('btnToggleKelasDropdown');
+    const menu = document.getElementById('kelasDropdownMenu');
+    const chevron = document.getElementById('iconChevronKelas');
+    const select = document.getElementById('class_id');
+    const inputNama = document.getElementById('nama_kelas');
+    const notFound = document.getElementById('kelasNotFound');
+    if (!inputCari || !menu || !select) return;
+
+    const items = menu.querySelectorAll('.combobox-item-class');
+    const groups = menu.querySelectorAll('.combobox-group-title');
+
+    function openMenu() {
+        menu.style.display = 'block';
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+    }
+
+    function closeMenu() {
+        menu.style.display = 'none';
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+
+    function toggleMenu() {
+        if (menu.style.display === 'block') {
+            closeMenu();
+        } else {
+            filterItems('');
+            openMenu();
+        }
+    }
+
+    function filterItems(query) {
+        const q = query.toLowerCase().trim();
+        let visibleCount = 0;
+
+        items.forEach(item => {
+            const nama = (item.getAttribute('data-nama') || '').toLowerCase();
+            const tingkat = (item.getAttribute('data-tingkat') || '').toLowerCase();
+            if (!q || nama.includes(q) || tingkat.includes(q)) {
+                item.style.display = 'flex';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        groups.forEach(g => {
+            let next = g.nextElementSibling;
+            let groupHasVisible = false;
+            while (next && next.classList.contains('combobox-item-class')) {
+                if (next.style.display !== 'none') {
+                    groupHasVisible = true;
+                    break;
+                }
+                next = next.nextElementSibling;
+            }
+            g.style.display = groupHasVisible ? 'block' : 'none';
+        });
+
+        if (notFound) {
+            notFound.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    function selectClass(id, nama) {
+        inputCari.value = nama;
+        select.value = id;
+        if (inputNama) inputNama.value = nama;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        closeMenu();
+    }
+
+    inputCari.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openMenu();
+    });
+
+    inputCari.addEventListener('focus', function(e) {
+        openMenu();
+    });
+
+    if (btnToggle) {
+        btnToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            toggleMenu();
+        });
+    }
+
+    inputCari.addEventListener('input', function() {
+        openMenu();
+        filterItems(this.value);
+
+        const typed = this.value.trim().toLowerCase();
+        const exact = Array.from(items).find(i => 
+            (i.getAttribute('data-nama') || '').toLowerCase() === typed
+        );
+        if (exact) {
+            select.value = exact.getAttribute('data-id');
+            if (inputNama) inputNama.value = exact.getAttribute('data-nama');
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (!typed) {
+            select.value = '';
+            if (inputNama) inputNama.value = '';
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+
+    items.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const id = this.getAttribute('data-id');
+            const nama = this.getAttribute('data-nama');
+            selectClass(id, nama);
+        });
+
+        item.addEventListener('mouseenter', function() {
+            this.style.background = '#eef2ff';
+        });
+        item.addEventListener('mouseleave', function() {
+            this.style.background = '';
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('#kelasCombobox')) {
+            closeMenu();
+        }
+    });
+});
 </script>
 <script src="/assets/js/signature-pad.js"></script>
 <script src="/assets/js/dhba.js?v=<?= time() ?>"></script>

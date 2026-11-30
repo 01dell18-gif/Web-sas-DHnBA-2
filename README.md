@@ -195,8 +195,8 @@ database/sas.sqlite
 ```
 Basis data ini telah terisi penuh (*pre-seeded*) dengan:
 * **Identitas Resmi:** SMK NEGERI FYJ Channel.
-* **11 Kelas Siap Pakai:** XII AK, XII BD 1, XII BD 2, XII DKV, XII LPB, XII LPKKK 1, XII LPKKK 2, XII MP 1, XII MP 2, XII TKJ, XII TSM.
-* **258 Siswa Aktif:** Lengkap dengan nomor NIS, NISN, dan rombel.
+* **15 Kelas Terdaftar & Siap Pakai:** Terdiri dari 11 kelas Tingkat XII (XII AK, XII BD 1, XII BD 2, XII DKV, XII LPB, XII LPKKK 1, XII LPKKK 2, XII MP 1, XII MP 2, XII TKJ, XII TSM), 3 kelas Tingkat XI (XI MP 2, XI TSM 1, XI TSM 2), dan 1 kelas Tingkat X (X LPKKK 1).
+* **262 Siswa Aktif:** Lengkap dengan nomor NIS, NISN, dan rombel di seluruh 15 kelas.
 * **Data Pendidik & Mata Pelajaran:** Siap dipilih melalui auto-complete / searchable dropdown pada formulir ujian.
 * **Riwayat Sesi Ujian & Berita Acara:** Tersimpan untuk simulasi langsung pelaporan harian dan rekonsiliasi.
 

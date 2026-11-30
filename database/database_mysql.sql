@@ -81,17 +81,21 @@ CREATE TABLE IF NOT EXISTS `kelas` (
     `updated_at` DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 INSERT INTO `kelas` (`id`, `nama_kelas`, `tingkat`, `program_keahlian`, `aktif`, `created_at`, `updated_at`) VALUES
-(5, 'XII TSM', 'XII', 'Teknik Sepeda Motor', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:07'),
-(6, 'XII TKJ', 'XII', 'Teknik Komputer dan Jaringan', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:03'),
-(7, 'XII DKV', 'XII', 'Desain Komunikasi Visual', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:59'),
-(8, 'XII LPKKK 1', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:00'),
-(9, 'XII LPKKK 2', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:01'),
-(10, 'XII BD 1', 'XII', 'Bisnis Digital', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:58'),
-(11, 'XII BD 2', 'XII', 'Bisnis Digital', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:59'),
-(12, 'XII MP 1', 'XII', 'Manajemen Perkantoran', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:01'),
-(13, 'XII MP 2', 'XII', 'Manajemen Perkantoran', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:02'),
-(14, 'XII LPB', 'XII', 'Akuntansi dan Keuangan Lembaga', 0, '2026-10-25 22:40:19', '2026-10-26 07:34:00'),
-(15, 'XII AK', 'XII', 'Akuntansi dan Keuangan Lembaga', 0, '2026-10-25 22:40:19', '2026-10-26 07:33:58');
+(1, 'X LPKKK 1', 'X', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(2, 'XI MP 2', 'XI', 'Manajemen Perkantoran', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(3, 'XI TSM 1', 'XI', 'Teknik Sepeda Motor', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(4, 'XI TSM 2', 'XI', 'Teknik Sepeda Motor', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(5, 'XII TSM', 'XII', 'Teknik Sepeda Motor', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(6, 'XII TKJ', 'XII', 'Teknik Komputer dan Jaringan', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(7, 'XII DKV', 'XII', 'Desain Komunikasi Visual', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(8, 'XII LPKKK 1', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(9, 'XII LPKKK 2', 'XII', 'Layanan Penunjang Kefarmasian Klinis dan Komunitas', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(10, 'XII BD 1', 'XII', 'Bisnis Digital', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(11, 'XII BD 2', 'XII', 'Bisnis Digital', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(12, 'XII MP 1', 'XII', 'Manajemen Perkantoran', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(13, 'XII MP 2', 'XII', 'Manajemen Perkantoran', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(14, 'XII LPB', 'XII', 'Akuntansi dan Keuangan Lembaga', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00'),
+(15, 'XII AK', 'XII', 'Akuntansi dan Keuangan Lembaga', 1, '2026-10-25 22:40:19', '2026-11-30 08:00:00');
 
 
 DROP TABLE IF EXISTS `siswa`;
