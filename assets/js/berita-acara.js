@@ -76,6 +76,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (panelPreview) {
                     panelPreview.style.display = 'block';
                     updateLivePreview();
+                    requestAnimationFrame(() => {
+                        if (typeof window.refreshA4PreviewFit === 'function') {
+                            window.refreshA4PreviewFit();
+                        }
+                    });
                 }
             }
         });
@@ -730,68 +735,6 @@ document.addEventListener('DOMContentLoaded', function() {
             container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
         }
     };
-
-    // Fit / Zoom Pratinjau A4
-    let previewIsFit = false;
-    window.togglePreviewFit = function() {
-        const wrapper = document.getElementById('a4Wrapper');
-        const container = document.getElementById('panelPreview');
-        const btn = document.getElementById('btnZoomToggle');
-        const page = document.getElementById('a4Page');
-        if (!wrapper || !container) return;
-
-        previewIsFit = !previewIsFit;
-        if (previewIsFit) {
-            const availWidth = container.clientWidth - 40;
-            const naturalWidth = (page ? page.offsetWidth : 0) || 794;
-            let scale = availWidth / naturalWidth;
-            if (scale > 1) scale = 1;
-            if (scale < 0.35) scale = 0.35;
-            
-            wrapper.style.zoom = scale.toFixed(3);
-            if (!('zoom' in document.body.style)) {
-                wrapper.style.transform = `scale(${scale.toFixed(3)})`;
-                wrapper.style.transformOrigin = 'top center';
-            }
-
-            if (btn) {
-                btn.innerHTML = '<i class="bi bi-zoom-out"></i> 100%';
-                btn.style.background = '#4657D9';
-                btn.style.color = '#ffffff';
-                btn.title = 'Kembali ke ukuran 100%';
-            }
-        } else {
-            wrapper.style.zoom = '1';
-            wrapper.style.transform = 'none';
-            if (btn) {
-                btn.innerHTML = '<i class="bi bi-aspect-ratio"></i> Pas Lebar';
-                btn.style.background = 'rgba(255,255,255,0.15)';
-                btn.style.color = '#ffffff';
-                btn.title = 'Sesuaikan lebar halaman dengan layar';
-            }
-        }
-    };
-
-    // Sesuaikan zoom saat window di-resize jika mode fit sedang aktif
-    window.addEventListener('resize', function() {
-        if (previewIsFit) {
-            const wrapper = document.getElementById('a4Wrapper');
-            const container = document.getElementById('panelPreview');
-            const page = document.getElementById('a4Page');
-            if (wrapper && container) {
-                const availWidth = container.clientWidth - 40;
-                const naturalWidth = (page ? page.offsetWidth : 0) || 794;
-                let scale = availWidth / naturalWidth;
-                if (scale > 1) scale = 1;
-                if (scale < 0.35) scale = 0.35;
-                wrapper.style.zoom = scale.toFixed(3);
-                if (!('zoom' in document.body.style)) {
-                    wrapper.style.transform = `scale(${scale.toFixed(3)})`;
-                    wrapper.style.transformOrigin = 'top center';
-                }
-            }
-        }
-    });
 
     // Scroll-spy untuk mengupdate warna tombol aktif Halaman 1 & Halaman 2
     const panelPreviewEl = document.getElementById('panelPreview');

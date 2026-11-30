@@ -340,4 +340,112 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 'Konfirmasi Tindakan', true);
         });
     });
+
+    // Jalankan scaler A4 saat awal & pantau perubahan ukuran kertas
+    if (typeof window.refreshA4PreviewFit === 'function') {
+        window.refreshA4PreviewFit();
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const _a4Pages = document.querySelectorAll('.a4-page, .pakta-preview-paper');
+            if (_a4Pages.length > 0) {
+                const _a4Observer = new ResizeObserver(function() {
+                    requestAnimationFrame(window.refreshA4PreviewFit);
+                });
+                _a4Pages.forEach(function(page) {
+                    _a4Observer.observe(page);
+                });
+            }
+        }
+
+        let _a4ResizeTimer = null;
+        window.addEventListener('resize', function() {
+            clearTimeout(_a4ResizeTimer);
+            _a4ResizeTimer = setTimeout(window.refreshA4PreviewFit, 60);
+        });
+    }
 });
+
+// =========================================================
+// 4. Universal A4 Paper Preview Auto-Fit Scaler (Mobile & Desktop)
+// =========================================================
+(function() {
+    let _a4FitActive = null;
+    let _a4UserToggled = false;
+
+    window.refreshA4PreviewFit = function() {
+        const wrapper = document.getElementById('a4Wrapper') || document.querySelector('.a4-wrapper');
+        if (!wrapper) return;
+        const container = document.getElementById('panelPreview') || wrapper.closest('.panel-preview') || wrapper.parentElement;
+        const pages = wrapper.querySelectorAll('.a4-page, .pakta-preview-paper');
+        if (!container || pages.length === 0) return;
+
+        if (!_a4UserToggled) {
+            _a4FitActive = (window.innerWidth <= 1023);
+        }
+
+        const btn = document.getElementById('btnZoomToggle');
+        if (btn) {
+            if (_a4FitActive) {
+                btn.innerHTML = '<i class="bi bi-zoom-in"></i> 100%';
+                btn.style.background = '#4657D9';
+                btn.style.color = '#ffffff';
+                btn.title = 'Lihat ukuran asli 100% (bisa geser)';
+            } else {
+                btn.innerHTML = '<i class="bi bi-aspect-ratio"></i> Pas Lebar';
+                btn.style.background = 'rgba(255,255,255,0.15)';
+                btn.style.color = '#ffffff';
+                btn.title = 'Sesuaikan lebar kertas A4 dengan layar';
+            }
+        }
+
+        if (_a4FitActive) {
+            wrapper.classList.add('a4-fit-mode');
+            wrapper.style.zoom = '';
+            wrapper.style.transform = '';
+
+            const containerWidth = container.clientWidth;
+            if (containerWidth <= 0) return;
+
+            const horizontalPad = window.innerWidth <= 1023 ? 16 : 32;
+            const availWidth = Math.max(220, containerWidth - horizontalPad);
+
+            pages.forEach(function(page) {
+                if (getComputedStyle(page).display === 'none' || page.offsetWidth === 0) return;
+
+                const naturalWidth = page.offsetWidth || 794;
+                const naturalHeight = page.offsetHeight || 1123;
+                const scale = Math.min(1, availWidth / naturalWidth);
+                const scaledW = naturalWidth * scale;
+                const scaledH = naturalHeight * scale;
+                const leftOffset = Math.max(0, (availWidth - scaledW) / 2);
+
+                page.style.zoom = '';
+                page.style.transform = `scale(${scale.toFixed(4)})`;
+                page.style.transformOrigin = 'top left';
+                page.style.marginLeft = `${leftOffset.toFixed(1)}px`;
+                page.style.marginRight = `${-(naturalWidth - scaledW).toFixed(1)}px`;
+                page.style.marginBottom = `${-(naturalHeight - scaledH).toFixed(1)}px`;
+            });
+        } else {
+            wrapper.classList.remove('a4-fit-mode');
+            wrapper.style.zoom = '';
+            wrapper.style.transform = '';
+
+            pages.forEach(function(page) {
+                page.style.zoom = '';
+                page.style.transform = '';
+                page.style.transformOrigin = '';
+                page.style.marginLeft = '';
+                page.style.marginRight = '';
+                page.style.marginBottom = '';
+            });
+        }
+    };
+
+    window.togglePreviewFit = function() {
+        _a4UserToggled = true;
+        const current = (_a4FitActive === null) ? (window.innerWidth <= 1023) : _a4FitActive;
+        _a4FitActive = !current;
+        window.refreshA4PreviewFit();
+    };
+})();

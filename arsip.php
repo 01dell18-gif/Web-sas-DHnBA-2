@@ -262,7 +262,7 @@ foreach ($sessions as $key => $sess) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arsip Dokumen Ujian - <?= htmlspecialchars($namaSekolah) ?></title>
-    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(__DIR__ . '/assets/css/app.css') ? filemtime(__DIR__ . '/assets/css/app.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
     <style>
         .arsip-header-banner {
@@ -494,6 +494,53 @@ foreach ($sessions as $key => $sess) {
             }
             .mobile-session-card {
                 display: block;
+            }
+        }
+        @media (max-width: 600px) {
+            .arsip-header-banner {
+                padding: 1.15rem 0.85rem 1.75rem 0.85rem;
+            }
+            .arsip-header-banner h1 {
+                font-size: 1.15rem !important;
+            }
+            .arsip-header-banner p {
+                font-size: 0.78rem !important;
+            }
+            .arsip-container {
+                margin: -1.1rem auto 1.5rem auto;
+                padding: 0 0.75rem;
+            }
+            .stats-summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+                margin-bottom: 0.8rem;
+            }
+            .stat-box {
+                padding: 0.65rem 0.7rem;
+                gap: 0.55rem;
+                border-radius: 10px;
+            }
+            .stat-icon-wrap {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+            .stat-number {
+                font-size: 1.15rem;
+            }
+            .stat-title {
+                font-size: 0.66rem;
+            }
+            .filter-panel-card {
+                padding: 0.75rem;
+                margin-bottom: 0.8rem;
+                border-radius: 10px;
+            }
+            .mobile-session-card {
+                padding: 0.75rem;
+                margin-bottom: 0.6rem;
+                font-size: 0.8rem;
             }
         }
     </style>

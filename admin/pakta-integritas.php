@@ -2,7 +2,7 @@
 $pageTitle = 'Formulir Pakta Integritas';
 require_once __DIR__ . '/layout_header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/preview-a4.css">
+<link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
 <style>
 @media (min-width: 1024px) {
     .admin-main .split-layout {

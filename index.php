@@ -10,7 +10,7 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generator Absensi & Berita Acara - <?= htmlspecialchars($namaSekolah) ?></title>
-    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(__DIR__ . '/assets/css/app.css') ? filemtime(__DIR__ . '/assets/css/app.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
     <style>
         .home-hero {
@@ -93,21 +93,51 @@ $logoPath = get_setting('logo_path', 'storage/uploads/logo/logo_default.png');
         }
         @media (max-width: 600px) {
             .home-hero {
-                padding: 2.25rem 1rem 3rem 1rem;
+                padding: 1.35rem 1rem 2rem 1rem;
             }
             .home-hero-logo {
-                width: 60px;
-                height: 60px;
-                margin-bottom: 0.75rem;
+                width: 46px;
+                height: 46px;
+                margin-bottom: 0.5rem;
             }
             .home-title {
-                font-size: 1.4rem;
+                font-size: 1.18rem;
+                margin-bottom: 0.25rem;
+            }
+            .home-subtitle {
+                font-size: 0.78rem;
             }
             .choices-container {
-                margin-top: -1.5rem;
+                margin: -1.25rem auto 1.5rem auto;
+                padding: 0 0.75rem;
+            }
+            .choices-grid {
+                grid-template-columns: 1fr;
+                gap: 0.7rem;
             }
             .choice-card {
-                padding: 1.5rem 1.25rem;
+                padding: 1rem 1rem;
+                border-radius: 12px;
+            }
+            .choice-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+                margin-bottom: 0.6rem;
+                border-radius: 10px;
+            }
+            .choice-title {
+                font-size: 1rem;
+                margin-bottom: 0.25rem;
+            }
+            .choice-desc {
+                font-size: 0.78rem;
+                margin-bottom: 0.85rem;
+                line-height: 1.45;
+            }
+            .choice-card .btn {
+                padding: 0.55rem 0.85rem !important;
+                font-size: 0.84rem !important;
             }
         }
     </style>

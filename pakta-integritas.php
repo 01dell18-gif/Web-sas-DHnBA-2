@@ -13,7 +13,7 @@ $kopPath = get_setting('kop_image_path', 'assets/img/kop-header.png');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pakta Integritas Ujian - <?= htmlspecialchars($namaSekolah) ?></title>
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(__DIR__ . '/assets/css/app.css') ? filemtime(__DIR__ . '/assets/css/app.css') : time() ?>">
-    <link rel="stylesheet" href="/assets/css/preview-a4.css">
+    <link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/assets/css/preview-a4.css') ? filemtime(__DIR__ . '/assets/css/preview-a4.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
 </head>
 <body>
@@ -42,7 +42,7 @@ $kopPath = get_setting('kop_image_path', 'assets/img/kop-header.png');
     <?php require __DIR__ . '/includes/pakta-form-component.php'; ?>
 </div>
 
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/app.js?v=<?= file_exists(__DIR__ . '/assets/js/app.js') ? filemtime(__DIR__ . '/assets/js/app.js') : time() ?>"></script>
 <?= render_public_mobile_nav('pakta') ?>
 <?= render_web_version_modal() ?>
 </body>

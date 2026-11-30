@@ -96,9 +96,23 @@ require_once __DIR__ . '/layout_header.php';
     </div>
 </div>
 
+<style>
+.template-ujian-list-col {
+    flex: 0 0 380px;
+    min-width: 320px;
+}
+@media (max-width: 1023px) {
+    .template-ujian-list-col {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+}
+</style>
+
 <div class="split-layout" style="height: auto; align-items: flex-start; gap: 0.75rem;">
     <!-- KOLOM KIRI: DAFTAR TEMPLATE UJIAN -->
-    <div style="flex: 0 0 380px; min-width: 320px;">
+    <div class="template-ujian-list-col">
         <div class="card" style="position: sticky; top: 1rem;">
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
                 <span class="card-title">📋 Daftar Template (<?= count($templates) ?>)</span>

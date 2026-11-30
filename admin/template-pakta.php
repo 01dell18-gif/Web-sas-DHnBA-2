@@ -124,7 +124,7 @@ $kotaDokumenAktif = get_setting('kota_dokumen', 'Klungkung');
 require_once __DIR__ . '/layout_header.php';
 ?>
 
-<link rel="stylesheet" href="/assets/css/preview-a4.css">
+<link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/../assets/css/preview-a4.css') ? filemtime(__DIR__ . '/../assets/css/preview-a4.css') : time() ?>">
 
 <style>
 .tab-pills-bar {
@@ -224,6 +224,10 @@ require_once __DIR__ . '/layout_header.php';
     .split-template-container {
         flex-direction: column;
     }
+    .split-template-left {
+        min-width: 0;
+        width: 100%;
+    }
     .split-template-right {
         position: static;
         max-height: none;
@@ -232,7 +236,7 @@ require_once __DIR__ . '/layout_header.php';
 }
 .pakta-preview-paper {
     background: #ffffff;
-    width: 210mm !important;
+    width: 210mm;
     min-height: 297mm;
     padding: 15mm 20mm;
     box-sizing: border-box;
@@ -243,6 +247,8 @@ require_once __DIR__ . '/layout_header.php';
     margin: 0 auto;
     border: 1px solid #cbd5e1;
     box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
 }
 .pakta-preview-paper h2 {
     font-size: 13pt;
@@ -436,16 +442,22 @@ require_once __DIR__ . '/layout_header.php';
     <!-- Kolom Kanan: Live Simulation A4 Preview -->
     <div class="split-template-right" id="previewContainer">
         <div class="card" style="box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
-            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; background: #253047; color: #ffffff; border-radius: 8px 8px 0 0;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; background: #253047; color: #ffffff; border-radius: 8px 8px 0 0; flex-wrap: wrap; gap: 0.4rem;">
                 <div style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; font-weight: 700;">
                     <i class="bi bi-file-earmark-pdf"></i>
                     <span>Pratinjau Kertas A4 (Live Simulation)</span>
                 </div>
-                <button type="button" class="btn btn-sm" onclick="toggleFullscreenPreview()" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);">
-                    <i class="bi bi-fullscreen"></i> Full Layar
-                </button>
+                <div style="display: flex; align-items: center; gap: 0.35rem;">
+                    <button type="button" id="btnZoomToggle" class="btn btn-sm" onclick="togglePreviewFit()" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);">
+                        <i class="bi bi-aspect-ratio"></i> Pas Lebar
+                    </button>
+                    <button type="button" class="btn btn-sm" onclick="toggleFullscreenPreview()" style="font-size: 0.75rem; padding: 2px 8px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);">
+                        <i class="bi bi-fullscreen"></i> Full Layar
+                    </button>
+                </div>
             </div>
-            <div class="card-body" style="padding: 1.25rem 0.5rem; background: #eaedf2; overflow-x: auto; display: flex; justify-content: center;">
+            <div class="card-body" id="panelPreview" style="padding: 0; background: #eaedf2; overflow: hidden;">
+                <div class="a4-wrapper" id="a4Wrapper">
                 
                 <!-- A4 Simulation Paper -->
                 <div class="pakta-preview-paper" id="paperA4">
@@ -510,6 +522,7 @@ require_once __DIR__ . '/layout_header.php';
                         </div>
                     </div>
                     <div style="clear: both;"></div>
+                </div>
                 </div>
 
             </div>
@@ -650,7 +663,12 @@ function toggleFullscreenPreview() {
 }
 
 // Initial render
-document.addEventListener('DOMContentLoaded', updateLiveSimulation);
+document.addEventListener('DOMContentLoaded', function() {
+    updateLiveSimulation();
+    if (typeof window.refreshA4PreviewFit === 'function') {
+        requestAnimationFrame(window.refreshA4PreviewFit);
+    }
+});
 </script>
 
 <?php require_once __DIR__ . '/layout_footer.php'; ?>

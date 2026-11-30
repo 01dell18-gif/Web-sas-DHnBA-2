@@ -21,8 +21,8 @@ $defaultTpl = $templates[0] ?? [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Hadir Ujian - <?= htmlspecialchars($namaSekolah) ?></title>
-    <link rel="stylesheet" href="/assets/css/app.css">
-    <link rel="stylesheet" href="/assets/css/preview-a4.css">
+    <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(__DIR__ . '/assets/css/app.css') ? filemtime(__DIR__ . '/assets/css/app.css') : time() ?>">
+    <link rel="stylesheet" href="/assets/css/preview-a4.css?v=<?= file_exists(__DIR__ . '/assets/css/preview-a4.css') ? filemtime(__DIR__ . '/assets/css/preview-a4.css') : time() ?>">
     <link rel="icon" type="image/png" href="/<?= htmlspecialchars($logoPath) ?>">
 </head>
 <body>
@@ -334,8 +334,8 @@ $defaultTpl = $templates[0] ?? [
                 </div>
             </div>
 
-            <div class="a4-wrapper" id="a4Wrapper" style="display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; gap: 30px !important; box-sizing: border-box !important;">
-                <div class="a4-page" id="a4Page" style="margin: 0 auto !important; width: 210mm !important; min-height: 297mm !important; box-sizing: border-box !important; flex-shrink: 0 !important;">
+            <div class="a4-wrapper" id="a4Wrapper">
+                <div class="a4-page" id="a4Page">
                     <!-- KOP SURAT SEKOLAH -->
                     <div id="pvKopSurat">
                         <?= render_kop_surat_html(false) ?>
@@ -445,9 +445,9 @@ $defaultTpl = $templates[0] ?? [
     </div>
 </div>
 
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/app.js?v=<?= file_exists(__DIR__ . '/assets/js/app.js') ? filemtime(__DIR__ . '/assets/js/app.js') : time() ?>"></script>
 <script src="/assets/js/signature-pad.js"></script>
-<script src="/assets/js/absensi.js"></script>
+<script src="/assets/js/absensi.js?v=<?= file_exists(__DIR__ . '/assets/js/absensi.js') ? filemtime(__DIR__ . '/assets/js/absensi.js') : time() ?>"></script>
 <script>
 window.GURU_DATA = <?= json_encode(array_column($gurus, 'nip', 'nama'), JSON_UNESCAPED_UNICODE) ?>;
 
@@ -497,12 +497,6 @@ function confirmResetForm() {
         document.getElementById('formAbsensi').reset();
         window.location.reload();
     }, 'Kosongkan Formulir', true);
-}
-
-function togglePreviewFit() {
-    const wrapper = document.getElementById('a4Wrapper');
-    if (!wrapper) return;
-    wrapper.classList.toggle('fit-width');
 }
 </script>
 

@@ -5,19 +5,26 @@
    ========================================================= */
 
 .a4-wrapper {
-    width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    padding: 1.25rem 1rem 3rem 1rem !important;
-    gap: 25px !important;
-    box-sizing: border-box !important;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.25rem 1rem 3rem 1rem;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+.a4-wrapper.a4-fit-mode {
+    align-items: flex-start !important;
+    overflow-x: hidden !important;
+    padding: 0.65rem 0.5rem 1.25rem 0.5rem !important;
+    gap: 12px !important;
 }
 
 .a4-page {
     background: #ffffff;
-    width: 210mm !important;
+    width: 210mm;
     min-height: 297mm;
     padding: 15mm 20mm;
     box-shadow: 0 8px 24px -4px rgba(37, 48, 71, 0.12), 0 2px 6px -1px rgba(37, 48, 71, 0.06);
@@ -29,29 +36,30 @@
     line-height: 1.35;
     position: relative;
     box-sizing: border-box;
-    margin: 0 auto !important;
-    flex-shrink: 0 !important;
+    margin: 0 auto;
+    flex-shrink: 0;
     transition: transform 0.2s ease;
 }
 
 @media (max-width: 1023px) {
     .a4-wrapper {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        justify-content: flex-start !important;
-        padding: 0 0 25px 0 !important;
-        margin: 0 !important;
-        gap: 20px !important;
-        overflow-x: auto !important;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 0.65rem 0.5rem 1.25rem 0.5rem;
+        margin: 0;
+        gap: 12px;
+        overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        width: 100%;
+        box-sizing: border-box;
     }
-    .a4-page {
-        /* Memperbolehkan scaling atau horizontal scroll di smartphone dari sisi kiri */
+    .a4-page, .pakta-preview-paper {
         min-width: 210mm;
-        margin-left: 0 !important;
-        box-shadow: 0 4px 12px rgba(37, 48, 71, 0.08) !important;
+        width: 210mm;
+        margin: 0;
+        border-radius: 2px;
+        box-shadow: 0 3px 10px rgba(37, 48, 71, 0.1);
     }
 }
 

@@ -60,6 +60,17 @@ if (!$tplPanitia) {
         gap: 0.55rem;
     }
 }
+@media (max-width: 768px) {
+    .role-card-label {
+        padding: 0.55rem 0.75rem;
+    }
+    .role-card-title {
+        font-size: 0.82rem;
+    }
+    .pakta-sig-box canvas {
+        height: 120px;
+    }
+}
 .role-card-label {
     border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
@@ -286,8 +297,8 @@ if (!$tplPanitia) {
             </div>
         </div>
 
-        <div class="a4-wrapper" id="a4Wrapper" style="display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; gap: 30px !important; box-sizing: border-box !important;">
-            <div class="a4-page" id="paperSimulasi" style="margin: 0 auto !important; width: 210mm !important; min-height: 297mm !important; box-sizing: border-box !important; flex-shrink: 0 !important;">
+        <div class="a4-wrapper" id="a4Wrapper">
+            <div class="a4-page" id="paperSimulasi">
                 <!-- KOP SURAT SEKOLAH -->
                 <div style="margin-bottom: 8px;">
                     <?= render_kop_surat_html(false) ?>
@@ -669,11 +680,6 @@ canvas.addEventListener('touchstart', startDraw, { passive: false });
 canvas.addEventListener('touchmove', draw, { passive: false });
 window.addEventListener('touchend', stopDraw);
 
-function togglePreviewFit() {
-    const wrapper = document.getElementById('a4Wrapper');
-    if (wrapper) wrapper.classList.toggle('fit-width');
-}
-
 function toggleFullscreen() {
     const sim = document.getElementById('paperSimulasi');
     if (!document.fullscreenElement) {
@@ -751,6 +757,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (panelForm) panelForm.style.display = 'none';
                 if (panelPreview) panelPreview.style.display = 'block';
                 updatePreview();
+                requestAnimationFrame(() => {
+                    if (typeof window.refreshA4PreviewFit === 'function') {
+                        window.refreshA4PreviewFit();
+                    }
+                });
             }
         });
     });
