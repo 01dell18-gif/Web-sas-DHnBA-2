@@ -125,8 +125,8 @@ Bagi pengguna Linux, Mac, atau Windows yang menggunakan Docker:
 docker compose up -d
 ```
 
-Aplikasi akan aktif pada port `8080`:
-* Buka browser ke: `http://localhost:8080/`
+Aplikasi akan aktif pada port `8081`:
+* Buka browser ke: `http://localhost:8081/`
 * Untuk menghentikan kontainer: `docker compose down`
 
 ---

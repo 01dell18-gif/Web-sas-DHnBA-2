@@ -32,7 +32,7 @@ Perintah ini akan secara otomatis:
 - **Arsip Dokumen Publik**: [http://localhost:8081/arsip.php](http://localhost:8081/arsip.php)
 - **Panel Administrator**: [http://localhost:8081/admin/login.php](http://localhost:8081/admin/login.php)
   - Username: `admin`
-  - Password: `admin`
+  - Password: `admin123`
 
 ---
 

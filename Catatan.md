@@ -106,6 +106,24 @@ App SAS/
 
 ## 3. LOG PEMBARUAN TERAKHIR (LATEST UPDATES)
 
+### Pembaruan v2.5.9 (2 Desember 2026)
+1. **Perbaikan Menyeluruh Script CMD `start-server.bat` (Anti-Force-Close & Multi-Perangkat):**
+   * **Akar Masalah Sebelumnya:**
+     - Terdapat karakter tutup kurung `)` tidak ter-escape di dalam blok `if not defined PHP_BIN (...)` (`echo  - System PATH (perintah 'php')`) yang menutup blok secara prematur, sehingga saat PHP ditemukan skrip tetap mengeksekusi `exit /b 1` dan langsung keluar.
+     - Format *line endings* sebelumnya berjenis Unix LF (`\n`, 0 CRLF), yang memicu error parser `cmd.exe` pada beberapa perangkat Windows.
+     - Perintah `for /f` dan `set "VAR=..."` sebelumnya rentan rusak oleh karakter spasi, kurung `()`, atau `&` pada nama folder perangkat lain serta memunculkan error *cross-drive* `php.ini` saat memeriksa PHP.
+     - Pemeriksaan port `netstat -ano | findstr ":8081 "` sebelumnya memicu *false positive* pada status `TIME_WAIT`.
+   * **Solusi & Arsitektur Baru:**
+     - Ditulis ulang sebagai **Pure ASCII + Strict Windows CRLF (`\r\n`)** dengan arsitektur *flat subroutine* (`call :LABEL` & `goto :LABEL`), bebas blok `if (...)` panjang dan bebas `::` di dalam blok.
+     - Menambahkan dukungan `pushd "%~dp0"` / `popd` (aman lintas drive maupun UNC path) serta pemakaian path relatif untuk `storage\tmp` dan `storage\php_error.log` agar aman meskipun folder aplikasi mengandung spasi, `()`, atau `&`.
+     - Memperluas deteksi otomatis PHP di berbagai perangkat Windows (`php\php.exe` portabel, System PATH, XAMPP/XAMPP8 pada drive `C` s.d. `G`, Laragon, WAMP/WAMP64, `Program Files`, `C:\tools\php*`, Scoop, Herd Lite) lengkap dengan validasi `-n -v` dan **Smart Extension Loader** (`pdo_sqlite`, `mbstring`, `gd`/`gd2`, `zip`, `fileinfo`) bebas warning duplikat.
+     - Deteksi port 8081 kini hanya memeriksa status `LISTENING` beserta PID, dengan opsi interaktif `[1] Buka browser`, `[2] Restart proses`, `[3] Keluar`.
+     - Deteksi IP LAN menyaring `127.*`, `169.254.*`, dan `192.168.56.*`, serta memprioritaskan IP Wi-Fi/LAN `192.168.*` / `10.*`.
+     - Seluruh jalur error dan penghentian server diakhiri `pause` agar jendela CMD tidak langsung menutup sendiri.
+     - Mendukung parameter opsional `--check` (uji pre-flight tanpa membuka browser) dan `--no-browser`.
+2. **Penambahan `.gitattributes`:**
+   * Mengunci *line endings* `*.bat` dan `*.cmd` ke `eol=crlf` serta `*.sh` ke `eol=lf` agar tidak pernah berubah ke LF saat commit/checkout di perangkat lain.
+
 ### Pembaruan v2.5.8 (30 November 2026)
 1. **Penyelarasan Dinamis Kop Surat Antara Menu Pengaturan, Pratinjau A4, dan Berkas PDF:**
    * Memastikan bahwa mode kop surat yang dipilih di menu **Pengaturan** (`/admin/pengaturan.php`) berlaku secara sinkron 100% pada seluruh dokumen:
